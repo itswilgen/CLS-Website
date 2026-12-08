@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { startSmoothScroll } from './lib/smoothScroll'
 import { SkipLink } from './components/SkipLink'
 import { SiteHeader } from './components/SiteHeader'
+import { LightingCues } from './components/LightingCues'
 import { Hero } from './sections/Hero'
 import { heroAssets } from './sections/heroAssets'
 import { SoundCheck } from './sections/SoundCheck'
@@ -24,6 +25,7 @@ export function Home() {
       <SoundCheck load={heroAssets} />
       <SkipLink />
       <SiteHeader />
+      <LightingCues />
       <main id="main">
         <Hero />
         <Bass />

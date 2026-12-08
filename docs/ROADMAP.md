@@ -72,11 +72,12 @@ rendered as pictures inside the giant words; sound made in code with Web Audio (
 - [x] 02 Feel the bass: speaker cone pulse + waveform (batch A)
 - [x] 03 Light show: page colour shifts red → sky → pink → yellow (batch A; colours flood out from the fixture)
 - [x] 04 Build your show: event type + crowd size + venue → suggested package (draft rule, tested first); the stage sketch grows; "Ask about this package" fills the booking form (batch B)
-- [ ] Lighting-cue transitions between sections (blackout → spotlight reveal)
-- [ ] Optional "Sound on" button (off by default) with short stings made in code (Web Audio)
-- [ ] Header hides on scroll down, shows on scroll up
+- [x] Lighting-cue transitions between sections (blackout 0.2 s → spotlight opens 0.45 s) before 02, 04 and 06; once per visit, skipped on fast jumps, off with reduced motion (batch C)
+- [x] Optional "Sound on" button (off by default) with short stings made in code (Web Audio, 0 KB): 4 hero cues + the 3 lighting cues + a confirm click (batch C)
+- [x] Header hides on scroll down, shows on scroll up, near the top, with the menu open and on keyboard focus (batch C)
 
 **Gate:** Wilgen approves. Reduced-motion version works everywhere.
+✅ **Phase 3 approved 2026-12-08** (batches A–C).
 
 ## Phase 4: Gallery, booking, SEO, polish
 **Goal:** ready for real visitors.

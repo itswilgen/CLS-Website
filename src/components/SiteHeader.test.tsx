@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { SiteHeader } from './SiteHeader'
 
@@ -30,6 +30,35 @@ describe('SiteHeader', () => {
     expect(sound).toHaveAttribute('aria-pressed', 'false')
     fireEvent.click(sound)
     expect(sound).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  describe('hides on scroll down, shows on scroll up', () => {
+    const scrollTo = (y: number) => {
+      Object.defineProperty(window, 'scrollY', { value: y, configurable: true })
+      fireEvent.scroll(window)
+    }
+    afterEach(() => scrollTo(0))
+
+    it('slides away while scrolling down and comes back on the way up', () => {
+      render(<SiteHeader />)
+      const header = screen.getByRole('banner')
+      expect(header).toHaveAttribute('data-hidden', 'false')
+      scrollTo(300)
+      scrollTo(600)
+      expect(header).toHaveAttribute('data-hidden', 'true')
+      scrollTo(500)
+      expect(header).toHaveAttribute('data-hidden', 'false')
+    })
+
+    it('comes back when a keyboard user tabs into it', () => {
+      render(<SiteHeader />)
+      scrollTo(300)
+      scrollTo(600)
+      const header = screen.getByRole('banner')
+      expect(header).toHaveAttribute('data-hidden', 'true')
+      fireEvent.focus(screen.getByRole('link', { name: /back to top/ }))
+      expect(header).toHaveAttribute('data-hidden', 'false')
+    })
   })
 
   describe('mobile menu', () => {

@@ -11,6 +11,7 @@ import { Logo } from '../components/Logo'
 import { createProgress, cueFade, cueIndex, FINAL_CUE, standbyFade } from '../three/stageTimeline'
 import { createShowClock } from '../three/showClock'
 import { hasWebGL } from '../lib/webgl'
+import { heroStingAt, sound } from '../lib/sound'
 import { HERO_STILL, loadStage } from './heroAssets'
 
 const StageScene = lazy(loadStage)
@@ -126,6 +127,7 @@ export function Hero() {
       mm.add(media.motionOk, () => {
         if (!webgl) return
         const proxy = { p: 0 }
+        let last = 0
         gsap.to(proxy, {
           p: 1,
           ease: motion.ease.scrub,
@@ -133,6 +135,10 @@ export function Hero() {
           onUpdate: () => {
             progress.set(proxy.p)
             setCue(cueIndex(proxy.p))
+            // a short sting at each cue, only if the visitor turned Sound on
+            const sting = heroStingAt(last, proxy.p)
+            if (sting) sound.play(sting)
+            last = proxy.p
             paintText(proxy.p)
           },
         })

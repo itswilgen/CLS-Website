@@ -27,7 +27,8 @@
 - [x] Phase 3 plan and decisions (2026-12-08): 3 batches; draft package rule (marked for CLS); own 3D fixture pictures in the light show; Web Audio stings; header hides on scroll down
 - [x] Phase 3 batch A approved and committed (2026-12-08): 02 cone kicks 8 times and the wave draws as you scroll; 03 pinned light show (300vh, 200vh on phones), each colour floods out from its fixture, giant words slide, fixtures turn; four fixture pictures made at /fixture-shots (dev only, generic fixtures, not CLS gear)
 - [x] Phase 3 batch B approved and committed (2026-12-08): draft rule in `src/lib/recommendPackage.ts` (crowd → package, outdoor and concerts one step up, capped at Concert), stage sketch grows with the package, package card ("Ask for a quote", "CLS confirms" note), "Ask about this package" fills event type, crowd size and message in the booking form (never overwrites the visitor's own message)
-- [ ] Phase 3 batch C: lighting-cue transitions, sound stings, header hide on scroll
+- [x] Phase 3 batch C decisions (2026-12-08): each lighting cue plays once per visit; sounds at the hero cues and the section cues
+- [x] Phase 3 batch C approved and committed (2026-12-08): lighting cues before 02, 04, 06 (`src/components/LightingCues.tsx`), sounds made in code (`src/lib/sound.ts`), header hides on scroll down
 - [ ] Speed test on a mid-range Android (45 fps or more) — after the whole site is built
 
 ## Waiting on Wilgen / CLS

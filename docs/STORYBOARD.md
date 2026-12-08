@@ -99,5 +99,5 @@ Written like a stage manager's cue list:
 ## Global pieces
 - **Header:** CLS logo (left) · nav: Sound, Lights, Packages, Events, FAQ · a **Sound** toggle (off by default) · [Book now].
   It hides on scroll down and shows on scroll up.
-- **Sound toggle:** when on, short audio stings play at the hero cues (all audio files under 150 KB in total).
+- **Sound toggle:** when on, short audio stings play at the hero cues and at the 3 lighting cues. Made in code with Web Audio (0 KB of files; Wilgen's choice 2026-12-08).
 - **Bisaya touches:** the preloader line, the footer sign-off, and maybe one line in the booking section. Everything else is English.
