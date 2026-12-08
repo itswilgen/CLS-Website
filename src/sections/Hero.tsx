@@ -1,5 +1,5 @@
-import { Suspense, lazy, useRef, useState } from 'react'
-import { ArrowDown } from 'lucide-react'
+import { Suspense, lazy, useRef, useState, type Ref } from 'react'
+import { ArrowDown, Pause, Play } from 'lucide-react'
 import { hero } from '../content/site'
 import { media, motion } from '../lib/motion'
 import { gsap, useGSAP } from '../lib/gsap'
@@ -8,7 +8,8 @@ import { useMediaQuery } from '../hooks/useMediaQuery'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { ButtonLink } from '../components/Button'
 import { Logo } from '../components/Logo'
-import { createProgress, cueIndex, FINAL_CUE } from '../three/stageTimeline'
+import { createProgress, cueFade, cueIndex, FINAL_CUE, standbyFade } from '../three/stageTimeline'
+import { createShowClock } from '../three/showClock'
 
 const StageScene = lazy(() => import('../three/StageScene'))
 
@@ -26,22 +27,30 @@ function Poster({ lit }: { lit: boolean }) {
   )
 }
 
-/** The standby screen leaves as soon as the visitor starts to scroll. */
-const STANDBY_UNTIL = 0.015
+/** How far (px) a cue headline drifts as it fades in from below or out upwards. */
+const HEADLINE_DRIFT = 28
+
+const standbyStyle = (p: number) => {
+  const f = standbyFade(p)
+  return { opacity: f, transform: `scale(${1 + 0.06 * (1 - f)})`, visibility: f > 0 ? 'visible' : 'hidden' } as const
+}
+const cueStyle = (p: number, i: number) => {
+  const { opacity, y } = cueFade(p, i)
+  return { opacity, transform: `translateY(${y * HEADLINE_DRIFT}px)`, visibility: opacity > 0 ? 'visible' : 'hidden' } as const
+}
 
 /**
  * The stage before the show: the official logo with a soft glow, like the
  * LED wall on standby. Decorative; the page title is the h1 below.
+ * It fades out with the first scroll (its style is written by the scroll, not React).
  */
-function Standby({ on }: { on: boolean }) {
+function Standby({ ref, initial }: { ref: Ref<HTMLDivElement>; initial: number }) {
   return (
     <div
+      ref={ref}
       aria-hidden="true"
-      className={cx(
-        'absolute inset-0 flex flex-col items-center justify-center gap-8 px-4',
-        'transition-[opacity,scale] duration-500 ease-out',
-        on ? 'scale-100 opacity-100' : 'pointer-events-none scale-105 opacity-0',
-      )}
+      style={standbyStyle(initial)}
+      className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-8 px-4 will-change-[opacity,transform]"
     >
       <div className="relative">
         {/* glow in the logo's own colours; breathes twice, then rests (under 5 s, WCAG 2.2.2) */}
@@ -74,7 +83,21 @@ export function Hero() {
   // Shared with the 3D scene. Changing it never re-renders React.
   const [progress] = useState(() => createProgress(reduced ? 1 : 0))
   const [cue, setCue] = useState(() => (reduced ? FINAL_CUE : 0))
-  const [standby, setStandby] = useState(!reduced)
+  const standbyEl = useRef<HTMLDivElement>(null)
+  const cueEls = useRef<Array<HTMLParagraphElement | null>>([])
+  // scroll-linked fades: written straight to the elements, so scrolling never re-renders React
+  const paintText = (p: number) => {
+    if (standbyEl.current) Object.assign(standbyEl.current.style, standbyStyle(p))
+    cueEls.current.forEach((el, i) => el && Object.assign(el.style, cueStyle(p, i)))
+  }
+  // The timed light show. Reduced motion: stays paused (still colours, no sweeps).
+  const [clock] = useState(() => createShowClock(reduced))
+  const [paused, setPaused] = useState(reduced)
+  const togglePause = () => {
+    if (paused) clock.play()
+    else clock.pause()
+    setPaused(!paused)
+  }
   const final = cue === FINAL_CUE
 
   useGSAP(
@@ -89,14 +112,16 @@ export function Hero() {
           onUpdate: () => {
             progress.set(proxy.p)
             setCue(cueIndex(proxy.p))
-            setStandby(proxy.p < STANDBY_UNTIL)
+            paintText(proxy.p)
           },
         })
       })
       mm.add(media.reduced, () => {
         progress.set(1)
         setCue(FINAL_CUE)
-        setStandby(false)
+        paintText(1)
+        clock.pause()
+        setPaused(true)
       })
       return () => mm.revert()
     },
@@ -125,6 +150,7 @@ export function Hero() {
             <StageScene
               key={isMobile ? 'compact' : 'wide'}
               progress={progress}
+              clock={clock}
               fixtures={isMobile ? 5 : 7}
               compact={isMobile}
             />
@@ -134,13 +160,51 @@ export function Hero() {
         <div
           aria-hidden="true"
           className={cx(
-            'absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-linear-to-t from-ink-950 via-ink-950/80 to-transparent',
+            'absolute inset-x-0 bottom-0 -z-10 h-[92%] bg-linear-to-t from-ink-950 via-ink-950/85 to-transparent md:h-3/4',
             'transition-opacity duration-500 ease-out',
             final ? 'opacity-100' : 'opacity-0',
           )}
         />
 
-        <Standby on={standby} />
+        <Standby ref={standbyEl} initial={reduced ? 1 : 0} />
+
+        {/* Cue headlines: one line per cue while the stage builds. Decorative; the h1 is below. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0">
+          <div className="relative mx-auto h-48 max-w-360 px-4 md:h-64 md:px-6 lg:px-10">
+            {hero.cues.map((line, i) => (
+              <p
+                key={line}
+                ref={(el) => {
+                  cueEls.current[i] = el
+                }}
+                style={cueStyle(reduced ? 1 : 0, i)}
+                className="type-display absolute inset-x-4 bottom-12 text-4xl text-balance text-bone will-change-[opacity,transform] min-[480px]:text-5xl md:inset-x-6 md:bottom-16 md:text-7xl lg:inset-x-10 lg:text-8xl"
+              >
+                {line}
+              </p>
+            ))}
+          </div>
+        </div>
+
+        {/* WCAG 2.2.2: the light show moves on its own, so it can be paused. */}
+        {!reduced && (
+          <button
+            type="button"
+            aria-pressed={paused}
+            onClick={togglePause}
+            className={cx(
+              'type-label absolute top-20 right-4 z-10 inline-flex h-11 cursor-pointer items-center gap-2 rounded-sharp border border-line bg-ink-950/60 px-3 text-xs text-bone backdrop-blur-sm md:top-24 md:right-6 lg:right-10',
+              'transition-[border-color,scale] duration-150 ease-out hover:border-bone active:scale-98',
+            )}
+          >
+            {paused ? (
+              <Play aria-hidden="true" className="size-4" strokeWidth={1.5} />
+            ) : (
+              <Pause aria-hidden="true" className="size-4" strokeWidth={1.5} />
+            )}
+            Pause show
+          </button>
+        )}
 
         {/* Last cue: the title and actions. Always in the page for screen readers and keyboards. */}
         <div

@@ -14,7 +14,14 @@
 - [x] New requests 2026-12-08 planned with defaults: standby screen, LED wall, DJ booth, beam motion with 5-second alternating colours, official logo, smoother scroll
 - [x] Batch B: official logo (header, menu, footer, favicon, standby), logo colours as secondary tokens, Lenis smooth scroll, standby screen
 - [x] Batch B approved and committed
-- [ ] Batch C: LED wall, DJ booth + silhouette, beam sweeps, colours change every 5 s and alternate, "Pause show" button, cue headlines, haze, crowd shapes, camera pull-back
+- [x] Batch C built: LED wall, DJ booth + silhouette, beam sweeps, colours change every 5 s and alternate, "Pause show" button, cue headlines, haze, crowd shapes, camera pull-back
+- [x] Batch C extras (requested 2026-12-08): moving heads redrawn like the reference photo (base, U-yoke, round head, lens with hot centre), truss corner elbows and floor plates, small CLS logo on the bottom line-array box and the top bass box, scroll-linked fade for the standby screen and the headlines. Dev close-up at /fixture
+- [x] Real 3D people: Mixamo chosen. Loader built (DJ + 8 people on desktop, 4 on phones; the DJ silhouette stays until the files load), dev converter at /people-convert (dev server only)
+- [x] Mixamo files downloaded into `brand/3d/mixamo/` (Remy as DJ; James, Megan, Louise in the crowd; moves: Just Listening, cheering, clapping, two dances) and converted to `public/people/` (about 2.5 MB per person, 11 MB in all, loaded after the page)
+- [x] Converter fixes: shared vertices, 512 px JPEG colour maps, no bump maps; one bone naming for all skeletons; each move's hip height fitted to the body (Remy is twice the others' size)
+- [x] 2D silhouette audience removed (Wilgen's request, 2026-12-08); only the real 3D people stay
+- [x] Batch C and extras approved and committed (2026-12-08)
+- [ ] Later (batch D speed test): if 11 MB is too slow on a mid-range phone, load fewer people on phones or swap to lighter characters
 - [ ] Batch D: sound-check preloader, speed check (Wilgen tests on a mid-range Android)
 
 ## Waiting on Wilgen / CLS

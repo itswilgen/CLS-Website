@@ -26,6 +26,8 @@ export const hero = {
   lead: 'Professional lights and sound for weddings, fiestas, concerts and every night worth remembering. Based in Bindoy, serving Negros Oriental.',
   primary: 'Book CLS',
   secondary: 'See packages',
+  /** One headline per scroll cue before the title (STORYBOARD 01). */
+  cues: ['It starts in the dark.', 'Then we bring the sound.', 'Then the lights.', "Then it's showtime."],
 } as const
 
 export const bass = {

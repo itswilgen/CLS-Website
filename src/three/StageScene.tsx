@@ -5,46 +5,50 @@ import {
   Color,
   Float32BufferAttribute,
   type BoxGeometry,
-  type ConeGeometry,
   type DirectionalLight,
   type Group,
   type LineBasicMaterial,
   type LineSegments,
   type Mesh,
-  type MeshBasicMaterial,
   type MeshStandardMaterial,
   type PointLight,
-  type ShaderMaterial,
 } from 'three'
-import { gsap } from '../lib/gsap'
-import { createBeamMaterial } from './beamMaterial'
+import { MovingHead } from './MovingHead'
+import { makeFixtures } from './fixtureAim'
+import { getLogoTexture } from './logoTexture'
 import { palette } from './palette'
 import { createProgress, segment, stageAt, stagger, type Progress } from './stageTimeline'
+import { createShowClock, type ShowClock } from './showClock'
+import { showColour } from './showColours'
+import {
+  CAMERA_Z,
+  DJ_Z,
+  easeInOut,
+  easeLock,
+  easeOut,
+  FLOOR,
+  LAYOUT,
+  TRUSS_TOP,
+  trussJoints,
+  type Layout,
+} from './stageLayout'
+import { LedWall } from './LedWall'
+import { DjBooth } from './DjBooth'
+import { Haze } from './Haze'
+import { People } from './People'
 
 /**
  * The hero stage (STORYBOARD 01). Every part reads the shared scroll progress
- * each frame. frameloop="demand": a frame is drawn only when progress changes.
- *
- * Batch A: truss draws itself, speakers rise and drop, lights switch on.
- * Batch B: colour cues, sweeps, crowd, camera pull-back.
+ * and the show clock each frame. frameloop="demand": a frame is drawn when the
+ * scroll moves, and continuously only while the timed show plays on screen.
  */
 
-const TRUSS_TOP = 3.4
-const FLOOR = -2.6
-const BEAM_HEIGHT = 7.4
 const CHORD = 0.14 // half the truss width
 const LACE_STEP = 0.3
+/** Corner block where a tower meets the top span, and the base plate under each tower. */
+const ELBOW = 0.36
+const PLATE = 0.62
 
-const easeLock = gsap.parseEase('back.out(1.5)')
-const easeOut = gsap.parseEase('power3.out')
-
-/** Desktop gets the wide stage; phones (portrait) get a narrower one so the beams stay in frame. */
-const LAYOUT = {
-  wide: { span: 4.4, towerX: 5.6, speakerX: 4.85, subX: 4.4, fov: 42, dollyFrom: 13.5 },
-  // phones start further back so both truss towers are in frame while they draw
-  compact: { span: 1.9, towerX: 2.75, speakerX: 2.45, subX: 2.2, fov: 52, dollyFrom: 17 },
-} as const
-type Layout = (typeof LAYOUT)[keyof typeof LAYOUT]
 
 /** Redraw when the scroll moves (the canvas only renders on demand). */
 function ProgressDriver({ progress }: { progress: Progress }) {
@@ -53,12 +57,43 @@ function ProgressDriver({ progress }: { progress: Progress }) {
   return null
 }
 
-const CAMERA_Z = 11
+/**
+ * Runs the show clock. While the timed show is live, not paused and on screen,
+ * it asks for the next frame itself; otherwise frames are only drawn on scroll.
+ */
+function Animator({ progress, clock }: { progress: Progress; clock: ShowClock }) {
+  const gl = useThree((s) => s.gl)
+  const invalidate = useThree((s) => s.invalidate)
+  const onScreen = useRef(true)
 
-/** The camera creeps forward while the stage builds. */
+  useEffect(() => {
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen.current = entry.isIntersecting
+      if (entry.isIntersecting) invalidate()
+    })
+    io.observe(gl.domElement)
+    return () => io.disconnect()
+  }, [gl, invalidate])
+  useEffect(() => clock.subscribe(() => invalidate()), [clock, invalidate])
+
+  useFrame((state, dt) => {
+    const { live } = stageAt(progress.get())
+    if (live > 0 && onScreen.current && !clock.paused) {
+      clock.tick(dt)
+      state.invalidate()
+    }
+  })
+  return null
+}
+
+/** The camera creeps forward while the stage builds, then pulls back over the crowd at showtime. */
 function CameraDolly({ progress, from }: { progress: Progress; from: number }) {
   useFrame(({ camera }) => {
-    camera.position.z = from - (from - CAMERA_Z) * easeOut(segment(progress.get(), 0, 0.6))
+    const p = progress.get()
+    const { show } = stageAt(p)
+    const pull = easeInOut(show)
+    camera.position.z = from - (from - CAMERA_Z) * easeOut(segment(p, 0, 0.6)) + 1.6 * pull
+    camera.position.y = 0.2 + 0.35 * pull
   })
   return null
 }
@@ -115,6 +150,33 @@ function buildTrussLines(towerX: number) {
     }
   }
 
+  // joints: floor plates draw first, corner elbows as each tower reaches the top
+  const { elbows, plates } = trussJoints(towerX)
+  for (const [px, py] of plates) {
+    const h = PLATE / 2
+    const sq: Vec[] = [
+      [px - h, py, -h],
+      [px + h, py, -h],
+      [px + h, py, h],
+      [px - h, py, h],
+    ]
+    sq.forEach((a, i) => lines.push({ a, b: sq[(i + 1) % 4], t: 0 }))
+  }
+  for (const [ex, ey] of elbows) {
+    const h = ELBOW / 2
+    for (const [u, v] of [
+      [-h, -h],
+      [-h, h],
+      [h, -h],
+      [h, h],
+    ]) {
+      // the 12 edges of the corner block
+      lines.push({ a: [ex - h, ey + u, v], b: [ex + h, ey + u, v], t: 0.5 })
+      lines.push({ a: [ex + u, ey - h, v], b: [ex + u, ey + h, v], t: 0.5 })
+      lines.push({ a: [ex + u, ey + v, -h], b: [ex + u, ey + v, h], t: 0.5 })
+    }
+  }
+
   lines.sort((p, q) => p.t - q.t)
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new Float32BufferAttribute(lines.flatMap((l) => [...l.a, ...l.b]), 3))
@@ -144,6 +206,7 @@ function Truss({ towerX, progress }: { towerX: number; progress: Progress }) {
   })
 
   const towerHeight = TRUSS_TOP - FLOOR
+  const joints = trussJoints(towerX)
   const metal = { color: palette.ash, metalness: 0.9, roughness: 0.3, transparent: true, opacity: 0 }
   return (
     <group>
@@ -153,7 +216,7 @@ function Truss({ towerX, progress }: { towerX: number; progress: Progress }) {
       <group ref={solid} visible={false}>
         {CORNERS.map(([a, b]) => (
           <mesh key={`top-${a}-${b}`} position={[0, TRUSS_TOP + a, b]}>
-            <boxGeometry args={[towerX * 2 + 0.3, 0.035, 0.035]} />
+            <boxGeometry args={[towerX * 2, 0.035, 0.035]} />
             <meshStandardMaterial {...metal} />
           </mesh>
         ))}
@@ -165,6 +228,18 @@ function Truss({ towerX, progress }: { towerX: number; progress: Progress }) {
             </mesh>
           )),
         )}
+        {joints.elbows.map(([ex, ey]) => (
+          <mesh key={`elbow-${ex}`} position={[ex, ey, 0]}>
+            <boxGeometry args={[ELBOW, ELBOW, ELBOW]} />
+            <meshStandardMaterial {...metal} color={palette.ink800} metalness={0.8} roughness={0.35} />
+          </mesh>
+        ))}
+        {joints.plates.map(([px, py]) => (
+          <mesh key={`plate-${px}`} position={[px, py + 0.015, 0]}>
+            <boxGeometry args={[PLATE, 0.03, PLATE]} />
+            <meshStandardMaterial {...metal} color={palette.ink800} metalness={0.8} roughness={0.35} />
+          </mesh>
+        ))}
       </group>
     </group>
   )
@@ -173,10 +248,14 @@ function Truss({ towerX, progress }: { towerX: number; progress: Progress }) {
 /* ---------- Speakers ---------- */
 
 const ARRAY_BOXES = 6
+/** Badges are printed, not lit: a little under full white so they don't glow. */
+const BADGE = palette.ash
 
 /** Subwoofers rise out of the floor; the line array drops from above and locks on, box by box. */
 function SpeakerStack({ side, layout, progress }: { side: -1 | 1; layout: Layout; progress: Progress }) {
   const x = side * layout.speakerX
+  const invalidate = useThree((st) => st.invalidate)
+  const logo = useMemo(() => getLogoTexture(() => invalidate()), [invalidate])
   const boxes = useRef<Array<Group | null>>([])
   const subs = useRef<Group>(null)
 
@@ -202,98 +281,37 @@ function SpeakerStack({ side, layout, progress }: { side: -1 | 1; layout: Layout
             boxes.current[i] = el
           }}
         >
-          <mesh position={[x, TRUSS_TOP - 0.55 - i * 0.36, 0.5]} rotation={[i * 0.045, side * -0.18, 0]}>
-            <boxGeometry args={[0.95, 0.32, 0.6]} />
-            <meshStandardMaterial color={palette.ink900} metalness={0.25} roughness={0.6} />
-          </mesh>
+          <group position={[x, TRUSS_TOP - 0.55 - i * 0.36, 0.5]} rotation={[i * 0.045, side * -0.18, 0]}>
+            <mesh>
+              <boxGeometry args={[0.95, 0.32, 0.6]} />
+              <meshStandardMaterial color={palette.ink900} metalness={0.25} roughness={0.6} />
+            </mesh>
+            {/* small CLS badge on the bottom box of the hang */}
+            {i === ARRAY_BOXES - 1 && (
+              <mesh position={[0, 0, 0.301]}>
+                <planeGeometry args={[0.2, 0.2]} />
+                <meshBasicMaterial map={logo} transparent color={BADGE} />
+              </mesh>
+            )}
+          </group>
         </group>
       ))}
       <group ref={subs}>
         {[0, 1].map((i) => (
-          <mesh key={`sub-${i}`} position={[side * layout.subX, FLOOR + 0.38 + i * 0.76, 0.9]} rotation={[0, side * -0.2, 0]}>
-            <boxGeometry args={[1.2, 0.74, 0.95]} />
-            <meshStandardMaterial color={palette.ink900} metalness={0.25} roughness={0.6} />
-          </mesh>
+          <group key={`sub-${i}`} position={[side * layout.subX, FLOOR + 0.38 + i * 0.76, 0.9]} rotation={[0, side * -0.2, 0]}>
+            <mesh>
+              <boxGeometry args={[1.2, 0.74, 0.95]} />
+              <meshStandardMaterial color={palette.ink900} metalness={0.25} roughness={0.6} />
+            </mesh>
+            {/* small CLS badge on the top bass box */}
+            {i === 1 && (
+              <mesh position={[0, 0.2, 0.476]}>
+                <planeGeometry args={[0.24, 0.24]} />
+                <meshBasicMaterial map={logo} transparent color={BADGE} />
+              </mesh>
+            )}
+          </group>
         ))}
-      </group>
-    </group>
-  )
-}
-
-/* ---------- Moving heads ---------- */
-
-type Fixture = { x: number; tiltZ: number; tiltX: number; color: string; intensity: number }
-
-function makeFixtures(count: number, span: number): Fixture[] {
-  return Array.from({ length: count }, (_, i) => {
-    const t = count === 1 ? 0.5 : i / (count - 1)
-    const x = -span + t * span * 2
-    const inward = -x / span // +1 on the far left, -1 on the far right
-    const crossing = i % 2 === 0 ? 1 : -0.55 // alternate beams cross over
-    const isCentre = i === Math.floor(count / 2)
-    return {
-      x,
-      tiltZ: inward * 0.36 * crossing,
-      tiltX: 0.22 + (i % 3) * 0.05,
-      color: isCentre ? palette.bone : palette.signal,
-      intensity: isCentre ? 0.7 : 1.5,
-    }
-  })
-}
-
-const LENS_OFF = new Color(palette.ink800)
-
-function MovingHead({
-  fixture,
-  index,
-  count,
-  progress,
-}: {
-  fixture: Fixture
-  index: number
-  count: number
-  progress: Progress
-}) {
-  const { x, tiltZ, tiltX, color, intensity } = fixture
-  const beam = useMemo(() => createBeamMaterial(color, 0), [color])
-  const lensOn = useMemo(() => new Color(color), [color])
-  const lens = useRef<MeshBasicMaterial>(null)
-  const rig = useRef<Group>(null)
-  const cone = useRef<Mesh<ConeGeometry, ShaderMaterial>>(null)
-
-  useEffect(() => () => beam.dispose(), [beam])
-
-  useFrame(() => {
-    const { speakers, lights } = stageAt(progress.get())
-    // hangs on the truss together with the line arrays
-    const hang = segment(speakers, 0.5, 1)
-    if (rig.current) {
-      rig.current.visible = hang > 0
-      rig.current.position.y = TRUSS_TOP - 0.35 + 4 * (1 - easeLock(hang))
-    }
-    const on = stagger(lights, index, count, 0.45)
-    if (cone.current) cone.current.material.uniforms.uIntensity.value = intensity * on
-    lens.current?.color.lerpColors(LENS_OFF, lensOn, on)
-  })
-
-  return (
-    <group ref={rig} position={[x, TRUSS_TOP - 0.35, 0]}>
-      <mesh position={[0, 0.2, 0]}>
-        <boxGeometry args={[0.38, 0.12, 0.26]} />
-        <meshStandardMaterial color={palette.ink800} metalness={0.6} roughness={0.4} />
-      </mesh>
-      <group rotation={[tiltX, 0, tiltZ]}>
-        <mesh>
-          <cylinderGeometry args={[0.15, 0.18, 0.3, 24]} />
-          <meshStandardMaterial color={palette.ink900} metalness={0.7} roughness={0.35} />
-        </mesh>
-        <mesh position={[0, -0.16, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <circleGeometry args={[0.12, 24]} />
-          <meshBasicMaterial ref={lens} color={palette.ink800} />
-        </mesh>
-        <mesh ref={cone} position={[0, -0.16 - BEAM_HEIGHT / 2, 0]} material={beam}>
-          <coneGeometry args={[1.35, BEAM_HEIGHT, 48, 1, true]} />
-        </mesh>
       </group>
     </group>
   )
@@ -302,18 +320,27 @@ function MovingHead({
 /* ---------- Room light ---------- */
 
 /** A dim red rim light shows the speakers arriving; it reaches full strength with the moving heads. */
-function RoomLights({ progress }: { progress: Progress }) {
+const RED = new Color(palette.signal)
+
+function RoomLights({ progress, clock }: { progress: Progress; clock: ShowClock }) {
   const back = useRef<DirectionalLight>(null)
   const floor = useRef<PointLight>(null)
+  const rigFill = useRef<PointLight>(null)
   useFrame(() => {
-    const { speakers, lights } = stageAt(progress.get())
+    const { speakers, lights, live } = stageAt(progress.get())
+    if (rigFill.current) rigFill.current.intensity = 4 * speakers
     if (back.current) back.current.intensity = 1.6 * (0.45 * speakers + 0.55 * lights)
-    if (floor.current) floor.current.intensity = 22 * lights
+    if (floor.current) {
+      floor.current.intensity = 22 * lights * (1 - 0.45 * live)
+      showColour(floor.current.color, RED, clock.time, 0, live)
+    }
   })
   return (
     <>
       <ambientLight intensity={0.12} />
       <directionalLight ref={back} position={[0, 3, -6]} intensity={0} color={palette.signal} />
+      {/* soft white work light in front of the truss: shows the fixtures' shape */}
+      <pointLight ref={rigFill} position={[0, TRUSS_TOP - 1.2, 2.6]} intensity={0} distance={9} decay={1.6} color={palette.bone} />
       <pointLight ref={floor} position={[0, FLOOR + 0.6, 1.5]} intensity={0} distance={10} decay={1.4} color={palette.signal} />
     </>
   )
@@ -322,13 +349,16 @@ function RoomLights({ progress }: { progress: Progress }) {
 /* ---------- Scene ---------- */
 
 const FINISHED = createProgress(1)
+const STILL = createShowClock(true)
 
 export default function StageScene({
   progress = FINISHED,
+  clock = STILL,
   fixtures = 7,
   compact = false,
 }: {
   progress?: Progress
+  clock?: ShowClock
   fixtures?: number
   compact?: boolean
 }) {
@@ -343,17 +373,22 @@ export default function StageScene({
       aria-hidden="true"
     >
       <ProgressDriver progress={progress} />
+      <Animator progress={progress} clock={clock} />
       <CameraDolly progress={progress} from={layout.dollyFrom} />
       <color attach="background" args={[palette.ink950]} />
       <fog attach="fog" args={[palette.ink950, 9, 22]} />
-      <RoomLights progress={progress} />
+      <RoomLights progress={progress} clock={clock} />
 
       <Truss towerX={layout.towerX} progress={progress} />
       <SpeakerStack side={-1} layout={layout} progress={progress} />
       <SpeakerStack side={1} layout={layout} progress={progress} />
+      <LedWall layout={layout} progress={progress} clock={clock} />
+      <DjBooth layout={layout} progress={progress} clock={clock} />
       {heads.map((f, i) => (
-        <MovingHead key={f.x} fixture={f} index={i} count={heads.length} progress={progress} />
+        <MovingHead key={f.x} fixture={f} index={i} count={heads.length} progress={progress} clock={clock} />
       ))}
+      <Haze progress={progress} clock={clock} />
+      <People layout={layout} progress={progress} clock={clock} djZ={DJ_Z} />
 
       {/* back wall and floor */}
       <mesh position={[0, 0, -4]}>

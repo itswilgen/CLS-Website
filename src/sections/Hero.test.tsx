@@ -27,4 +27,18 @@ describe('Hero (scroll story)', () => {
     expect(screen.getByText(/Scroll to start the show/)).toBeInTheDocument()
     expect(container.querySelector('img[src="/brand/cls-logo.svg"]')).toBeInTheDocument()
   })
+  it('tells the story in four cue headlines before the title', () => {
+    render(<Hero />)
+    for (const line of [/starts in the dark/i, /bring the sound/i, /then the lights/i, /showtime/i]) {
+      expect(screen.getByText(line)).toBeInTheDocument()
+    }
+  })
+
+  it('has a Pause show button so the moving lights can be stopped (WCAG 2.2.2)', () => {
+    render(<Hero />)
+    const pause = screen.getByRole('button', { name: 'Pause show' })
+    expect(pause).toHaveAttribute('aria-pressed', 'false')
+    fireEvent.click(pause)
+    expect(pause).toHaveAttribute('aria-pressed', 'true')
+  })
 })

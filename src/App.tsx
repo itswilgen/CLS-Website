@@ -4,7 +4,28 @@ import { Home } from './Home'
 // The design-token page stays available for checking the system. It is lazy, so visitors never download it.
 const TokenPreview = lazy(() => import('./dev/TokenPreview').then((m) => ({ default: m.TokenPreview })))
 
+const FixturePreview = lazy(() => import('./dev/FixturePreview').then((m) => ({ default: m.FixturePreview })))
+
+// dev server only: the Mixamo converter never ships to visitors
+const PeopleConvert = import.meta.env.DEV
+  ? lazy(() => import('./dev/PeopleConvert').then((m) => ({ default: m.PeopleConvert })))
+  : null
+
 export default function App() {
+  if (PeopleConvert && window.location.pathname.startsWith('/people-convert')) {
+    return (
+      <Suspense fallback={null}>
+        <PeopleConvert />
+      </Suspense>
+    )
+  }
+  if (window.location.pathname.startsWith('/fixture')) {
+    return (
+      <Suspense fallback={null}>
+        <FixturePreview />
+      </Suspense>
+    )
+  }
   if (window.location.pathname.startsWith('/tokens')) {
     return (
       <Suspense fallback={null}>

@@ -30,14 +30,18 @@ export function cueIndex(p: number) {
 export type StageState = {
   /** Truss lines drawn, 0..1 */
   truss: number
-  /** Speakers risen / dropped into place, 0..1 */
+  /** Speakers, LED wall and DJ booth risen / dropped into place, 0..1 */
   speakers: number
-  /** Moving heads switched on, 0..1 */
+  /** Moving heads switched on (red), 0..1 */
   lights: number
-  /** Full show: sweeps and colour cycle, 0..1 (batch B) */
+  /** LED wall powered on, 0..1 */
+  led: number
+  /** Timed show running: sweeps and colour changes fade in, 0..1 */
+  live: number
+  /** Crowd rises into view, 0..1 */
+  crowd: number
+  /** Showtime cue: camera pulls back, 0..1 */
   show: number
-  /** Lights settle back to red, 0..1 (batch B) */
-  settle: number
 }
 
 export function stageAt(p: number): StageState {
@@ -45,9 +49,35 @@ export function stageAt(p: number): StageState {
     truss: segment(p, 0.02, CUES[0].end),
     speakers: segment(p, CUES[1].start, CUES[1].end),
     lights: segment(p, CUES[2].start, CUES[2].end),
+    led: segment(p, 0.55, 0.65),
+    live: segment(p, CUES[3].start, 0.68),
+    crowd: segment(p, 0.62, 0.8),
     show: segment(p, CUES[3].start, CUES[3].end),
-    settle: segment(p, CUES[4].start, 0.95),
   }
+}
+
+const smooth = (t: number) => t * t * (3 - 2 * t)
+
+/** The standby screen fades out over the first bit of scroll. */
+export function standbyFade(p: number) {
+  return 1 - smooth(segment(p, 0.004, 0.045))
+}
+
+/** Scroll it takes a cue headline to fade in or out. */
+const HEADLINE_FADE = 0.035
+
+/**
+ * Opacity and vertical offset (-1..1: below, in place, above) of cue headline i,
+ * tied to the scroll. It rises in at the start of its cue and drifts up and out
+ * at the end, so one line hands over to the next without a jump.
+ */
+export function cueFade(p: number, i: number) {
+  const { start, end } = CUES[i]
+  // the first line waits for the standby screen to clear
+  const from = i === 0 ? 0.03 : start
+  const fadeIn = smooth(segment(p, from, from + HEADLINE_FADE))
+  const fadeOut = smooth(segment(p, end - HEADLINE_FADE, end))
+  return { opacity: fadeIn * (1 - fadeOut), y: 1 - fadeIn - fadeOut }
 }
 
 /**

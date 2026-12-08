@@ -27,3 +27,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Mixamo source files: used to build the site, never shared as raw files (Adobe terms)
+brand/3d/mixamo/
