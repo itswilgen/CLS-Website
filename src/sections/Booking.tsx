@@ -1,20 +1,36 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Info, ListChecks, MessageCircle, Phone, Smartphone } from 'lucide-react'
+import { AlertCircle, CircleCheck, Info, ListChecks, MessageCircle, Phone, Smartphone } from 'lucide-react'
 import { booking, picker } from '../content/site'
 import { Button } from '../components/Button'
 import { Checkbox, Field, SelectField, TextareaField } from '../components/Field'
 import { bookingDraft, type BookingDraft } from '../lib/bookingDraft'
+import {
+  FIELDS,
+  localToday,
+  looksLikeBot,
+  sendInquiry,
+  validateInquiry,
+  type Errors,
+  type FieldName,
+  type FormValues,
+} from '../lib/bookingForm'
 
 const contactIcons = { messenger: MessageCircle, call: Phone, sms: Smartphone } as const
 
+type Status = 'idle' | 'sending' | 'sent' | 'failed' | 'not-connected'
+
 /**
- * Phase 1: layout only. The form is not connected yet, so submitting says so honestly.
- * Phase 4 adds input checks and sending (see docs/SECURITY.md).
+ * The booking form. Checked in the browser, then sent to CLS by email through Web3Forms
+ * (docs/SECURITY.md). Without an access key it says honestly that it is not connected yet.
  */
 export function Booking() {
-  const [notice, setNotice] = useState(false)
+  const [status, setStatus] = useState<Status>('idle')
+  const [errors, setErrors] = useState<Errors>({})
   const [filled, setFilled] = useState<string | null>(null)
   const form = useRef<HTMLFormElement>(null)
+  /** When the visitor started on the form, for the "too fast to be a person" spam check. */
+  const startedAt = useRef(0)
+  const [today] = useState(() => localToday())
   /** The last message the picker wrote, so a newer pick may replace it (but never the visitor's own words). */
   const lastDraft = useRef('')
 
@@ -34,17 +50,59 @@ export function Booking() {
         message.value = draft.message
         lastDraft.current = draft.message
       }
+      setErrors((e) => ({ ...e, eventType: undefined, crowd: undefined }))
       setFilled(draft.packageName)
     }
+    startedAt.current = Date.now()
     const waiting = bookingDraft.get()
     if (waiting) fill(waiting)
     return bookingDraft.subscribe(fill)
   }, [])
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    setNotice(true)
+  const finish = (el: HTMLFormElement) => {
+    el.reset()
+    lastDraft.current = ''
+    startedAt.current = Date.now()
+    setFilled(null)
+    setStatus('sent')
   }
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const el = event.currentTarget
+    if (status === 'sending') return
+    const data = new FormData(el)
+    const read = (name: string) => String(data.get(name) ?? '')
+    const values = Object.fromEntries(FIELDS.map((f) => [f, read(f)])) as FormValues
+
+    const result = validateInquiry(values, localToday())
+    if (!result.ok) {
+      setErrors(result.errors)
+      setStatus('idle')
+      const first = FIELDS.find((f) => result.errors[f])
+      const field = first && el.elements.namedItem(first)
+      if (field instanceof HTMLElement) field.focus()
+      return
+    }
+    setErrors({})
+
+    // Bots get the same thank-you, so they learn nothing. Nothing is sent.
+    if (looksLikeBot({ honeypot: read('company'), startedAt: startedAt.current, now: Date.now() })) return finish(el)
+
+    setStatus('sending')
+    const outcome = await sendInquiry(result.data, { accessKey: import.meta.env.VITE_WEB3FORMS_KEY ?? '' })
+    if (outcome === 'sent') finish(el)
+    else setStatus(outcome)
+  }
+
+  /** Typing in a field clears its old error. */
+  const onChange = (event: FormEvent<HTMLFormElement>) => {
+    const name = (event.target as HTMLInputElement).name as FieldName
+    if (errors[name]) setErrors((e) => ({ ...e, [name]: undefined }))
+    if (status === 'sent' || status === 'failed') setStatus('idle')
+  }
+
+  const sending = status === 'sending'
 
   return (
     <section id="book" aria-labelledby="book-title" className="border-t border-line bg-ink-900">
@@ -80,8 +138,10 @@ export function Booking() {
         <form
           ref={form}
           aria-label="Booking inquiry"
+          noValidate // our own messages, under each field, instead of the browser's bubbles
           onSubmit={onSubmit}
-          className="grid gap-6 border border-line bg-ink-950 p-5 sm:grid-cols-2 md:p-8 lg:col-span-7"
+          onChange={onChange}
+          className="relative grid gap-6 border border-line bg-ink-950 p-5 sm:grid-cols-2 md:p-8 lg:col-span-7"
         >
           {filled && (
             <p role="status" className="flex items-start gap-2 border-l-2 border-signal pl-3 text-sm text-bone sm:col-span-2">
@@ -89,28 +149,89 @@ export function Booking() {
               {picker.filledNote.replace('{package}', filled)}
             </p>
           )}
-          <Field label="Your name" name="name" autoComplete="name" required className="sm:col-span-2" />
-          <Field label="Mobile number" name="mobile" type="tel" autoComplete="tel" inputMode="tel" required />
-          <SelectField label="Event type" name="eventType" options={picker.eventTypes} placeholder="Choose one" required />
-          <Field label="Event date" name="date" type="date" required />
-          <SelectField label="Crowd size" name="crowd" options={picker.crowdSizes} placeholder="Choose one" required />
-          <Field label="Venue and town" name="venue" required className="sm:col-span-2" />
+          <Field label="Your name" name="name" autoComplete="name" required error={errors.name} className="sm:col-span-2" />
+          <Field
+            label="Mobile number"
+            name="mobile"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            placeholder="0917 123 4567"
+            required
+            error={errors.mobile}
+          />
+          <SelectField
+            label="Event type"
+            name="eventType"
+            options={picker.eventTypes}
+            placeholder="Choose one"
+            required
+            error={errors.eventType}
+          />
+          <Field label="Event date" name="date" type="date" min={today} required error={errors.date} />
+          <SelectField
+            label="Crowd size"
+            name="crowd"
+            options={picker.crowdSizes}
+            placeholder="Choose one"
+            required
+            error={errors.crowd}
+          />
+          <Field label="Venue and town" name="venue" required error={errors.venue} className="sm:col-span-2" />
           <TextareaField
             label="Message"
             name="message"
+            maxLength={1000}
             hint="Optional. Program, start time, anything we should know."
+            error={errors.message}
             className="sm:col-span-2"
           />
-          <Checkbox label={booking.consent} name="consent" required className="sm:col-span-2" />
+
+          {/* Spam trap: people never see or fill this. Bots that fill every field give themselves away. */}
+          <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
+            <label>
+              Company
+              <input type="text" name="company" tabIndex={-1} autoComplete="off" />
+            </label>
+          </div>
+
+          <div className="flex flex-col gap-3 sm:col-span-2">
+            <Checkbox label={booking.consent} name="consent" required error={errors.consent} />
+            <details className="group ml-8 text-sm text-ash">
+              <summary className="w-fit cursor-pointer text-bone underline decoration-line underline-offset-4 transition-colors duration-150 ease-out hover:decoration-bone">
+                {booking.privacy.title}
+              </summary>
+              <dl className="mt-3 grid gap-2 sm:grid-cols-[auto_1fr] sm:gap-x-4">
+                {booking.privacy.points.map((p) => (
+                  <div key={p.label} className="contents">
+                    <dt className="type-label text-xs text-bone">{p.label}</dt>
+                    <dd className="max-w-[60ch]">{p.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+          </div>
 
           <div className="flex flex-col gap-4 sm:col-span-2">
-            <Button type="submit" className="sm:self-start">
-              Send inquiry
+            <Button type="submit" disabled={sending} className="sm:self-start">
+              {sending ? booking.sending : 'Send inquiry'}
             </Button>
-            {notice && (
+            {status === 'sent' && (
+              <p role="status" className="flex items-start gap-2 text-sm text-bone">
+                <CircleCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-light-sky" strokeWidth={1.5} />
+                {booking.sent}
+              </p>
+            )}
+            {status === 'not-connected' && (
               <p role="status" className="flex items-start gap-2 text-sm text-bone">
                 <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-light-sky" strokeWidth={1.5} />
                 {booking.notConnected}
+              </p>
+            )}
+            {status === 'failed' && (
+              <p role="alert" className="flex items-start gap-2 text-sm text-signal-bright">
+                <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} />
+                {booking.failed}
               </p>
             )}
           </div>

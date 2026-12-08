@@ -36,13 +36,18 @@ export function Field({ label, hint, error, forceFocus, id, className, ...rest }
           {hint}
         </p>
       )}
-      {error && (
-        <p id={errorId} className="flex items-center gap-2 text-sm text-signal-bright">
-          <AlertCircle aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
-          {error}
-        </p>
-      )}
+      {error && <ErrorText id={errorId}>{error}</ErrorText>}
     </div>
+  )
+}
+
+/** The message under a field that says what to fix. Linked to the field with aria-describedby. */
+function ErrorText({ id, children }: { id: string; children: string }) {
+  return (
+    <p id={id} className="flex items-center gap-2 text-sm text-signal-bright">
+      <AlertCircle aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
+      {children}
+    </p>
   )
 }
 
@@ -61,12 +66,14 @@ type SelectFieldProps = ComponentProps<'select'> & {
   label: string
   options: readonly string[]
   placeholder?: string
+  error?: string
 }
 
 /** A labelled native select, so phones show their own picker. */
-export function SelectField({ label, options, placeholder, id, className, defaultValue, ...rest }: SelectFieldProps) {
+export function SelectField({ label, options, placeholder, error, id, className, defaultValue, ...rest }: SelectFieldProps) {
   const autoId = useId()
   const selectId = id ?? autoId
+  const errorId = `${selectId}-error`
   return (
     <div className={cx('flex flex-col gap-2', className)}>
       <label htmlFor={selectId} className="text-sm font-medium text-bone">
@@ -77,7 +84,9 @@ export function SelectField({ label, options, placeholder, id, className, defaul
           {...rest}
           id={selectId}
           defaultValue={defaultValue ?? (placeholder ? '' : undefined)}
-          className={cx('h-12 cursor-pointer appearance-none pr-12 pl-4', control())}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
+          className={cx('h-12 cursor-pointer appearance-none pr-12 pl-4', control(error))}
         >
           {placeholder && (
             <option value="" disabled>
@@ -96,17 +105,20 @@ export function SelectField({ label, options, placeholder, id, className, defaul
           strokeWidth={1.5}
         />
       </div>
+      {error && <ErrorText id={errorId}>{error}</ErrorText>}
     </div>
   )
 }
 
-type TextareaFieldProps = ComponentProps<'textarea'> & { label: string; hint?: string }
+type TextareaFieldProps = ComponentProps<'textarea'> & { label: string; hint?: string; error?: string }
 
 /** A labelled multi-line text box. */
-export function TextareaField({ label, hint, id, className, rows = 4, ...rest }: TextareaFieldProps) {
+export function TextareaField({ label, hint, error, id, className, rows = 4, ...rest }: TextareaFieldProps) {
   const autoId = useId()
   const areaId = id ?? autoId
   const hintId = `${areaId}-hint`
+  const errorId = `${areaId}-error`
+  const describedBy = [hint && !error ? hintId : null, error ? errorId : null].filter(Boolean).join(' ')
   return (
     <div className={cx('flex flex-col gap-2', className)}>
       <label htmlFor={areaId} className="text-sm font-medium text-bone">
@@ -116,46 +128,55 @@ export function TextareaField({ label, hint, id, className, rows = 4, ...rest }:
         {...rest}
         id={areaId}
         rows={rows}
-        aria-describedby={hint ? hintId : undefined}
-        className={cx('resize-y px-4 py-3', control())}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy || undefined}
+        className={cx('resize-y px-4 py-3', control(error))}
       />
-      {hint && (
+      {hint && !error && (
         <p id={hintId} className="text-sm text-ash">
           {hint}
         </p>
       )}
+      {error && <ErrorText id={errorId}>{error}</ErrorText>}
     </div>
   )
 }
 
-type CheckboxProps = Omit<ComponentProps<'input'>, 'type'> & { label: string }
+type CheckboxProps = Omit<ComponentProps<'input'>, 'type'> & { label: string; error?: string }
 
 /** A real checkbox with a custom box. The whole label is the click target. */
-export function Checkbox({ label, id, className, ...rest }: CheckboxProps) {
+export function Checkbox({ label, error, id, className, ...rest }: CheckboxProps) {
   const autoId = useId()
   const boxId = id ?? autoId
+  const errorId = `${boxId}-error`
   return (
-    <div className={cx('flex items-start gap-3', className)}>
-      <span className="relative mt-0.5 grid size-5 shrink-0 place-items-center">
-        <input
-          {...rest}
-          id={boxId}
-          type="checkbox"
-          className={cx(
-            'peer size-5 cursor-pointer appearance-none rounded-sharp border border-ash bg-ink-800',
-            'transition-colors duration-150 ease-out hover:border-bone checked:border-signal checked:bg-signal',
-            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bone',
-          )}
-        />
-        <Check
-          aria-hidden="true"
-          className="pointer-events-none absolute size-3.5 text-bone opacity-0 peer-checked:opacity-100"
-          strokeWidth={2.5}
-        />
-      </span>
-      <label htmlFor={boxId} className="cursor-pointer text-sm text-bone">
-        {label}
-      </label>
+    <div className={cx('flex flex-col gap-2', className)}>
+      <div className="flex items-start gap-3">
+        <span className="relative mt-0.5 grid size-5 shrink-0 place-items-center">
+          <input
+            {...rest}
+            id={boxId}
+            type="checkbox"
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? errorId : undefined}
+            className={cx(
+              'peer size-5 cursor-pointer appearance-none rounded-sharp border bg-ink-800',
+              error ? 'border-signal-bright' : 'border-ash',
+              'transition-colors duration-150 ease-out hover:border-bone checked:border-signal checked:bg-signal',
+              'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bone',
+            )}
+          />
+          <Check
+            aria-hidden="true"
+            className="pointer-events-none absolute size-3.5 text-bone opacity-0 peer-checked:opacity-100"
+            strokeWidth={2.5}
+          />
+        </span>
+        <label htmlFor={boxId} className="cursor-pointer text-sm text-bone">
+          {label}
+        </label>
+      </div>
+      {error && <ErrorText id={errorId}>{error}</ErrorText>}
     </div>
   )
 }

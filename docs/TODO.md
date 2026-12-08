@@ -29,6 +29,11 @@
 - [x] Phase 3 batch B approved and committed (2026-12-08): draft rule in `src/lib/recommendPackage.ts` (crowd → package, outdoor and concerts one step up, capped at Concert), stage sketch grows with the package, package card ("Ask for a quote", "CLS confirms" note), "Ask about this package" fills event type, crowd size and message in the booking form (never overwrites the visitor's own message)
 - [x] Phase 3 batch C decisions (2026-12-08): each lighting cue plays once per visit; sounds at the hero cues and the section cues
 - [x] Phase 3 batch C approved and committed (2026-12-08): lighting cues before 02, 04, 06 (`src/components/LightingCues.tsx`), sounds made in code (`src/lib/sound.ts`), header hides on scroll down
+- [x] Phase 4 plan and decisions (2026-12-08): 4 batches; Web3Forms; Cloudflare Pages hosting; cookieless analytics; gallery keeps placeholders
+- [x] Phase 4 batch A approved and committed (2026-12-08): checks in `src/lib/bookingForm.ts`, errors under each field (focus goes to the first), Sending / Thank you / not sent states, hidden `company` honeypot, 3 s minimum fill time, privacy notice, `.env.example`
+- [ ] CLS confirms the privacy notice: how long inquiries are kept, and the contact for requests to see or delete details
+- [ ] `npm audit` (the audit server was down on 2026-12-08; run it again in batch D)
+- [ ] Wilgen creates a free Web3Forms account and puts the access key in `.env` (never in git)
 - [ ] Speed test on a mid-range Android (45 fps or more) — after the whole site is built
 
 ## Waiting on Wilgen / CLS

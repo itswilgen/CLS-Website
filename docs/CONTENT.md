@@ -14,7 +14,7 @@ Defaults chosen by Wilgen on 2026-12-08 are marked **[default]**.
 | Facebook page | TODO(content), also used for the Messenger link `m.me/<page>` |
 | Email | TODO(content), where the booking form is sent |
 | Years in business | TODO(content) |
-| Domain | TODO(content). Hosting is Vercel **[default]**. |
+| Domain | TODO(content). Hosting is Cloudflare Pages (Wilgen's choice 2026-12-08; Vercel's free plan is non-commercial only). |
 
 ## Service area **[default]**
 Bindoy and nearby towns in Negros Oriental, plus "ask us for events further away".

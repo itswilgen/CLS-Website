@@ -247,6 +247,35 @@ export const booking = {
   ],
   consent: 'I agree that CLS may use my details to reply to this inquiry.',
   notConnected: 'Online booking opens soon. Your inquiry was not sent yet.',
+  sending: 'Sending…',
+  sent: 'Thank you! Your inquiry was sent. CLS will get back to you on the mobile number you gave.',
+  failed: 'Your inquiry was not sent. Check your internet connection and try again.',
+  errors: {
+    nameShort: 'Please write your name (at least 2 letters).',
+    nameLong: 'Please keep your name under 80 characters.',
+    mobile: 'Please enter a Philippine mobile number, like 0917 123 4567.',
+    eventType: 'Please choose an event type.',
+    date: 'Please choose the event date.',
+    datePast: 'Please choose a date from today or later.',
+    crowd: 'Please choose a crowd size.',
+    venue: 'Please write the venue and town.',
+    message: 'Please keep the message under 1,000 characters.',
+    consent: 'Please agree, so CLS can reply to you.',
+  },
+  // Privacy notice (RA 10173). TODO(content): CLS confirms how long it keeps inquiries and the contact for requests.
+  privacy: {
+    title: 'How CLS uses your details',
+    points: [
+      { label: 'What', text: 'Your name, mobile number and event details from this form.' },
+      { label: 'Why', text: 'Only to reply to your inquiry and prepare your quote.' },
+      {
+        label: 'Who',
+        text: 'Only CLS. The form is delivered to CLS by email through a form service (Web3Forms). We never sell or share it.',
+      },
+      { label: 'How long', text: 'Only as long as CLS needs it for your inquiry and your event.' },
+      { label: 'Your rights', text: 'You can ask CLS to show, correct or delete your details at any time.' },
+    ],
+  },
 } as const
 
 export const footer = {

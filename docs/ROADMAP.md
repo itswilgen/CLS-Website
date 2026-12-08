@@ -81,8 +81,13 @@ rendered as pictures inside the giant words; sound made in code with Web Audio (
 
 ## Phase 4: Gallery, booking, SEO, polish
 **Goal:** ready for real visitors.
+Plan (2026-12-08): batch A = booking form sends; batch B = gallery + contact buttons; batch C = local SEO + headers;
+batch D = Lighthouse, accessibility, real-phone tests (incl. the Android speed test from Phase 2).
+Decisions: Web3Forms for the form; hosting on Cloudflare Pages (Vercel's free plan is non-commercial only);
+cookieless analytics (Cloudflare Web Analytics) for visits and contact-button clicks; gallery keeps labelled
+placeholders until CLS sends real photos.
 - [ ] 06 Events gallery: pinned horizontal scroll, real photos, lazy-loaded, alt text
-- [ ] 09 Booking form → email service, with validation, honeypot and privacy consent (see SECURITY)
+- [x] 09 Booking form → Web3Forms, with checks, errors under each field, sending/sent/failed states, honeypot, 3 s minimum fill time and privacy notice (batch A; needs the access key in `.env`)
 - [ ] Messenger, call and SMS buttons, with click tracking
 - [ ] Local SEO: title and description, Open Graph image, LocalBusiness JSON-LD, sitemap, robots
 - [ ] Performance pass against the budget, accessibility pass, cross-browser check (Chrome Android, Safari iOS)
@@ -90,7 +95,7 @@ rendered as pictures inside the giant words; sound made in code with Web Audio (
 **Gate:** mobile Lighthouse Performance 85+, Accessibility 95+, SEO 95+. Full ship check passes.
 
 ## Phase 5: Launch
-- [ ] Deploy to Vercel, add a domain (if CLS has one), HTTPS
+- [ ] Deploy to Cloudflare Pages, add a domain (if CLS has one), HTTPS
 - [ ] Submit to Google Search Console. Ask CLS to add the link to the Facebook page.
 - [ ] Handover notes for CLS: how to change photos, prices and contacts
 
