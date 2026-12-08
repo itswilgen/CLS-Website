@@ -53,6 +53,20 @@ Until the prices are known, the site says "Ask for a quote".
 - Messenger, Call and SMS buttons sit next to the form.
 - No booking calendar in v1.
 
+## FAQ drafts (TODO(content): CLS confirms each one)
+Written with no numbers, prices or promises. Source: `src/content/site.ts` → `faq`.
+
+| Question | Draft answer |
+|---|---|
+| How early should I book? | As early as you can, especially for weekends, December and fiesta season. Send us your date and we will tell you right away if it is free. |
+| Do you travel outside Bindoy? | Yes. We serve towns across Negros Oriental. Tell us your venue so we can plan the trip and include it in your quote. |
+| Is an operator included? | Someone from CLS runs the sound and lights during your event, so you can enjoy it. |
+| What if there is a brownout? | Ask us about a generator for your event, so the show can keep going. |
+| Do you need a deposit? | We explain the payment terms clearly when we send your quote. |
+| How long is the setup? | It depends on the size of the setup. We arrive early, so everything is built and tested before your guests come. |
+
+To check with CLS: is an operator really always included? Do they have or rent a generator?
+
 ## Language **[default]**
 English, with a few Bisaya touches:
 - Preloader: `SOUND CHECK · ISA, DUHA… ISA, DUHA.`

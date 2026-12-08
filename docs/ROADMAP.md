@@ -19,9 +19,9 @@ Setup       Still       3D stage    Section     Gallery,    Launch
 | 04 Build your show (package picker) | Partial (still layout done) |
 | 05 Gear and rentals | Partial (still layout done) |
 | 06 Events gallery | Partial (still layout done) |
-| 07 How it works | Not started |
-| 08 FAQ + service area | Not started |
-| 09 Booking + footer | Not started |
+| 07 How it works | Partial (still layout done) |
+| 08 FAQ + service area | Partial (still layout done, answers are drafts) |
+| 09 Booking + footer | Partial (layout done, form not connected) |
 
 ---
 
@@ -41,12 +41,13 @@ Setup       Still       3D stage    Section     Gallery,    Launch
 
 ## Phase 1: Still layout
 **Goal:** the whole page built, with no scroll animation yet. Real content, responsive.
-- [x] Layout shell: header (wordmark, nav, sound toggle, "Book now"), mobile menu, `main` (footer comes in batch 3)
-- [ ] All 10 sections as still layouts with real copy and placeholder art where photos are missing (batches 1–2 of 3 done: hero, bass, light show, picker, gear, gallery)
+- [x] Layout shell: header (wordmark, nav, sound toggle, "Book now"), mobile menu, `main`, footer
+- [x] All sections 01–09 as still layouts with real copy and placeholder art where photos are missing (3 batches done 2026-12-08; the 00 preloader belongs to Phase 2)
 - [x] Mobile nav, focus states, skip link
-- [ ] Content data files in `src/content/` (services, gear, packages, FAQ, towns)
+- [x] Content data in `src/content/site.ts` (services, gear, packages, FAQ, towns)
 
 **Gate:** Wilgen approves the layout at 375px and 1440px in the browser.
+✅ **Gate met 2026-12-08.** Photos, logo, contacts and FAQ answers still come from CLS; placeholders stay until then.
 
 ## Phase 2: The 3D stage and the scroll story
 **Goal:** the hero moment. The stage builds itself and lights up on scroll.

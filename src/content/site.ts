@@ -170,3 +170,75 @@ export const gallery = {
     { event: 'Wedding reception', place: 'Negros Oriental' },
   ],
 } as const
+
+/* ---------- 07 · How it works ---------- */
+
+export const howItWorks = {
+  eyebrow: '07 · How it works',
+  title: 'Four cues to showtime.',
+  cues: [
+    { title: 'Inquire', text: 'Send the date, the venue and the crowd size.' },
+    { title: 'Plan', text: 'CLS suggests the right sound and lights, and sends a quote.' },
+    { title: 'Set up and sound check', text: 'The team arrives early, builds and tests everything.' },
+    { title: 'Showtime', text: 'An operator runs the sound and lights for your whole event.' },
+  ],
+} as const
+
+/* ---------- 08 · FAQ and service area ---------- */
+
+export const faq = {
+  eyebrow: '08 · Questions',
+  title: 'Good to know.',
+  // TODO(content): drafts with no numbers or promises. CLS confirms every answer (docs/CONTENT.md).
+  items: [
+    {
+      q: 'How early should I book?',
+      a: 'As early as you can, especially for weekends, December and fiesta season. Send us your date and we will tell you right away if it is free.',
+    },
+    {
+      q: 'Do you travel outside Bindoy?',
+      a: 'Yes. We serve towns across Negros Oriental. Tell us your venue so we can plan the trip and include it in your quote.',
+    },
+    {
+      q: 'Is an operator included?',
+      a: 'Someone from CLS runs the sound and lights during your event, so you can enjoy it.',
+    },
+    {
+      q: 'What if there is a brownout?',
+      a: 'Ask us about a generator for your event, so the show can keep going.',
+    },
+    {
+      q: 'Do you need a deposit?',
+      a: 'We explain the payment terms clearly when we send your quote.',
+    },
+    {
+      q: 'How long is the setup?',
+      a: 'It depends on the size of the setup. We arrive early, so everything is built and tested before your guests come.',
+    },
+  ],
+  townsTitle: 'Where we go',
+  // TODO(content): confirm the towns with CLS
+  towns: ['Bindoy', 'Ayungon', 'Manjuyod', 'Tayasan', 'Jimalalud', 'Bais City', 'Guihulngan City'],
+  townsNote: 'Further away? Ask us.',
+} as const
+
+/* ---------- 09 · Book CLS ---------- */
+
+export const booking = {
+  eyebrow: '09 · Book CLS',
+  title: "Let's light up your event.",
+  body: 'Tell us about your event. CLS replies with the right setup and a quote.',
+  // TODO(content): real links once CLS sends the Facebook page and mobile number.
+  contacts: [
+    { kind: 'messenger', label: 'Messenger', href: null },
+    { kind: 'call', label: 'Call', href: null },
+    { kind: 'sms', label: 'SMS', href: null },
+  ],
+  consent: 'I agree that CLS may use my details to reply to this inquiry.',
+  notConnected: 'Online booking opens soon. Your inquiry was not sent yet.',
+} as const
+
+export const footer = {
+  signOff: `Serving Negros Oriental from Bindoy.`,
+  // TODO(content): a Bisaya sign-off written or checked by a native speaker
+} as const

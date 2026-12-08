@@ -6,6 +6,10 @@ import { LightShow } from './sections/LightShow'
 import { BuildYourShow } from './sections/BuildYourShow'
 import { Gear } from './sections/Gear'
 import { Gallery } from './sections/Gallery'
+import { HowItWorks } from './sections/HowItWorks'
+import { Faq } from './sections/Faq'
+import { Booking } from './sections/Booking'
+import { SiteFooter } from './components/SiteFooter'
 
 /** The one-page story. Sections follow docs/STORYBOARD.md. */
 export function Home() {
@@ -20,8 +24,11 @@ export function Home() {
         <BuildYourShow />
         <Gear />
         <Gallery />
-        {/* Batch 3: How it works, FAQ and towns, Book CLS + footer */}
+        <HowItWorks />
+        <Faq />
+        <Booking />
       </main>
+      <SiteFooter />
     </>
   )
 }
