@@ -1,0 +1,68 @@
+# Content
+
+Rule: **never invent business facts.** Anything marked `TODO(content)` must come from Wilgen or CLS.
+Defaults chosen by Wilgen on 2026-12-08 are marked **[default]**.
+
+## Business
+| Field | Value |
+|---|---|
+| Name | Cotijar Lights and Sounds |
+| Short name | CLS (to confirm: the logo spelling, because "CSL" was also written once) |
+| Base | Bindoy, Negros Oriental, Philippines |
+| Address | TODO(content) |
+| Mobile / SMS | TODO(content) |
+| Facebook page | TODO(content), also used for the Messenger link `m.me/<page>` |
+| Email | TODO(content), where the booking form is sent |
+| Years in business | TODO(content) |
+| Domain | TODO(content). Hosting is Vercel **[default]**. |
+
+## Service area **[default]**
+Bindoy and nearby towns in Negros Oriental, plus "ask us for events further away".
+Towns to confirm with CLS: Bindoy, Ayungon, Manjuyod, Tayasan, Jimalalud, Bais City, Guihulngan City.
+Travel fee outside Bindoy: TODO(content).
+
+## Services (to confirm which CLS offers)
+- [ ] Sound system (speakers, line arrays, subwoofers, mixer)
+- [ ] Wireless and wired microphones
+- [ ] Lights (moving heads, LED PAR / wash, beams)
+- [ ] Effects (smoke or haze, lasers, confetti, CO2)
+- [ ] Stage and truss
+- [ ] LED wall / screen
+- [ ] Generator / power
+- [ ] DJ or sound and lights operator
+- [ ] Band equipment (backline: amps, drums)
+
+## Gear (real brands and models)
+TODO(content). For example: speaker brand and model, mixer, moving heads, LED wall size.
+
+## Events served **[default list]**
+Weddings · Fiestas · Concerts · Debuts · Corporate events · School events · Church events
+
+## Packages and prices **[default: names + "starts at ₱___" + quote]**
+| Package | For | Includes | Starts at |
+|---|---|---|---|
+| Basic | Small indoor events, up to 100 guests | TODO(content) | ₱ TODO |
+| Standard | Weddings and debuts, up to 300 | TODO(content) | ₱ TODO |
+| Pro | Fiestas and big programs, up to 1,000 | TODO(content) | ₱ TODO |
+| Concert | Open-air concerts, 1,000+ | TODO(content) | ₱ TODO |
+
+Until the prices are known, the site says "Ask for a quote".
+
+## Booking **[default]**
+- The form is sent to the CLS email through a form service (see `SECURITY.md`).
+- Messenger, Call and SMS buttons sit next to the form.
+- No booking calendar in v1.
+
+## Language **[default]**
+English, with a few Bisaya touches:
+- Preloader: `SOUND CHECK · ISA, DUHA… ISA, DUHA.`
+- Footer sign-off: TODO(content), something warm in Bisaya, written or checked by a native speaker
+- One line in the booking section (optional)
+
+## Site settings **[defaults]**
+- One long story page (not several pages)
+- Sound toggle: yes, off by default
+- Font: a stand-in condensed font until the Overlord files and license arrive
+
+## Testimonials
+Only real reviews, with the person's permission (for example from the Facebook page). None in v1 unless CLS provides them.

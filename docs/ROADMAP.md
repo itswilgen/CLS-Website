@@ -1,0 +1,108 @@
+# Roadmap
+
+Status: **proposal, written 2026-12-08.** Wilgen confirms the storyboard and design before work goes past Phase 0.
+
+```
+Phase 0 ──▶ Phase 1 ──▶ Phase 2 ──▶ Phase 3 ──▶ Phase 4 ──▶ Phase 5
+Setup       Still       3D stage    Section     Gallery,    Launch
+& plan      layout      + story     motion      form, SEO
+```
+
+## Section status
+
+| Section (see STORYBOARD) | Status |
+|---|---|
+| 00 Sound-check preloader | Not started |
+| 01 Hero: the stage comes alive (3D) | Not started |
+| 02 Feel the bass | Not started |
+| 03 Light show (colour shifts) | Not started |
+| 04 Build your show (package picker) | Not started |
+| 05 Gear and rentals | Not started |
+| 06 Events gallery | Not started |
+| 07 How it works | Not started |
+| 08 FAQ + service area | Not started |
+| 09 Booking + footer | Not started |
+
+---
+
+## Phase 0: Setup and plan
+**Goal:** everything needed before feature code.
+- [x] Project folder, `CLAUDE.md`, `AGENTS.md`, docs
+- [x] Reference video studied, frames saved in `docs/reference/`
+- [x] Wilgen approves `STORYBOARD.md` and `DESIGN.md` (2026-12-08)
+- [ ] Get the official logo (SVG or high-res PNG) into `brand/logo/`
+- [ ] Fill the business facts in `CONTENT.md` (contacts, services, gear)
+- [x] Scaffold: Vite 8 + React 19 + TS 7 + Tailwind v4 + GSAP + R3F + Lucide, oxlint, Vitest, `git init` (2026-12-08)
+- [x] Design tokens in `src/styles/theme.css` and the fonts loaded (Saira Extra Condensed stand-in until Overlord arrives)
+- [x] A token preview page: colours, type scale, buttons in all states, the lighting cue, a 3D beam check
+
+**Gate:** Wilgen approves the storyboard, the design tokens and the token preview page.
+✅ **Gate met 2026-12-08.** The logo and business facts are still open. They carry into Phase 1, which uses clear placeholders until they arrive.
+
+## Phase 1: Still layout
+**Goal:** the whole page built, with no scroll animation yet. Real content, responsive.
+- [ ] Layout shell: header (logo, nav, "Book now"), `main`, footer
+- [ ] All 10 sections as still layouts with real copy and placeholder art where photos are missing
+- [ ] Mobile nav, focus states, skip link
+- [ ] Content data files in `src/content/` (services, gear, packages, FAQ, towns)
+
+**Gate:** Wilgen approves the layout at 375px and 1440px in the browser.
+
+## Phase 2: The 3D stage and the scroll story
+**Goal:** the hero moment. The stage builds itself and lights up on scroll.
+- [ ] Scroll progress system: one pinned ScrollTrigger → a shared progress value → the 3D scene
+- [ ] Stage parts: floor, truss (draws on as lines), speaker stacks, moving heads, beam cones, haze
+- [ ] Camera path and light cues tied to scroll (see STORYBOARD 01)
+- [ ] Mobile scene (lighter) and reduced-motion still image
+- [ ] Sound-check preloader (00)
+
+**Gate:** smooth on a desktop (60fps) and on a mid-range Android (45fps or more). Wilgen approves the feel.
+
+## Phase 3: Section motion
+**Goal:** every section after the hero has its cinematic beat.
+- [ ] 02 Feel the bass: speaker cone pulse + waveform
+- [ ] 03 Light show: page colour shifts red → sky → pink → yellow
+- [ ] 04 Build your show: event type + crowd size → suggested package (logic tested first)
+- [ ] Lighting-cue transitions between sections (blackout → spotlight reveal)
+- [ ] Optional "Sound on" button (off by default) with a short audio sting
+
+**Gate:** Wilgen approves. Reduced-motion version works everywhere.
+
+## Phase 4: Gallery, booking, SEO, polish
+**Goal:** ready for real visitors.
+- [ ] 06 Events gallery: pinned horizontal scroll, real photos, lazy-loaded, alt text
+- [ ] 09 Booking form → email service, with validation, honeypot and privacy consent (see SECURITY)
+- [ ] Messenger, call and SMS buttons, with click tracking
+- [ ] Local SEO: title and description, Open Graph image, LocalBusiness JSON-LD, sitemap, robots
+- [ ] Performance pass against the budget, accessibility pass, cross-browser check (Chrome Android, Safari iOS)
+
+**Gate:** mobile Lighthouse Performance 85+, Accessibility 95+, SEO 95+. Full ship check passes.
+
+## Phase 5: Launch
+- [ ] Deploy to Vercel, add a domain (if CLS has one), HTTPS
+- [ ] Submit to Google Search Console. Ask CLS to add the link to the Facebook page.
+- [ ] Handover notes for CLS: how to change photos, prices and contacts
+
+**Gate:** live, and CLS has signed off.
+
+---
+
+## How to build one section
+1. Read its storyboard lines and the design rules.
+2. Show Wilgen the planned output, then ask the questions that matter.
+3. Write tests for any logic.
+4. Build the still layout first (Phase 1 style), then add motion.
+5. Add the reduced-motion and mobile versions.
+6. Check in the browser at 375px and 1440px, and check the console.
+7. Tick the task here and in `TODO.md`.
+
+## Later (not v1)
+- Booking calendar that shows taken dates (needs a backend: Laravel or Express + PostgreSQL)
+- A content admin for CLS staff
+- An English/Bisaya language switch
+- Customer reviews pulled from the Facebook page (only real ones, with permission)
+
+## Open questions
+- Does CLS have a domain? If not, which name (for example `cotijarlightsandsounds.com`)?
+- Overlord font: are the files and the web license available?
+- Which towns does CLS really serve, and is there a travel fee?

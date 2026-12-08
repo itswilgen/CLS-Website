@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/*
+ * CLS design tokens. Source of truth: docs/DESIGN.md.
+ * Components use these tokens only. No raw hex, px font sizes or ad-hoc radii.
+ */
+
+/* Overlord goes here when the files and web license arrive (brand/fonts/):
+@font-face {
+  font-family: "Overlord";
+  src: url("/fonts/overlord.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+*/
+
+@theme {
+  /* ---------- Colour: only CLS colours exist ---------- */
+  --color-*: initial;
+
+  /* Base: does 90% of the work */
+  --color-ink-950: #0a0a0b;
+  --color-ink-900: #121214;
+  --color-ink-800: #1c1c1f;
+  --color-line: rgb(244 241 236 / 0.1);
+  --color-bone: #f4f1ec;
+  --color-ash: #a39e98;
+
+  /* Brand red: the only UI accent */
+  --color-signal: #e10600;
+  --color-signal-bright: #ff3b30;
+  --color-signal-deep: #9e0400;
+
+  /* Light colours: stage light only (beams, washes). Never buttons, borders or body text. */
+  --color-light-sky: #4fc3f7;
+  --color-light-pink: #ff4fa3;
+  --color-light-amber: #ffd23f;
+
+  /* ---------- Type ---------- */
+  --font-*: initial;
+  --font-display: "Overlord", "Saira Extra Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --default-font-family: var(--font-body);
+
+  /* Scale: 12 · 14 · 16 · 18 · 24 · 32 · 48 · 72 · 120 + fluid hero */
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.55;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 1;
+  --text-3xl: 3rem;
+  --text-3xl--line-height: 0.92;
+  --text-4xl: 4.5rem;
+  --text-4xl--line-height: 0.88;
+  --text-5xl: 7.5rem;
+  --text-5xl--line-height: 0.85;
+  --text-hero: clamp(4.5rem, 18vw, 16.25rem);
+  --text-hero--line-height: 0.85;
+
+  /* ---------- Shape ---------- */
+  /* Big blocks and images: rounded-none. Buttons and inputs: rounded-sharp. Chips: rounded-full. */
+  --radius-*: initial;
+  --radius-sharp: 2px;
+
+  /* Hairline borders, not shadows */
+  --shadow-*: initial;
+
+  /* ---------- Motion (matches src/lib/motion.ts) ---------- */
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1); /* GSAP power3.out */
+  --ease-in-out: cubic-bezier(0.455, 0.03, 0.515, 0.955); /* GSAP power2.inOut, the lighting cue */
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: var(--color-ink-950);
+  }
+
+  body {
+    background-color: var(--color-ink-950);
+    color: var(--color-bone);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-signal);
+    color: var(--color-bone);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bone);
+    outline-offset: 2px;
+  }
+}
+
+/* Display type: Overlord (or the stand-in), uppercase, tight */
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* Small uppercase labels: eyebrows, cue numbers, button text */
+@utility type-label {
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
