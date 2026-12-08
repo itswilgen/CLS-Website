@@ -3,8 +3,9 @@
 ## Now (Phase 1: still layout)
 - [x] Phase 1 questions answered: defaults (labelled placeholders, 3 batches, picker logic in Phase 3, Three.js hero)
 - [x] Batch 1: header + mobile menu, hero (still 3D render), Feel the bass, Light show
-- [ ] Wilgen reviews batch 1 in the browser, then commit
-- [ ] Batch 2: Build your show, Gear and rentals, Events gallery
+- [x] Batch 1 reviewed and committed
+- [x] Batch 2: Build your show (choices + summary), Gear and rentals (tabs + packages), Events gallery (swipe row)
+- [ ] Wilgen reviews batch 2 in the browser, then commit
 - [ ] Batch 3: How it works, FAQ and towns, Book CLS + footer
 
 ## Waiting on Wilgen / CLS

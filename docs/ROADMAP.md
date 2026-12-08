@@ -16,9 +16,9 @@ Setup       Still       3D stage    Section     Gallery,    Launch
 | 01 Hero: the stage comes alive (3D) | Partial (still layout done) |
 | 02 Feel the bass | Partial (still layout done) |
 | 03 Light show (colour shifts) | Partial (still layout done) |
-| 04 Build your show (package picker) | Not started |
-| 05 Gear and rentals | Not started |
-| 06 Events gallery | Not started |
+| 04 Build your show (package picker) | Partial (still layout done) |
+| 05 Gear and rentals | Partial (still layout done) |
+| 06 Events gallery | Partial (still layout done) |
 | 07 How it works | Not started |
 | 08 FAQ + service area | Not started |
 | 09 Booking + footer | Not started |
@@ -42,7 +42,7 @@ Setup       Still       3D stage    Section     Gallery,    Launch
 ## Phase 1: Still layout
 **Goal:** the whole page built, with no scroll animation yet. Real content, responsive.
 - [x] Layout shell: header (wordmark, nav, sound toggle, "Book now"), mobile menu, `main` (footer comes in batch 3)
-- [ ] All 10 sections as still layouts with real copy and placeholder art where photos are missing (batch 1 of 3 done: hero, bass, light show)
+- [ ] All 10 sections as still layouts with real copy and placeholder art where photos are missing (batches 1–2 of 3 done: hero, bass, light show, picker, gear, gallery)
 - [x] Mobile nav, focus states, skip link
 - [ ] Content data files in `src/content/` (services, gear, packages, FAQ, towns)
 

@@ -3,6 +3,9 @@ import { SiteHeader } from './components/SiteHeader'
 import { Hero } from './sections/Hero'
 import { Bass } from './sections/Bass'
 import { LightShow } from './sections/LightShow'
+import { BuildYourShow } from './sections/BuildYourShow'
+import { Gear } from './sections/Gear'
+import { Gallery } from './sections/Gallery'
 
 /** The one-page story. Sections follow docs/STORYBOARD.md. */
 export function Home() {
@@ -14,7 +17,9 @@ export function Home() {
         <Hero />
         <Bass />
         <LightShow />
-        {/* Batch 2: Build your show, Gear and rentals, Events gallery */}
+        <BuildYourShow />
+        <Gear />
+        <Gallery />
         {/* Batch 3: How it works, FAQ and towns, Book CLS + footer */}
       </main>
     </>
