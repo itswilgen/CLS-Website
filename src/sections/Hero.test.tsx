@@ -1,8 +1,10 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 
 // WebGL is not available in jsdom; the stage is tested in the browser.
 vi.mock('../three/StageScene', () => ({ default: () => null }))
+const gl = vi.hoisted(() => ({ ok: true }))
+vi.mock('../lib/webgl', () => ({ hasWebGL: () => gl.ok }))
 
 import { Hero } from './Hero'
 
@@ -40,5 +42,26 @@ describe('Hero (scroll story)', () => {
     expect(pause).toHaveAttribute('aria-pressed', 'false')
     fireEvent.click(pause)
     expect(pause).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  describe('when the phone cannot run 3D', () => {
+    beforeEach(() => {
+      gl.ok = false
+    })
+    afterEach(() => {
+      gl.ok = true
+    })
+
+    it('shows a still picture of the full show instead of the 3D stage', () => {
+      const { container } = render(<Hero />)
+      expect(container.querySelector('img[src^="/stills/hero-"]')).toBeInTheDocument()
+    })
+
+    it('opens on the final cue: title and buttons, no pause button and no standby screen', () => {
+      render(<Hero />)
+      expect(screen.getByRole('heading', { level: 1, name: /Cotijar/ })).toBeVisible()
+      expect(screen.queryByRole('button', { name: 'Pause show' })).not.toBeInTheDocument()
+      expect(screen.queryByText(/Scroll to start the show/)).not.toBeInTheDocument()
+    })
   })
 })

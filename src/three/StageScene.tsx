@@ -356,20 +356,24 @@ export default function StageScene({
   clock = STILL,
   fixtures = 7,
   compact = false,
+  capture = false,
 }: {
   progress?: Progress
   clock?: ShowClock
   fixtures?: number
   compact?: boolean
+  /** dev /hero-still only: keep the drawn frame so it can be saved as a picture */
+  capture?: boolean
 }) {
   const layout = compact ? LAYOUT.compact : LAYOUT.wide
   const heads = useMemo(() => makeFixtures(fixtures, layout.span), [fixtures, layout.span])
   return (
     <Canvas
-      dpr={[1, 1.5]}
+      // phones draw at a lower resolution: far fewer pixels, the same look at arm's length
+      dpr={capture ? 2 : compact ? [1, 1.25] : [1, 1.5]}
       frameloop="demand"
       camera={{ position: [0, 0.2, CAMERA_Z], fov: layout.fov }}
-      gl={{ antialias: true, powerPreference: 'high-performance' }}
+      gl={{ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: capture }}
       aria-hidden="true"
     >
       <ProgressDriver progress={progress} />

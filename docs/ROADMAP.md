@@ -12,8 +12,8 @@ Setup       Still       3D stage    Section     Gallery,    Launch
 
 | Section (see STORYBOARD) | Status |
 |---|---|
-| 00 Sound-check preloader | Not started |
-| 01 Hero: the stage comes alive (3D) | Partial (Phase 2 batches A–C: scroll, stage, lights, LED wall, DJ and crowd; preloader and phone speed check left) |
+| 00 Sound-check preloader | Done (batch D) |
+| 01 Hero: the stage comes alive (3D) | Built (Phase 2 batches A–D); phone speed test after the whole site is done |
 | 02 Feel the bass | Partial (still layout done) |
 | 03 Light show (colour shifts) | Partial (still layout done) |
 | 04 Build your show (package picker) | Partial (still layout done) |
@@ -54,14 +54,15 @@ Setup       Still       3D stage    Section     Gallery,    Launch
 - [x] Scroll progress system: one pinned ScrollTrigger → a shared progress value → the 3D scene (batch A, `src/three/stageTimeline.ts`)
 - [x] Stage parts: floor, truss (draws on as lines), speaker stacks, moving heads, beam cones, haze (batches A and C)
 - [x] Camera path and light cues tied to scroll (see STORYBOARD 01)
-- [ ] Mobile scene (lighter) and reduced-motion still image
-- [ ] Sound-check preloader (00)
+- [x] Mobile scene (lighter: 1.25x render, people load at the lights cue) and a still picture for reduced motion and no WebGL (batch D)
+- [x] Sound-check preloader (00) (batch D)
 - [x] Standby screen before scrolling: official logo, "Standby", scroll hint (batch B)
 - [x] Smooth scroll: Lenis on wheel and trackpad, synced to ScrollTrigger; off for reduced motion (batch B)
 - [x] LED wall, DJ booth, real 3D DJ and crowd from Mixamo (batch C)
 - [x] Beam sweeps; colours change every 5 s and alternate between heads; "Pause show" button (batch C)
 
 **Gate:** smooth on a desktop (60fps) and on a mid-range Android (45fps or more). Wilgen approves the feel.
+✅ **Feel approved 2026-12-08** (batches A–D). The Android speed test moves to the end, when the whole site is built (Wilgen's choice).
 
 ## Phase 3: Section motion
 **Goal:** every section after the hero has its cinematic beat.

@@ -9,7 +9,7 @@ One long page. Scroll lengths are for desktop; the mobile length is in brackets.
 
 ## 00 · Sound check (preloader)
 - **Screen:** black. A thin mixer fader on the left slides up from 0 to 100 as the real assets load.
-  Small text: `SOUND CHECK · ISA, DUHA… ISA, DUHA.`
+  Small text: `SOUND CHECK · ONE, TWO… ONE, TWO.` (English, Wilgen's choice 2026-12-08)
 - **End:** the CLS logo flashes on like a strobe (2 quick flashes), then the cue opens to the hero.
 - **Rules:** 2.5 s max. Skipped on repeat visits (session flag). With reduced motion it shows the logo and fades.
 

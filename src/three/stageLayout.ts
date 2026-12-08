@@ -19,6 +19,8 @@ export const LAYOUT = {
     crowdSpread: 5.2,
     /** real 3D people in the front row */
     people: 8,
+    /** scroll progress at which the people start downloading: right away */
+    peopleFrom: 0,
   },
   // phones start further back so both truss towers are in frame while they draw
   compact: {
@@ -32,6 +34,8 @@ export const LAYOUT = {
     booth: 1.4,
     crowdSpread: 2.0,
     people: 4,
+    // phones wait for the lights cue (stageTimeline CUES[2].start) to save mobile data
+    peopleFrom: 0.35,
   },
 } as const
 export type Layout = (typeof LAYOUT)[keyof typeof LAYOUT]

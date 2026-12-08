@@ -10,8 +10,25 @@ import { ButtonLink } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { createProgress, cueFade, cueIndex, FINAL_CUE, standbyFade } from '../three/stageTimeline'
 import { createShowClock } from '../three/showClock'
+import { hasWebGL } from '../lib/webgl'
+import { HERO_STILL, loadStage } from './heroAssets'
 
-const StageScene = lazy(() => import('../three/StageScene'))
+const StageScene = lazy(loadStage)
+
+/** One picture of the full show, for reduced motion and phones without 3D. No 3D code downloads. */
+function HeroStill() {
+  return (
+    <picture>
+      <source media={media.mobile} srcSet={HERO_STILL.compact} />
+      <img
+        src={HERO_STILL.wide}
+        alt=""
+        decoding="async"
+        className="absolute inset-0 size-full object-cover object-top"
+      />
+    </picture>
+  )
+}
 
 /** A dark red glow that shows until (or instead of) the 3D stage. */
 function Poster({ lit }: { lit: boolean }) {
@@ -73,12 +90,15 @@ function Standby({ ref, initial }: { ref: Ref<HTMLDivElement>; initial: number }
 
 /**
  * STORYBOARD 01. The section is tall (400vh, 250vh on phones); the stage stays
- * stuck to the screen while scroll progress builds it. Reduced motion: one
- * screen with the finished stage.
+ * stuck to the screen while scroll progress builds it. Reduced motion or no
+ * WebGL: one screen with a still picture of the finished show.
  */
 export function Hero() {
   const isMobile = useMediaQuery(media.mobile)
-  const reduced = usePrefersReducedMotion()
+  const prefersReduced = usePrefersReducedMotion()
+  const [webgl] = useState(hasWebGL)
+  // the still version: no scroll story, the final cue on one screen
+  const reduced = prefersReduced || !webgl
   const section = useRef<HTMLElement>(null)
   // Shared with the 3D scene. Changing it never re-renders React.
   const [progress] = useState(() => createProgress(reduced ? 1 : 0))
@@ -104,6 +124,7 @@ export function Hero() {
     () => {
       const mm = gsap.matchMedia()
       mm.add(media.motionOk, () => {
+        if (!webgl) return
         const proxy = { p: 0 }
         gsap.to(proxy, {
           p: 1,
@@ -116,7 +137,7 @@ export function Hero() {
           },
         })
       })
-      mm.add(media.reduced, () => {
+      mm.add(webgl ? media.reduced : 'all', () => {
         progress.set(1)
         setCue(FINAL_CUE)
         paintText(1)
@@ -140,21 +161,25 @@ export function Hero() {
       ref={section}
       id="top"
       aria-labelledby="hero-title"
-      className="relative motion-safe:h-[250vh] md:motion-safe:h-[400vh]"
+      className={cx('relative', webgl && 'motion-safe:h-[250vh] md:motion-safe:h-[400vh]')}
     >
       <div className="sticky top-0 isolate flex h-svh flex-col justify-end overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <Poster lit={cue >= 2} />
-          <Suspense fallback={null}>
-            {/* key: a new canvas when the layout changes, so the camera field of view updates */}
-            <StageScene
-              key={isMobile ? 'compact' : 'wide'}
-              progress={progress}
-              clock={clock}
-              fixtures={isMobile ? 5 : 7}
-              compact={isMobile}
-            />
-          </Suspense>
+          {reduced ? (
+            <HeroStill />
+          ) : (
+            <Suspense fallback={null}>
+              {/* key: a new canvas when the layout changes, so the camera field of view updates */}
+              <StageScene
+                key={isMobile ? 'compact' : 'wide'}
+                progress={progress}
+                clock={clock}
+                fixtures={isMobile ? 5 : 7}
+                compact={isMobile}
+              />
+            </Suspense>
+          )}
         </div>
         {/* keeps the text readable over the beams */}
         <div
@@ -166,7 +191,7 @@ export function Hero() {
           )}
         />
 
-        <Standby ref={standbyEl} initial={reduced ? 1 : 0} />
+        {!reduced && <Standby ref={standbyEl} initial={0} />}
 
         {/* Cue headlines: one line per cue while the stage builds. Decorative; the h1 is below. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0">

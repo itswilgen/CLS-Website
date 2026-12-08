@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { LAYOUT } from './stageLayout'
-import { boneName, CLIPS, crowdCast, fitScale, MODELS, PERSON_HEIGHT } from './peopleCast'
+import { boneName, CLIPS, crowdCast, fitScale, MODELS, PERSON_HEIGHT, shouldLoadPeople } from './peopleCast'
+import { CUES } from './stageTimeline'
 
 describe('real 3D people (Mixamo)', () => {
   it('uses the files Wilgen downloads: a DJ, three audience members and five moves', () => {
@@ -49,5 +50,15 @@ describe('real 3D people (Mixamo)', () => {
     expect(boneName('mixamorigSpine2')).toBe('mixamorigSpine2')
     // names that are not Mixamo bones stay as they are
     expect(boneName('Body')).toBe('Body')
+  })
+
+  it('loads the people right away on desktop', () => {
+    expect(shouldLoadPeople(0, LAYOUT.wide)).toBe(true)
+  })
+
+  it('on phones waits for the lights cue, to save mobile data for people who stop early', () => {
+    expect(shouldLoadPeople(0, LAYOUT.compact)).toBe(false)
+    expect(shouldLoadPeople(CUES[2].start - 0.01, LAYOUT.compact)).toBe(false)
+    expect(shouldLoadPeople(CUES[2].start, LAYOUT.compact)).toBe(true)
   })
 })

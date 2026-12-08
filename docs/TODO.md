@@ -22,7 +22,9 @@
 - [x] 2D silhouette audience removed (Wilgen's request, 2026-12-08); only the real 3D people stay
 - [x] Batch C and extras approved and committed (2026-12-08)
 - [ ] Later (batch D speed test): if 11 MB is too slow on a mid-range phone, load fewer people on phones or swap to lighter characters
-- [ ] Batch D: sound-check preloader, speed check (Wilgen tests on a mid-range Android)
+- [x] Batch D decisions (2026-12-08): English preloader line; still picture for reduced motion and no-3D phones (no 3D download); on phones the people load when the show is near (lights cue); phone speed test moved to the end, when the whole site is done
+- [x] Batch D approved and committed (2026-12-08): sound-check preloader (fader + meter, 2 logo flashes, 2.5 s max, once per visit), still hero pictures in `public/stills/` (made at /hero-still, dev only) for reduced motion and no-WebGL, people load at the lights cue on phones, phone render at 1.25x
+- [ ] Speed test on a mid-range Android (45 fps or more) — after the whole site is built
 
 ## Waiting on Wilgen / CLS
 - [x] Official CLS logo received (480px JPG), redrawn as SVG

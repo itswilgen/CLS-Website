@@ -30,6 +30,11 @@ export function boneName(name: string) {
   return name.replace(/^mixamorig\d+/, 'mixamorig')
 }
 
+/** Start downloading the people yet? (about 11 MB; phones wait until the show is near) */
+export function shouldLoadPeople(p: number, layout: Layout) {
+  return p >= layout.peopleFrom
+}
+
 export type CastMember = { model: Model; clip: Clip; x: number; z: number; turn: number; offset: number; scale: number }
 
 const AUDIENCE = MODELS.slice(1) as Model[]

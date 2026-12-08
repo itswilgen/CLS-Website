@@ -4,7 +4,7 @@ import { AnimationMixer, Box3, Group, MeshStandardMaterial, Vector3, type Animat
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import { fitClip } from './fitClip'
-import { CLIPS, crowdCast, fitScale, MODELS, PEOPLE_URL, type Clip, type Model } from './peopleCast'
+import { CLIPS, crowdCast, fitScale, MODELS, PEOPLE_URL, shouldLoadPeople, type Clip, type Model } from './peopleCast'
 import { peopleStatus } from './peopleStatus'
 import type { ShowClock } from './showClock'
 import { easeOut, FLOOR, type Layout } from './stageLayout'
@@ -72,17 +72,23 @@ export function People({ layout, progress, clock, djZ }: { layout: Layout; progr
   const [loaded, setLoaded] = useState<Loaded | null>(null)
   const cast = useMemo(() => crowdCast(layout), [layout])
 
+  // the download starts when the scroll reaches layout.peopleFrom (checked every frame below)
+  const asked = useRef(false)
+  const alive = useRef(true)
   useEffect(() => {
-    let alive = true
+    alive.current = true
+    return () => {
+      alive.current = false
+    }
+  }, [])
+  const askForPeople = () => {
+    asked.current = true
     loadPeople().then((result) => {
-      if (!alive || !result) return
+      if (!alive.current || !result) return
       setLoaded(result)
       invalidate()
     })
-    return () => {
-      alive = false
-    }
-  }, [invalidate])
+  }
 
   const actors = useMemo(() => {
     if (!loaded) return null
@@ -110,6 +116,7 @@ export function People({ layout, progress, clock, djZ }: { layout: Layout; progr
   const crowdGroup = useRef<Group>(null)
 
   useFrame(() => {
+    if (!asked.current && shouldLoadPeople(progress.get(), layout)) askForPeople()
     if (!actors) return
     const { lights, crowd } = stageAt(progress.get())
     const t = clock.time
