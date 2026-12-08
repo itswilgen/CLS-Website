@@ -16,7 +16,7 @@ Setup       Still       3D stage    Section     Gallery,    Launch
 | 01 Hero: the stage comes alive (3D) | Built (Phase 2 batches A–D); phone speed test after the whole site is done |
 | 02 Feel the bass | Motion built (Phase 3 batch A); speaker video and facts still to confirm |
 | 03 Light show (colour shifts) | Motion built (Phase 3 batch A); gear to confirm with CLS |
-| 04 Build your show (package picker) | Partial (still layout done) |
+| 04 Build your show (package picker) | Built (Phase 3 batch B); package rule and package contents to confirm with CLS |
 | 05 Gear and rentals | Partial (still layout done) |
 | 06 Events gallery | Partial (still layout done) |
 | 07 How it works | Partial (still layout done) |
@@ -71,7 +71,7 @@ Decisions: draft package rule marked TODO(content) (crowd steps; outdoor and con
 rendered as pictures inside the giant words; sound made in code with Web Audio (0 KB); header hides on scroll down.
 - [x] 02 Feel the bass: speaker cone pulse + waveform (batch A)
 - [x] 03 Light show: page colour shifts red → sky → pink → yellow (batch A; colours flood out from the fixture)
-- [ ] 04 Build your show: event type + crowd size → suggested package (logic tested first)
+- [x] 04 Build your show: event type + crowd size + venue → suggested package (draft rule, tested first); the stage sketch grows; "Ask about this package" fills the booking form (batch B)
 - [ ] Lighting-cue transitions between sections (blackout → spotlight reveal)
 - [ ] Optional "Sound on" button (off by default) with short stings made in code (Web Audio)
 - [ ] Header hides on scroll down, shows on scroll up

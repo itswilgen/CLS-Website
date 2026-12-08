@@ -26,7 +26,7 @@
 - [x] Batch D approved and committed (2026-12-08): sound-check preloader (fader + meter, 2 logo flashes, 2.5 s max, once per visit), still hero pictures in `public/stills/` (made at /hero-still, dev only) for reduced motion and no-WebGL, people load at the lights cue on phones, phone render at 1.25x
 - [x] Phase 3 plan and decisions (2026-12-08): 3 batches; draft package rule (marked for CLS); own 3D fixture pictures in the light show; Web Audio stings; header hides on scroll down
 - [x] Phase 3 batch A approved and committed (2026-12-08): 02 cone kicks 8 times and the wave draws as you scroll; 03 pinned light show (300vh, 200vh on phones), each colour floods out from its fixture, giant words slide, fixtures turn; four fixture pictures made at /fixture-shots (dev only, generic fixtures, not CLS gear)
-- [ ] Phase 3 batch B: package picker (recommendPackage test-first, stage preview, package card, fills the booking form)
+- [x] Phase 3 batch B approved and committed (2026-12-08): draft rule in `src/lib/recommendPackage.ts` (crowd → package, outdoor and concerts one step up, capped at Concert), stage sketch grows with the package, package card ("Ask for a quote", "CLS confirms" note), "Ask about this package" fills event type, crowd size and message in the booking form (never overwrites the visitor's own message)
 - [ ] Phase 3 batch C: lighting-cue transitions, sound stings, header hide on scroll
 - [ ] Speed test on a mid-range Android (45 fps or more) — after the whole site is built
 
@@ -38,6 +38,7 @@
 - [ ] CLS confirms the 6 FAQ draft answers (see `CONTENT.md` → FAQ drafts)
 - [ ] Gear brands and models (speakers, mixer, moving heads, LED wall)
 - [ ] Package names and "starts at" prices
+- [ ] CLS confirms the draft package rule: which crowd size fits each package, and the "one step up" for outdoor events and concerts (`src/lib/recommendPackage.ts`)
 - [ ] AI videos from `docs/VIDEO_PROMPTS.md` (#1 speaker cone, #2 four fixture clips), into `brand/video/`
 - [ ] 10–20 of the best real event photos, plus short videos if any, into `brand/photos/`
 - [ ] Overlord font files (.otf/.woff2) and the web license, into `brand/fonts/`

@@ -72,8 +72,17 @@ export const picker = {
   crowdSizes: ['Up to 100', 'Up to 300', 'Up to 500', 'Up to 1,000', '1,000+'],
   venues: ['Indoor', 'Outdoor'],
   defaults: { eventType: 'Wedding', crowd: 'Up to 300', venue: 'Indoor' },
-  // Phase 3 replaces this with a suggested package (recommendPackage, test-first).
-  plan: ['Sound sized for your crowd', 'Lights picked for your venue', 'Setup and sound check before guests arrive'],
+  // Why the picker chose its package (src/lib/recommendPackage.ts, a draft rule CLS still confirms).
+  reasons: {
+    crowd: 'Sound and lights sized for {crowd} guests',
+    outdoor: 'One step up, so the sound carries in the open air',
+    concert: 'One step up for a full stage show',
+    always: 'Setup and sound check before guests arrive',
+  },
+  draftNote: 'Draft guide. CLS confirms the right package with your quote.',
+  sketchNote: 'Illustration. More lights and speakers as the package grows.',
+  ask: 'Ask about this package',
+  filledNote: 'Filled in from Build your show: {package} package. Check the details, then add your name and number.',
 } as const
 
 /* ---------- 05 · Gear and rentals ---------- */

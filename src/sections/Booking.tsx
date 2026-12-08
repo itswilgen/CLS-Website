@@ -1,8 +1,9 @@
-import { useState, type FormEvent } from 'react'
-import { Info, MessageCircle, Phone, Smartphone } from 'lucide-react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Info, ListChecks, MessageCircle, Phone, Smartphone } from 'lucide-react'
 import { booking, picker } from '../content/site'
 import { Button } from '../components/Button'
 import { Checkbox, Field, SelectField, TextareaField } from '../components/Field'
+import { bookingDraft, type BookingDraft } from '../lib/bookingDraft'
 
 const contactIcons = { messenger: MessageCircle, call: Phone, sms: Smartphone } as const
 
@@ -12,6 +13,33 @@ const contactIcons = { messenger: MessageCircle, call: Phone, sms: Smartphone } 
  */
 export function Booking() {
   const [notice, setNotice] = useState(false)
+  const [filled, setFilled] = useState<string | null>(null)
+  const form = useRef<HTMLFormElement>(null)
+  /** The last message the picker wrote, so a newer pick may replace it (but never the visitor's own words). */
+  const lastDraft = useRef('')
+
+  // "Ask about this package" (04) fills in event type, crowd size and a ready message.
+  useEffect(() => {
+    const fill = (draft: BookingDraft) => {
+      const el = form.current?.elements
+      if (!el) return
+      const set = (name: string, value: string) => {
+        const field = el.namedItem(name)
+        if (field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement) field.value = value
+      }
+      set('eventType', draft.eventType)
+      set('crowd', draft.crowd)
+      const message = el.namedItem('message')
+      if (message instanceof HTMLTextAreaElement && (message.value.trim() === '' || message.value === lastDraft.current)) {
+        message.value = draft.message
+        lastDraft.current = draft.message
+      }
+      setFilled(draft.packageName)
+    }
+    const waiting = bookingDraft.get()
+    if (waiting) fill(waiting)
+    return bookingDraft.subscribe(fill)
+  }, [])
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -50,10 +78,17 @@ export function Booking() {
         </div>
 
         <form
+          ref={form}
           aria-label="Booking inquiry"
           onSubmit={onSubmit}
           className="grid gap-6 border border-line bg-ink-950 p-5 sm:grid-cols-2 md:p-8 lg:col-span-7"
         >
+          {filled && (
+            <p role="status" className="flex items-start gap-2 border-l-2 border-signal pl-3 text-sm text-bone sm:col-span-2">
+              <ListChecks aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-ash" strokeWidth={1.5} />
+              {picker.filledNote.replace('{package}', filled)}
+            </p>
+          )}
           <Field label="Your name" name="name" autoComplete="name" required className="sm:col-span-2" />
           <Field label="Mobile number" name="mobile" type="tel" autoComplete="tel" inputMode="tel" required />
           <SelectField label="Event type" name="eventType" options={picker.eventTypes} placeholder="Choose one" required />
