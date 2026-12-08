@@ -1,9 +1,11 @@
 # To do
 
 ## Now (Phase 1: still layout)
-- [ ] Wilgen answers the Phase 1 questions (placeholders, build batches, picker scope, hero approach)
-- [ ] Layout shell: header, mobile nav, footer
-- [ ] The 10 sections as still layouts, built in batches with a browser review after each
+- [x] Phase 1 questions answered: defaults (labelled placeholders, 3 batches, picker logic in Phase 3, Three.js hero)
+- [x] Batch 1: header + mobile menu, hero (still 3D render), Feel the bass, Light show
+- [ ] Wilgen reviews batch 1 in the browser, then commit
+- [ ] Batch 2: Build your show, Gear and rentals, Events gallery
+- [ ] Batch 3: How it works, FAQ and towns, Book CLS + footer
 
 ## Waiting on Wilgen / CLS
 - [ ] Official CLS logo (SVG best, or PNG 2000px+), into `brand/logo/`
@@ -11,6 +13,7 @@
 - [ ] Confirm the services list and the towns served (see `CONTENT.md`)
 - [ ] Gear brands and models (speakers, mixer, moving heads, LED wall)
 - [ ] Package names and "starts at" prices
+- [ ] AI videos from `docs/VIDEO_PROMPTS.md` (#1 speaker cone, #2 four fixture clips), into `brand/video/`
 - [ ] 10–20 of the best real event photos, plus short videos if any, into `brand/photos/`
 - [ ] Overlord font files (.otf/.woff2) and the web license, into `brand/fonts/`
 - [ ] Domain name (if any)

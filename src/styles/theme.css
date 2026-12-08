@@ -64,6 +64,9 @@
   --text-5xl--line-height: 0.85;
   --text-hero: clamp(4.5rem, 18vw, 16.25rem);
   --text-hero--line-height: 0.85;
+  /* Light-show words that bleed off the screen edge (the one intentional grid break) */
+  --text-giant: clamp(8rem, 34vw, 34rem);
+  --text-giant--line-height: 0.8;
 
   /* ---------- Shape ---------- */
   /* Big blocks and images: rounded-none. Buttons and inputs: rounded-sharp. Chips: rounded-full. */
@@ -86,6 +89,9 @@
 
   html {
     background-color: var(--color-ink-950);
+    scroll-behavior: smooth;
+    /* anchors land below the fixed header */
+    scroll-padding-top: 5rem;
   }
 
   body {

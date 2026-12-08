@@ -51,7 +51,8 @@ On a full colour wash, text is `ink-950` (sky 9.9:1, pink 6.6:1, amber 13:1). On
 | Body / UI | **Manrope** variable (OFL, self-hosted) | 400 / 500 / 700. Body 16–18px, line-height 1.55, max 65ch |
 
 Type scale (px): `12 · 14 · 16 · 18 · 24 · 32 · 48 · 72 · 120`, plus a fluid hero size
-`clamp(72px, 18vw, 260px)`. Numbers in specs and prices use `tabular-nums`.
+`clamp(72px, 18vw, 260px)`, and `text-giant` `clamp(128px, 34vw, 544px)` used only for the light-show words that
+bleed off the edge. Numbers in specs and prices use `tabular-nums`.
 
 Two families only. No italics in display.
 

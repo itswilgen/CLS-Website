@@ -1,9 +1,16 @@
-import { TokenPreview } from './dev/TokenPreview'
+import { Suspense, lazy } from 'react'
+import { Home } from './Home'
 
-/**
- * Phase 0: the token preview is the whole app, for approval.
- * Phase 1 replaces this with the page sections and moves the preview to /tokens.
- */
+// The design-token page stays available for checking the system. It is lazy, so visitors never download it.
+const TokenPreview = lazy(() => import('./dev/TokenPreview').then((m) => ({ default: m.TokenPreview })))
+
 export default function App() {
-  return <TokenPreview />
+  if (window.location.pathname.startsWith('/tokens')) {
+    return (
+      <Suspense fallback={null}>
+        <TokenPreview />
+      </Suspense>
+    )
+  }
+  return <Home />
 }

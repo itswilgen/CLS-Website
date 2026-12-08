@@ -18,6 +18,13 @@ If a request is outside the current phase, say so in one line and ask: do it now
 2. Ask the 2–4 questions that change what gets built.
 3. Build only after the answers. For logic (form validation, the package picker), write the tests first.
 
+### Animation and video
+- If Claude can't make a piece look beautiful in code (photoreal footage, real crowds and haze, cinematic product shots),
+  say so plainly and give Wilgen a ready-to-use AI-video prompt instead (shot, camera, light, brand colours, length,
+  16:9 + 9:16, no text or logos, scroll-scrub friendly). Save prompts in `docs/VIDEO_PROMPTS.md`.
+- If Claude can make it well in code, describe how it will look and wait for Wilgen's OK before building.
+- Paid generation tools are used only with Wilgen's explicit OK.
+
 ### UI work
 - Follow the `senior-ui-designer` skill and `docs/DESIGN.md`. Keep the approved design. Improve it (bugs, a11y, states),
   but do not restyle it without asking.

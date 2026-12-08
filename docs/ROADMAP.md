@@ -13,9 +13,9 @@ Setup       Still       3D stage    Section     Gallery,    Launch
 | Section (see STORYBOARD) | Status |
 |---|---|
 | 00 Sound-check preloader | Not started |
-| 01 Hero: the stage comes alive (3D) | Not started |
-| 02 Feel the bass | Not started |
-| 03 Light show (colour shifts) | Not started |
+| 01 Hero: the stage comes alive (3D) | Partial (still layout done) |
+| 02 Feel the bass | Partial (still layout done) |
+| 03 Light show (colour shifts) | Partial (still layout done) |
 | 04 Build your show (package picker) | Not started |
 | 05 Gear and rentals | Not started |
 | 06 Events gallery | Not started |
@@ -41,9 +41,9 @@ Setup       Still       3D stage    Section     Gallery,    Launch
 
 ## Phase 1: Still layout
 **Goal:** the whole page built, with no scroll animation yet. Real content, responsive.
-- [ ] Layout shell: header (logo, nav, "Book now"), `main`, footer
-- [ ] All 10 sections as still layouts with real copy and placeholder art where photos are missing
-- [ ] Mobile nav, focus states, skip link
+- [x] Layout shell: header (wordmark, nav, sound toggle, "Book now"), mobile menu, `main` (footer comes in batch 3)
+- [ ] All 10 sections as still layouts with real copy and placeholder art where photos are missing (batch 1 of 3 done: hero, bass, light show)
+- [x] Mobile nav, focus states, skip link
 - [ ] Content data files in `src/content/` (services, gear, packages, FAQ, towns)
 
 **Gate:** Wilgen approves the layout at 375px and 1440px in the browser.
