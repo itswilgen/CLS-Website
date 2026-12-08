@@ -13,7 +13,7 @@ Setup       Still       3D stage    Section     Gallery,    Launch
 | Section (see STORYBOARD) | Status |
 |---|---|
 | 00 Sound-check preloader | Not started |
-| 01 Hero: the stage comes alive (3D) | Partial (still layout done) |
+| 01 Hero: the stage comes alive (3D) | Partial (Phase 2 batch A: scroll, truss, speakers, lights on) |
 | 02 Feel the bass | Partial (still layout done) |
 | 03 Light show (colour shifts) | Partial (still layout done) |
 | 04 Build your show (package picker) | Partial (still layout done) |
@@ -51,8 +51,8 @@ Setup       Still       3D stage    Section     Gallery,    Launch
 
 ## Phase 2: The 3D stage and the scroll story
 **Goal:** the hero moment. The stage builds itself and lights up on scroll.
-- [ ] Scroll progress system: one pinned ScrollTrigger → a shared progress value → the 3D scene
-- [ ] Stage parts: floor, truss (draws on as lines), speaker stacks, moving heads, beam cones, haze
+- [x] Scroll progress system: one pinned ScrollTrigger → a shared progress value → the 3D scene (batch A, `src/three/stageTimeline.ts`)
+- [ ] Stage parts: floor, truss (draws on as lines), speaker stacks, moving heads, beam cones, haze (batch A done except haze)
 - [ ] Camera path and light cues tied to scroll (see STORYBOARD 01)
 - [ ] Mobile scene (lighter) and reduced-motion still image
 - [ ] Sound-check preloader (00)

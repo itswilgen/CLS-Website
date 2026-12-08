@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest'
+import { createProgress, cueIndex, CUES, segment, stageAt, stagger } from './stageTimeline'
+
+describe('stage timeline (STORYBOARD 01)', () => {
+  it('maps a scroll range to 0..1 and clamps outside it', () => {
+    expect(segment(0.1, 0.2, 0.4)).toBe(0)
+    expect(segment(0.3, 0.2, 0.4)).toBeCloseTo(0.5)
+    expect(segment(0.9, 0.2, 0.4)).toBe(1)
+  })
+
+  it('has five cues that cover the whole scroll with no gaps', () => {
+    expect(CUES).toHaveLength(5)
+    expect(CUES[0].start).toBe(0)
+    expect(CUES.at(-1)?.end).toBe(1)
+    for (let i = 1; i < CUES.length; i++) expect(CUES[i].start).toBe(CUES[i - 1].end)
+  })
+
+  it('knows which cue is playing', () => {
+    expect(cueIndex(0)).toBe(0)
+    expect(cueIndex(0.2)).toBe(1)
+    expect(cueIndex(0.5)).toBe(2)
+    expect(cueIndex(0.7)).toBe(3)
+    expect(cueIndex(0.9)).toBe(4)
+    expect(cueIndex(1)).toBe(4)
+  })
+
+  it('starts in total dark', () => {
+    expect(stageAt(0)).toMatchObject({ truss: 0, speakers: 0, lights: 0 })
+  })
+
+  it('finishes the truss before the sound, and the sound before the lights', () => {
+    expect(stageAt(0.15)).toMatchObject({ truss: 1, speakers: 0, lights: 0 })
+    expect(stageAt(0.35)).toMatchObject({ truss: 1, speakers: 1, lights: 0 })
+  })
+
+  it('shows the full stage at the end (also the reduced-motion frame)', () => {
+    expect(stageAt(1)).toMatchObject({ truss: 1, speakers: 1, lights: 1 })
+  })
+
+  it('staggers items one by one: first starts first, last ends last', () => {
+    expect(stagger(0.1, 0, 4)).toBeGreaterThan(0)
+    expect(stagger(0.1, 3, 4)).toBe(0)
+    expect(stagger(1, 3, 4)).toBe(1)
+    for (let i = 0; i < 4; i++) {
+      const v = stagger(0.5, i, 4)
+      expect(v).toBeGreaterThanOrEqual(0)
+      expect(v).toBeLessThanOrEqual(1)
+    }
+  })
+
+  it('shares scroll progress without React re-renders', () => {
+    const progress = createProgress(0)
+    const seen: number[] = []
+    const stop = progress.subscribe((v) => seen.push(v))
+    progress.set(0.5)
+    progress.set(0.5) // same value: no extra call
+    stop()
+    progress.set(0.8)
+    expect(seen).toEqual([0.5])
+    expect(progress.get()).toBe(0.8)
+  })
+})

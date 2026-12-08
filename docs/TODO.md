@@ -8,6 +8,11 @@
 - [x] Batch 2 reviewed and committed
 - [x] Batch 3: How it works (cue sheet), FAQ (6 draft answers) and towns, Book CLS form (not connected) + footer
 - [x] Batch 3 reviewed and committed. Phase 1 gate met 2026-12-08
+- [x] Phase 2 defaults approved: flat crowd shapes, no sound until Phase 3, "CLS." wordmark until the logo, batches A/B/C
+- [x] Phase 2 batch A: pinned hero (400vh, 250vh on phones), truss draws as blueprint lines, speakers rise and drop, moving heads switch on one by one, title at the last cue
+- [x] Batch A approved and committed
+- [ ] Batch B: headlines per cue, colour cues and sweeps, haze, crowd shapes, camera pull-back, phone and reduced-motion check
+- [ ] Batch C: sound-check preloader, speed check (Wilgen tests on a mid-range Android)
 
 ## Waiting on Wilgen / CLS
 - [ ] Official CLS logo (SVG best, or PNG 2000px+), into `brand/logo/`
