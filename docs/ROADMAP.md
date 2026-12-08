@@ -14,8 +14,8 @@ Setup       Still       3D stage    Section     Gallery,    Launch
 |---|---|
 | 00 Sound-check preloader | Done (batch D) |
 | 01 Hero: the stage comes alive (3D) | Built (Phase 2 batches A–D); phone speed test after the whole site is done |
-| 02 Feel the bass | Partial (still layout done) |
-| 03 Light show (colour shifts) | Partial (still layout done) |
+| 02 Feel the bass | Motion built (Phase 3 batch A); speaker video and facts still to confirm |
+| 03 Light show (colour shifts) | Motion built (Phase 3 batch A); gear to confirm with CLS |
 | 04 Build your show (package picker) | Partial (still layout done) |
 | 05 Gear and rentals | Partial (still layout done) |
 | 06 Events gallery | Partial (still layout done) |
@@ -66,11 +66,15 @@ Setup       Still       3D stage    Section     Gallery,    Launch
 
 ## Phase 3: Section motion
 **Goal:** every section after the hero has its cinematic beat.
-- [ ] 02 Feel the bass: speaker cone pulse + waveform
-- [ ] 03 Light show: page colour shifts red → sky → pink → yellow
+Plan (2026-12-08): batch A = 02 bass + 03 light show; batch B = 04 picker; batch C = section transitions, sound, header.
+Decisions: draft package rule marked TODO(content) (crowd steps; outdoor and concerts move up one); our own 3D fixtures
+rendered as pictures inside the giant words; sound made in code with Web Audio (0 KB); header hides on scroll down.
+- [x] 02 Feel the bass: speaker cone pulse + waveform (batch A)
+- [x] 03 Light show: page colour shifts red → sky → pink → yellow (batch A; colours flood out from the fixture)
 - [ ] 04 Build your show: event type + crowd size → suggested package (logic tested first)
 - [ ] Lighting-cue transitions between sections (blackout → spotlight reveal)
-- [ ] Optional "Sound on" button (off by default) with a short audio sting
+- [ ] Optional "Sound on" button (off by default) with short stings made in code (Web Audio)
+- [ ] Header hides on scroll down, shows on scroll up
 
 **Gate:** Wilgen approves. Reduced-motion version works everywhere.
 

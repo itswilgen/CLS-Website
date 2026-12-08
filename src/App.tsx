@@ -10,6 +10,9 @@ const FixturePreview = lazy(() => import('./dev/FixturePreview').then((m) => ({ 
 const PeopleConvert = import.meta.env.DEV
   ? lazy(() => import('./dev/PeopleConvert').then((m) => ({ default: m.PeopleConvert })))
   : null
+const FixtureShots = import.meta.env.DEV
+  ? lazy(() => import('./dev/FixtureShots').then((m) => ({ default: m.FixtureShots })))
+  : null
 const HeroStill = import.meta.env.DEV ? lazy(() => import('./dev/HeroStill').then((m) => ({ default: m.HeroStill }))) : null
 
 export default function App() {
@@ -17,6 +20,13 @@ export default function App() {
     return (
       <Suspense fallback={null}>
         <PeopleConvert />
+      </Suspense>
+    )
+  }
+  if (FixtureShots && window.location.pathname.startsWith('/fixture-shots')) {
+    return (
+      <Suspense fallback={null}>
+        <FixtureShots />
       </Suspense>
     )
   }

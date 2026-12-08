@@ -50,12 +50,15 @@ export function MovingHead({
   count,
   progress,
   clock,
+  beam: showBeam = true,
 }: {
   fixture: Fixture
   index: number
   count: number
   progress: Progress
   clock: ShowClock
+  /** false: the fixture alone, lens lit (product pictures for the light show) */
+  beam?: boolean
 }) {
   const { x, tiltZ, tiltX, color, intensity } = fixture
   const beam = useMemo(() => createBeamMaterial(color, 0), [color])
@@ -161,9 +164,11 @@ export function MovingHead({
               <circleGeometry args={[0.07, 32]} />
               <meshBasicMaterial ref={core} color={palette.ink800} />
             </mesh>
-            <mesh ref={cone} position={[0, LENS_Y - BEAM_HEIGHT / 2, 0]} material={beam}>
-              <coneGeometry args={[1.35, BEAM_HEIGHT, 48, 1, true]} />
-            </mesh>
+            {showBeam && (
+              <mesh ref={cone} position={[0, LENS_Y - BEAM_HEIGHT / 2, 0]} material={beam}>
+                <coneGeometry args={[1.35, BEAM_HEIGHT, 48, 1, true]} />
+              </mesh>
+            )}
           </group>
         </group>
       </group>
