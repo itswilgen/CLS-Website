@@ -32,7 +32,7 @@
 - [x] Phase 4 plan and decisions (2026-12-08): 4 batches; Web3Forms; Cloudflare Pages hosting; cookieless analytics; gallery keeps placeholders
 - [x] Phase 4 batch A approved and committed (2026-12-08): checks in `src/lib/bookingForm.ts`, errors under each field (focus goes to the first), Sending / Thank you / not sent states, hidden `company` honeypot, 3 s minimum fill time, privacy notice, `.env.example`
 - [ ] CLS confirms the privacy notice: how long inquiries are kept, and the contact for requests to see or delete details
-- [ ] Phase 4 batch B built (2026-12-08), waiting for Wilgen's review: pinned gallery on desktop, photo setup + /photo-prep (dev only, strips GPS), contact buttons from `contactFacts`, `track()` for clicks and sent inquiries; 12 real CLS photos as posters (title, 01 / 12, photo credit), each at its own shape
+- [x] Phase 4 batch B approved and committed (2026-12-08): pinned gallery on desktop, photo setup + /photo-prep (dev only, strips GPS), contact buttons from `contactFacts`, `track()` for clicks and sent inquiries; 12 real CLS photos as posters (title, 01 / 12, photo credit), each at its own shape
 - [ ] Phase 5: choose the click-counting tool (Cloudflare Web Analytics counts visits only): Cloudflare Zaraz (needs the domain on Cloudflare) or Umami
 - [ ] `npm audit` (the audit server was down on 2026-12-08; run it again in batch D)
 - [ ] Wilgen creates a free Web3Forms account and puts the access key in `.env` (never in git)
