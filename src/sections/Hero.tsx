@@ -7,6 +7,7 @@ import { cx } from '../lib/cx'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { ButtonLink } from '../components/Button'
+import { Logo } from '../components/Logo'
 import { createProgress, cueIndex, FINAL_CUE } from '../three/stageTimeline'
 
 const StageScene = lazy(() => import('../three/StageScene'))
@@ -25,6 +26,42 @@ function Poster({ lit }: { lit: boolean }) {
   )
 }
 
+/** The standby screen leaves as soon as the visitor starts to scroll. */
+const STANDBY_UNTIL = 0.015
+
+/**
+ * The stage before the show: the official logo with a soft glow, like the
+ * LED wall on standby. Decorative; the page title is the h1 below.
+ */
+function Standby({ on }: { on: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cx(
+        'absolute inset-0 flex flex-col items-center justify-center gap-8 px-4',
+        'transition-[opacity,scale] duration-500 ease-out',
+        on ? 'scale-100 opacity-100' : 'pointer-events-none scale-105 opacity-0',
+      )}
+    >
+      <div className="relative">
+        {/* glow in the logo's own colours; breathes twice, then rests (under 5 s, WCAG 2.2.2) */}
+        <div className="absolute -inset-[30%] rounded-full bg-[radial-gradient(circle,--alpha(var(--color-bone)/18%),--alpha(var(--color-light-pink)/10%)_40%,transparent_70%)] motion-safe:animate-standby" />
+        <Logo decorative className="relative size-44 md:size-64" />
+      </div>
+      <div className="flex flex-col items-center gap-3 text-center">
+        <p className="type-label flex items-center gap-2 text-xs text-bone">
+          <span className="size-2 rounded-full bg-signal-bright" />
+          Standby
+        </p>
+        <p className="type-label flex items-center gap-2 text-xs text-ash">
+          Scroll to start the show
+          <ArrowDown className="size-4" strokeWidth={1.5} />
+        </p>
+      </div>
+    </div>
+  )
+}
+
 /**
  * STORYBOARD 01. The section is tall (400vh, 250vh on phones); the stage stays
  * stuck to the screen while scroll progress builds it. Reduced motion: one
@@ -37,6 +74,7 @@ export function Hero() {
   // Shared with the 3D scene. Changing it never re-renders React.
   const [progress] = useState(() => createProgress(reduced ? 1 : 0))
   const [cue, setCue] = useState(() => (reduced ? FINAL_CUE : 0))
+  const [standby, setStandby] = useState(!reduced)
   const final = cue === FINAL_CUE
 
   useGSAP(
@@ -51,12 +89,14 @@ export function Hero() {
           onUpdate: () => {
             progress.set(proxy.p)
             setCue(cueIndex(proxy.p))
+            setStandby(proxy.p < STANDBY_UNTIL)
           },
         })
       })
       mm.add(media.reduced, () => {
         progress.set(1)
         setCue(FINAL_CUE)
+        setStandby(false)
       })
       return () => mm.revert()
     },
@@ -100,18 +140,7 @@ export function Hero() {
           )}
         />
 
-        {/* First cue: tell people to scroll. */}
-        <p
-          aria-hidden="true"
-          className={cx(
-            'type-label absolute inset-x-0 bottom-10 flex flex-col items-center gap-3 text-xs text-ash',
-            'transition-opacity duration-300 ease-out',
-            cue === 0 ? 'opacity-100' : 'opacity-0',
-          )}
-        >
-          Scroll to build the stage
-          <ArrowDown className="size-4" strokeWidth={1.5} />
-        </p>
+        <Standby on={standby} />
 
         {/* Last cue: the title and actions. Always in the page for screen readers and keyboards. */}
         <div

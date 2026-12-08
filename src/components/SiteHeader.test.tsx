@@ -18,6 +18,12 @@ describe('SiteHeader', () => {
     expect(screen.getAllByRole('link', { name: 'Book now' })[0]).toHaveAttribute('href', '#book')
   })
 
+  it('shows the official logo as the home link', () => {
+    render(<SiteHeader />)
+    const home = screen.getByRole('link', { name: /back to top/ })
+    expect(home.querySelector('img[src="/brand/cls-logo.svg"]')).toBeInTheDocument()
+  })
+
   it('has a sound toggle that is off by default', () => {
     render(<SiteHeader />)
     const sound = screen.getByRole('button', { name: 'Sound' })

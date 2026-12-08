@@ -21,4 +21,10 @@ describe('Hero (scroll story)', () => {
     expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'instant' }))
     vi.unstubAllGlobals()
   })
+  it('starts on a standby screen with the official logo before any scroll', () => {
+    const { container } = render(<Hero />)
+    expect(screen.getByText(/Standby/)).toBeInTheDocument()
+    expect(screen.getByText(/Scroll to start the show/)).toBeInTheDocument()
+    expect(container.querySelector('img[src="/brand/cls-logo.svg"]')).toBeInTheDocument()
+  })
 })

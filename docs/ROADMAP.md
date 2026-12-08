@@ -56,6 +56,10 @@ Setup       Still       3D stage    Section     Gallery,    Launch
 - [ ] Camera path and light cues tied to scroll (see STORYBOARD 01)
 - [ ] Mobile scene (lighter) and reduced-motion still image
 - [ ] Sound-check preloader (00)
+- [x] Standby screen before scrolling: official logo, "Standby", scroll hint (batch B)
+- [x] Smooth scroll: Lenis on wheel and trackpad, synced to ScrollTrigger; off for reduced motion (batch B)
+- [ ] LED wall and DJ booth with a DJ silhouette (batch C)
+- [ ] Beam sweeps; colours change every 5 s and alternate between heads; "Pause show" button (batch C)
 
 **Gate:** smooth on a desktop (60fps) and on a mid-range Android (45fps or more). Wilgen approves the feel.
 

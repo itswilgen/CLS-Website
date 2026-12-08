@@ -9,7 +9,7 @@ export const palette = {
   ash: '#a39e98',
   bone: '#f4f1ec',
   signal: '#e10600',
-  lightSky: '#4fc3f7',
-  lightPink: '#ff4fa3',
-  lightAmber: '#ffd23f',
+  lightSky: '#4cffff',
+  lightPink: '#ee55d4',
+  lightAmber: '#fcf948',
 } as const

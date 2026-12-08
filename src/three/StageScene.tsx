@@ -186,7 +186,10 @@ function SpeakerStack({ side, layout, progress }: { side: -1 | 1; layout: Layout
     const drop = segment(speakers, 0.3, 1)
     boxes.current.forEach((box, i) => {
       // the top box locks first, the rest follow down the hang
-      if (box) box.position.y = 5 * (1 - easeLock(stagger(drop, i, ARRAY_BOXES, 0.5)))
+      if (!box) return
+      const t = stagger(drop, i, ARRAY_BOXES, 0.5)
+      box.visible = t > 0 // waiting above the frame: hidden, so a wide phone camera can't see it
+      box.position.y = 5 * (1 - easeLock(t))
     })
   })
 
@@ -263,7 +266,11 @@ function MovingHead({
   useFrame(() => {
     const { speakers, lights } = stageAt(progress.get())
     // hangs on the truss together with the line arrays
-    if (rig.current) rig.current.position.y = TRUSS_TOP - 0.35 + 4 * (1 - easeLock(segment(speakers, 0.5, 1)))
+    const hang = segment(speakers, 0.5, 1)
+    if (rig.current) {
+      rig.current.visible = hang > 0
+      rig.current.position.y = TRUSS_TOP - 0.35 + 4 * (1 - easeLock(hang))
+    }
     const on = stagger(lights, index, count, 0.45)
     if (cone.current) cone.current.material.uniforms.uIntensity.value = intensity * on
     lens.current?.color.lerpColors(LENS_OFF, lensOn, on)

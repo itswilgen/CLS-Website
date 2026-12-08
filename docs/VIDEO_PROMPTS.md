@@ -48,7 +48,19 @@ into scroll-scrubbed sequences.
 > Night. An outdoor concert stage in a Philippine town plaza, seen from the middle of the crowd, with coconut palm
 > silhouettes on both sides. At the start the stage is dark except for faint red work lights. Over 8 seconds, rows of
 > moving-head lights switch on one by one, deep red (#E10600) beams cut through thick haze, then the beams sweep and
-> change to sky blue (#4FC3F7), hot pink (#FF4FA3) and warm amber (#FFD23F). Large black line-array speakers hang from
+> change to cyan (#4CFFFF), magenta (#EE55D4) and yellow (#FCF948). Large black line-array speakers hang from
 > an aluminium truss. In the foreground, crowd silhouettes raise their hands, backlit, with no faces visible. Very slow
 > dolly forward. Cinematic, anamorphic, high contrast, haze, lens flares, 35mm film grain. No text, no logos.
 > 8 seconds, 24fps.
+
+## 4 · DJ at the booth (optional, photoreal)
+**Use:** if CLS wants a real-looking DJ. The 3D stage only has a flat DJ silhouette, because a realistic 3D person
+made in code would look fake. **AI footage is never shown as a real CLS event.**
+
+> Cinematic wide shot of a DJ playing on an outdoor town-fiesta stage at night in the Philippines. Behind the DJ, a
+> large LED video wall glows with abstract cyan (#4CFFFF), magenta (#EE55D4) and yellow (#FCF948) patterns. Black
+> aluminium box truss frames the stage; moving-head lights sweep sharp beams through light haze, alternating cyan and
+> magenta. Line-array speakers hang left and right, subwoofers on the floor. The DJ is seen from behind, mostly in
+> silhouette against the LED wall, hands on a DJ controller, nodding to the beat. Crowd silhouettes in the foreground
+> with hands up. Slow push-in camera. Realistic, high contrast, deep blacks. No text, no logos, no readable signs.
+> 24fps, 6–8 seconds, 16:9 and 9:16 versions.

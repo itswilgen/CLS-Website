@@ -16,7 +16,8 @@ export const motion = {
     cue: 'power2.inOut',
     scrub: 'none',
   },
-  scrub: 1,
+  // seconds the scroll story trails the scroll; Lenis already smooths the wheel
+  scrub: 0.4,
 } as const
 
 /** Media queries for gsap.matchMedia(). */

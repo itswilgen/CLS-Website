@@ -4,20 +4,12 @@ import { Menu, Volume2, VolumeX, X } from 'lucide-react'
 import { bookHref, business, nav } from '../content/site'
 import { cx } from '../lib/cx'
 import { ButtonLink } from './Button'
+import { Logo } from './Logo'
 
 const iconButton = cx(
   'inline-flex size-11 cursor-pointer items-center justify-center rounded-sharp border border-line text-bone',
   'transition-[border-color,background-color,scale] duration-150 ease-out hover:border-bone active:scale-98',
 )
-
-function Wordmark() {
-  return (
-    <span className="type-display text-2xl leading-none">
-      {business.short}
-      <span className="text-signal">.</span>
-    </span>
-  )
-}
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -33,8 +25,8 @@ export function SiteHeader() {
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-ink-950/90 backdrop-blur-md">
       <div className="relative mx-auto flex h-16 max-w-360 items-center justify-between gap-6 px-4 md:h-20 md:px-6 lg:px-10">
-        <a href="#top" aria-label={`${business.name}, back to top`} className="rounded-sharp">
-          <Wordmark />
+        <a href="#top" aria-label={`${business.name}, back to top`} className="rounded-full">
+          <Logo decorative className="size-11 md:size-14" />
         </a>
 
         <nav aria-label="Main" className="hidden lg:block">
@@ -134,7 +126,7 @@ function MobileMenu({ onClose }: { onClose: (returnFocus: boolean) => void }) {
       className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-ink-950 px-4 pt-2.5 pb-8 md:px-6 lg:hidden"
     >
       <div className="flex h-11 items-center justify-between md:mt-2">
-        <Wordmark />
+        <Logo className="size-11" />
         <button type="button" aria-label="Close menu" onClick={() => onClose(true)} className={iconButton}>
           <X aria-hidden="true" className="size-5" strokeWidth={1.5} />
         </button>

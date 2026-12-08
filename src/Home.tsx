@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { startSmoothScroll } from './lib/smoothScroll'
 import { SkipLink } from './components/SkipLink'
 import { SiteHeader } from './components/SiteHeader'
 import { Hero } from './sections/Hero'
@@ -13,6 +15,8 @@ import { SiteFooter } from './components/SiteFooter'
 
 /** The one-page story. Sections follow docs/STORYBOARD.md. */
 export function Home() {
+  useEffect(() => startSmoothScroll(), [])
+
   return (
     <>
       <SkipLink />

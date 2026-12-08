@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource/saira-extra-condensed/latin-700.css'
 import '@fontsource/saira-extra-condensed/latin-800.css'
 import '@fontsource-variable/manrope/wght.css'
+import 'lenis/dist/lenis.css'
 import './styles/theme.css'
 
 import App from './App.tsx'

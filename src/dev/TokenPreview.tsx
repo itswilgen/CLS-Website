@@ -42,9 +42,9 @@ const RED_SWATCHES = [
 ]
 
 const LIGHTS = [
-  { name: 'light-sky', hex: '#4FC3F7', word: 'Wash', beam: 'from-light-sky/70', wash: 'bg-light-sky', ratio: '9.9:1' },
-  { name: 'light-pink', hex: '#FF4FA3', word: 'Glow', beam: 'from-light-pink/70', wash: 'bg-light-pink', ratio: '6.6:1' },
-  { name: 'light-amber', hex: '#FFD23F', word: 'Spot', beam: 'from-light-amber/70', wash: 'bg-light-amber', ratio: '13:1' },
+  { name: 'light-sky', hex: '#4CFFFF', word: 'Wash', beam: 'from-light-sky/70', wash: 'bg-light-sky', ratio: '16.1:1' },
+  { name: 'light-pink', hex: '#EE55D4', word: 'Glow', beam: 'from-light-pink/70', wash: 'bg-light-pink', ratio: '6.5:1' },
+  { name: 'light-amber', hex: '#FCF948', word: 'Spot', beam: 'from-light-amber/70', wash: 'bg-light-amber', ratio: '17.7:1' },
 ]
 
 const TYPE_SCALE = [

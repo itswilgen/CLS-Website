@@ -35,9 +35,11 @@ Red text on `ink-950` is 4.0:1, so it's only for large text (24px+ bold, or any 
 ### Light colours (stage only)
 | Token | Hex | Where |
 |---|---|---|
-| `light-sky` | `#4FC3F7` | Beams, washes, the "Sky" panel in the light show |
-| `light-pink` | `#FF4FA3` | Beams, washes, the "Pink" panel |
-| `light-amber` | `#FFD23F` | Beams, washes, the "Yellow" panel |
+| `light-sky` | `#4CFFFF` | Logo dot (cyan). Beams, washes, the "Sky" panel in the light show |
+| `light-pink` | `#EE55D4` | Logo dot (magenta). Beams, washes, the "Pink" panel |
+| `light-amber` | `#FCF948` | Logo dot (yellow). Beams, washes, the "Yellow" panel |
+
+Changed 2026-12-08 to match the three dots in the official CLS logo. Ink text on each: 16.1 / 6.5 / 17.7 : 1 (AA). `src/styles/theme.test.ts` keeps CSS and `src/three/palette.ts` in step.
 
 **Accent rule:** these three appear only as **light**: 3D beams, glow in photos, and the full-screen colour
 washes in section 03. They are never used for buttons, borders, links or body text.

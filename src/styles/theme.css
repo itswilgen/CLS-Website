@@ -32,9 +32,9 @@
   --color-signal-deep: #9e0400;
 
   /* Light colours: stage light only (beams, washes). Never buttons, borders or body text. */
-  --color-light-sky: #4fc3f7;
-  --color-light-pink: #ff4fa3;
-  --color-light-amber: #ffd23f;
+  --color-light-sky: #4cffff; /* logo dot: cyan */
+  --color-light-pink: #ee55d4; /* logo dot: magenta */
+  --color-light-amber: #fcf948; /* logo dot: yellow */
 
   /* ---------- Type ---------- */
   --font-*: initial;
@@ -78,6 +78,19 @@
 
   /* ---------- Motion (matches src/lib/motion.ts) ---------- */
   --ease-*: initial;
+  --animate-standby: standby 2.4s ease-in-out 2;
+  @keyframes standby {
+    0%,
+    100% {
+      opacity: 0.55;
+      scale: 0.96;
+    }
+    50% {
+      opacity: 1;
+      scale: 1.04;
+    }
+  }
+
   --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1); /* GSAP power3.out */
   --ease-in-out: cubic-bezier(0.455, 0.03, 0.515, 0.955); /* GSAP power2.inOut, the lighting cue */
 }
@@ -92,6 +105,11 @@
     scroll-behavior: smooth;
     /* anchors land below the fixed header */
     scroll-padding-top: 5rem;
+  }
+
+  /* Lenis does the smoothing when it is on; native smooth scroll would fight it. */
+  html.lenis {
+    scroll-behavior: auto;
   }
 
   body {
