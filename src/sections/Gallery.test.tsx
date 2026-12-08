@@ -1,0 +1,103 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import { Gallery, GalleryCard } from './Gallery'
+import { gallery, type GalleryItem } from '../content/site'
+import { galleryDistance, photoMeta, photoSources, photoSrc, photoWidths } from '../lib/gallery'
+
+const photo = {
+  name: 'pageant-night-pink',
+  alt: 'Pageant stage washed in pink, with white beams',
+  width: 2905,
+  height: 1443,
+  widths: [640, 1024, 1600, 2048],
+}
+
+describe('06 Events gallery', () => {
+  afterEach(() => vi.restoreAllMocks())
+
+  it('shows every event as a numbered poster', () => {
+    render(<Gallery />)
+    expect(screen.getAllByRole('figure')).toHaveLength(gallery.items.length)
+    const total = String(gallery.items.length).padStart(2, '0')
+    expect(screen.getByText(`01 / ${total}`)).toBeInTheDocument()
+  })
+
+  it('shows a real photo at its own shape, small and lazy, with alt text', () => {
+    render(<GalleryCard item={{ title: 'Pageant night', photo }} index={0} total={12} />)
+    const img = screen.getByRole('img', { name: photo.alt })
+    expect(img).toHaveAttribute('loading', 'lazy')
+    expect(img).toHaveAttribute('decoding', 'async')
+    expect(img).toHaveAttribute('width', '2905')
+    expect(img).toHaveAttribute('height', '1443')
+    for (const w of photo.widths) expect(img.getAttribute('srcset')).toContain(`/events/pageant-night-pink-${w}.webp ${w}w`)
+  })
+
+  it('puts the poster text under the photo: title, then town and month when known', () => {
+    render(<GalleryCard item={{ title: 'Wedding reception', place: 'Bindoy', photo: { ...photo, month: 'June 2026' } }} index={5} total={12} />)
+    expect(screen.getByText('Wedding reception')).toBeInTheDocument()
+    expect(screen.getByText('Bindoy · June 2026')).toBeInTheDocument()
+    expect(screen.getByText('06 / 12')).toBeInTheDocument()
+  })
+
+  it("credits the photographer when the photo is someone else's work", () => {
+    render(<GalleryCard item={{ title: 'Coronation night', photo: { ...photo, credit: 'FDS' } }} index={1} total={12} />)
+    expect(screen.getByText('Photo: FDS')).toBeInTheDocument()
+  })
+
+  it('keeps an honest "photo coming soon" frame for an event without a photo', () => {
+    render(<GalleryCard item={{ title: 'Debut' }} index={0} total={1} />)
+    expect(screen.getByRole('img', { name: 'Photo coming soon: Debut' })).toBeInTheDocument()
+  })
+
+  it('keeps the native swipe row with reduced motion (nothing pinned)', () => {
+    const real = window.matchMedia
+    vi.spyOn(window, 'matchMedia').mockImplementation((q: string) => ({ ...real(q), matches: q.includes('reduce') }))
+    render(<Gallery />)
+    expect(screen.getByRole('region', { name: /Event photos/ })).toHaveClass('overflow-x-auto')
+  })
+})
+
+describe('gallery photos on disk', () => {
+  const withPhotos = gallery.items.filter((i): i is GalleryItem & { photo: NonNullable<GalleryItem['photo']> } => !!i.photo)
+
+  it('uses real CLS photos for the gallery', () => {
+    expect(withPhotos.length).toBeGreaterThanOrEqual(10)
+  })
+
+  it.each(withPhotos.map((i) => [i.photo.name, i.photo] as const))('has every size of %s, and good alt text', (_name, p) => {
+    expect(p.alt.length).toBeGreaterThan(15)
+    expect([...p.widths].sort((a, b) => a - b)).toEqual(p.widths)
+    expect(Math.max(...p.widths)).toBeLessThanOrEqual(p.width)
+    for (const w of p.widths) expect(existsSync(join(process.cwd(), 'public', photoSrc(p.name, w)))).toBe(true)
+  })
+})
+
+describe('gallery helpers', () => {
+  it('writes the small line as town · month, leaving out what is not known yet', () => {
+    expect(photoMeta({ title: 'Concert', place: 'Bais City', photo: { ...photo, month: 'June 2026' } })).toBe('Bais City · June 2026')
+    expect(photoMeta({ title: 'Concert' })).toBe('')
+  })
+
+  it('serves the 1024 size by default and lists every size for the browser to choose', () => {
+    expect(photoSources(photo)).toEqual({
+      src: '/events/pageant-night-pink-1024.webp',
+      srcSet:
+        '/events/pageant-night-pink-640.webp 640w, /events/pageant-night-pink-1024.webp 1024w, /events/pageant-night-pink-1600.webp 1600w, /events/pageant-night-pink-2048.webp 2048w',
+    })
+    expect(photoSources({ ...photo, widths: [640, 960] }).src).toBe('/events/pageant-night-pink-960.webp')
+  })
+
+  it('makes the standard sizes, never wider than the original photo', () => {
+    expect(photoWidths(2905)).toEqual([640, 1024, 1600, 2048])
+    expect(photoWidths(1500)).toEqual([640, 1024, 1500])
+    expect(photoWidths(960)).toEqual([640, 960])
+    expect(photoWidths(600)).toEqual([600])
+  })
+
+  it('moves the row sideways just far enough to show the last photo', () => {
+    expect(galleryDistance(3200, 1440)).toBe(1760)
+    expect(galleryDistance(900, 1440)).toBe(0)
+  })
+})

@@ -32,6 +32,8 @@
 - [x] Phase 4 plan and decisions (2026-12-08): 4 batches; Web3Forms; Cloudflare Pages hosting; cookieless analytics; gallery keeps placeholders
 - [x] Phase 4 batch A approved and committed (2026-12-08): checks in `src/lib/bookingForm.ts`, errors under each field (focus goes to the first), Sending / Thank you / not sent states, hidden `company` honeypot, 3 s minimum fill time, privacy notice, `.env.example`
 - [ ] CLS confirms the privacy notice: how long inquiries are kept, and the contact for requests to see or delete details
+- [ ] Phase 4 batch B built (2026-12-08), waiting for Wilgen's review: pinned gallery on desktop, photo setup + /photo-prep (dev only, strips GPS), contact buttons from `contactFacts`, `track()` for clicks and sent inquiries; 12 real CLS photos as posters (title, 01 / 12, photo credit), each at its own shape
+- [ ] Phase 5: choose the click-counting tool (Cloudflare Web Analytics counts visits only): Cloudflare Zaraz (needs the domain on Cloudflare) or Umami
 - [ ] `npm audit` (the audit server was down on 2026-12-08; run it again in batch D)
 - [ ] Wilgen creates a free Web3Forms account and puts the access key in `.env` (never in git)
 - [ ] Speed test on a mid-range Android (45 fps or more) — after the whole site is built
@@ -46,7 +48,11 @@
 - [ ] Package names and "starts at" prices
 - [ ] CLS confirms the draft package rule: which crowd size fits each package, and the "one step up" for outdoor events and concerts (`src/lib/recommendPackage.ts`)
 - [ ] AI videos from `docs/VIDEO_PROMPTS.md` (#1 speaker cone, #2 four fixture clips), into `brand/video/`
-- [ ] 10–20 of the best real event photos, plus short videos if any, into `brand/photos/`
+- [x] 13 real event photos received (2026-12-08); 12 used in the gallery
+- [ ] Town and month for each gallery photo (`src/content/site.ts` → gallery)
+- [ ] FDS (photographer) says OK to use their 3 photos, with the credit
+- [ ] Original, bigger photo files from CLS and FDS (the Facebook copies are small)
+- [ ] Which spelling is official: "Cotijar" (site) or "COTEJAR" (on some gear)
 - [ ] Overlord font files (.otf/.woff2) and the web license, into `brand/fonts/`
 - [ ] Domain name (if any)
 

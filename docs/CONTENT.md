@@ -7,7 +7,8 @@ Defaults chosen by Wilgen on 2026-12-08 are marked **[default]**.
 | Field | Value |
 |---|---|
 | Name | Cotijar Lights and Sounds |
-| Short name | CLS (to confirm: the logo spelling, because "CSL" was also written once) |
+| Short name | CLS |
+| Spelling | "Cotijar" on the site (Wilgen confirmed 2026-12-08). Some gear cases say "COTEJAR"; ask CLS which is official. |
 | Base | Bindoy, Negros Oriental, Philippines |
 | Address | TODO(content) |
 | Mobile / SMS | TODO(content) |
@@ -80,3 +81,9 @@ English, with a few Bisaya touches:
 
 ## Testimonials
 Only real reviews, with the person's permission (for example from the Facebook page). None in v1 unless CLS provides them.
+
+## Event gallery photos (2026-12-08)
+12 real CLS photos from Facebook, in `public/events/` (WebP, GPS and hidden details removed). Originals kept locally in `brand/photos/cls-events/` (not in git, not served).
+- Left out: the swimsuit round photo (Wilgen's choice). Blurred: the couple's names on the wedding stage.
+- 3 photos carry the FDS photographer mark: "Pageant night", "Grand coronation night", "Hara sa Negros Oriental 2026". Credited as "Photo: FDS".
+- TODO(content): town and month for each photo; FDS permission to use their photos; original (bigger) files from CLS and FDS.

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { AlertCircle, CircleCheck, Info, ListChecks, MessageCircle, Phone, Smartphone } from 'lucide-react'
+import { AlertCircle, CircleCheck, Info, ListChecks } from 'lucide-react'
 import { booking, picker } from '../content/site'
 import { Button } from '../components/Button'
 import { Checkbox, Field, SelectField, TextareaField } from '../components/Field'
+import { ContactButtons } from '../components/ContactButtons'
+import { track } from '../lib/track'
 import { bookingDraft, type BookingDraft } from '../lib/bookingDraft'
 import {
   FIELDS,
@@ -14,8 +16,6 @@ import {
   type FieldName,
   type FormValues,
 } from '../lib/bookingForm'
-
-const contactIcons = { messenger: MessageCircle, call: Phone, sms: Smartphone } as const
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed' | 'not-connected'
 
@@ -91,7 +91,10 @@ export function Booking() {
 
     setStatus('sending')
     const outcome = await sendInquiry(result.data, { accessKey: import.meta.env.VITE_WEB3FORMS_KEY ?? '' })
-    if (outcome === 'sent') finish(el)
+    if (outcome === 'sent') {
+      track('inquiry-sent')
+      finish(el)
+    }
     else setStatus(outcome)
   }
 
@@ -116,22 +119,7 @@ export function Booking() {
 
           <div className="mt-10">
             <p className="type-label text-xs text-ash">Or reach CLS directly</p>
-            <ul className="mt-4 flex flex-wrap gap-3">
-              {booking.contacts.map((c) => {
-                const Icon = contactIcons[c.kind]
-                return (
-                  <li key={c.kind}>
-                    {/* Disabled until CLS sends the real page and number (TODO(content)). */}
-                    <Button variant="ghost" disabled>
-                      <span className="inline-flex items-center gap-2">
-                        <Icon aria-hidden="true" className="size-4" strokeWidth={1.5} />
-                        {c.label} · coming soon
-                      </span>
-                    </Button>
-                  </li>
-                )
-              })}
-            </ul>
+            <ContactButtons />
           </div>
         </div>
 

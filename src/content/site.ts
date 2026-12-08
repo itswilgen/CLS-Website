@@ -9,6 +9,16 @@ export const business = {
   base: 'Bindoy, Negros Oriental',
 } as const
 
+/**
+ * CLS's contact facts for the Messenger, Call and SMS buttons.
+ * TODO(content): the Facebook page user name (the part after facebook.com/) and the mobile number.
+ * While a value is null its button stays off and says "coming soon".
+ */
+export const contactFacts: { messengerPage: string | null; mobile: string | null } = {
+  messengerPage: null,
+  mobile: null,
+}
+
 export const nav = [
   { label: 'Sound', href: '#sound' },
   { label: 'Lights', href: '#lights' },
@@ -165,21 +175,160 @@ export const gear = {
 
 /* ---------- 06 · Events gallery ---------- */
 
+/**
+ * A real CLS photo, made into public/events/<name>-<width>.webp (cwebp, or /photo-prep in dev).
+ * width and height are the original size; widths are the sizes saved.
+ */
+export type GalleryPhoto = {
+  name: string
+  alt: string
+  width: number
+  height: number
+  widths: number[]
+  month?: string
+  /** The photographer, when the photo is not CLS's own (shown as "Photo: …"). */
+  credit?: string
+}
+export type GalleryItem = { title: string; place?: string; photo?: GalleryPhoto }
+
+const sizes = {
+  big: [640, 1024, 1600, 2048],
+  mid: [640, 1024, 1500],
+  small: [640, 960],
+}
+
 export const gallery = {
   eyebrow: '06 · Events',
   title: 'Nights we lit up.',
-  // Real CLS photos only (docs/ASSETS.md). Labels: event type · town · month and year.
-  // TODO(content): replace with real photos and their details.
+  // Real CLS photos from CLS's Facebook (received 2026-12-08), never AI pictures.
+  // Left out: the swimsuit round of Hara sa Negros Oriental (people). Blurred: the couple's names on the wedding LED wall.
+  // TODO(content): town and month for each photo; the original files from CLS and the FDS photographer;
+  //   FDS's permission to use their photos (credited below).
   items: [
-    { event: 'Wedding', place: 'Bindoy' },
-    { event: 'Town fiesta', place: 'Negros Oriental' },
-    { event: 'Concert', place: 'Negros Oriental' },
-    { event: 'Debut', place: 'Negros Oriental' },
-    { event: 'Corporate night', place: 'Negros Oriental' },
-    { event: 'School program', place: 'Negros Oriental' },
-    { event: 'Church event', place: 'Negros Oriental' },
-    { event: 'Wedding reception', place: 'Negros Oriental' },
-  ],
+    {
+      title: 'Pageant night',
+      photo: {
+        name: 'pageant-night-pink',
+        alt: 'A pageant stage lit pink and purple, with moving-head beams crossing over the runway and LED columns on the truss.',
+        width: 2905,
+        height: 1443,
+        widths: sizes.big,
+        credit: 'FDS',
+      },
+    },
+    {
+      title: 'Grand coronation night',
+      photo: {
+        name: 'hara-coronation-blue',
+        alt: 'Dancers on stage at the Hara sa Negros Oriental 2026 grand coronation night, under white spotlights in blue haze.',
+        width: 1500,
+        height: 1000,
+        widths: sizes.mid,
+        credit: 'FDS',
+      },
+    },
+    {
+      title: 'Pageant in the hall',
+      photo: {
+        name: 'pageant-hall',
+        alt: 'A big dark hall with white beams fanning out over the stage and LED screen, and the audience seated in rows.',
+        width: 2048,
+        height: 1366,
+        widths: sizes.big,
+      },
+    },
+    {
+      title: 'Night show at the court',
+      photo: {
+        name: 'covered-court-show',
+        alt: 'A covered court bathed in red, with yellow beams crossing above the stage and a crowd watching.',
+        width: 960,
+        height: 720,
+        widths: sizes.small,
+      },
+    },
+    {
+      title: 'Wedding reception',
+      photo: {
+        name: 'wedding-reception',
+        alt: 'A wedding stage with a pink LED wall, white flowers, glowing lamps and a white chair for the couple.',
+        width: 2048,
+        height: 1536,
+        widths: sizes.big,
+      },
+    },
+    {
+      title: 'Stage in blue',
+      photo: {
+        name: 'blue-stage',
+        alt: 'A stage lit deep blue, with white beams crossing above it and a lit COTEJAR sign in front.',
+        width: 2048,
+        height: 1107,
+        widths: sizes.big,
+      },
+    },
+    {
+      title: 'Outdoor stage, before the show',
+      photo: {
+        name: 'outdoor-stage-setup',
+        alt: 'An outdoor stage in daylight, with moving heads and speakers set up in front of bright painted panels.',
+        width: 2048,
+        height: 1152,
+        widths: sizes.big,
+      },
+    },
+    {
+      title: 'Hara sa Negros Oriental 2026',
+      photo: {
+        name: 'hara-coronation-green',
+        alt: 'Contestants dancing in a production number on a green-lit stage with tall LED screens, at Hara sa Negros Oriental 2026.',
+        width: 1500,
+        height: 1000,
+        widths: sizes.mid,
+        credit: 'FDS',
+      },
+    },
+    {
+      title: 'Gala dinner',
+      photo: {
+        name: 'gala-dinner',
+        alt: 'A gala dinner in blue light, with laser lines, glowing ring lamps overhead and guests at round tables.',
+        width: 960,
+        height: 720,
+        widths: sizes.small,
+      },
+    },
+    {
+      title: 'Hall setup, ready for doors',
+      photo: {
+        name: 'hall-setup',
+        alt: 'A large hall before the event, with truss towers, speakers, white beams and COTEJAR signs on the stage.',
+        width: 2048,
+        height: 977,
+        widths: sizes.big,
+      },
+    },
+    {
+      title: 'Behind the sound',
+      photo: {
+        name: 'at-the-mixer',
+        alt: 'A CLS sound operator at the mixing desk during a night fiesta, with a laptop and cables on the table.',
+        width: 960,
+        height: 640,
+        widths: sizes.small,
+      },
+    },
+    {
+      title: 'LED wall and beams',
+      photo: {
+        name: 'led-wall-room',
+        alt: 'An indoor room with a colourful LED wall, a DJ table and white beams from two moving heads.',
+        width: 720,
+        height: 960,
+        widths: [640, 720],
+      },
+    },
+  ] as GalleryItem[],
 } as const
 
 /* ---------- 07 · How it works ---------- */
@@ -239,11 +388,11 @@ export const booking = {
   eyebrow: '09 · Book CLS',
   title: "Let's light up your event.",
   body: 'Tell us about your event. CLS replies with the right setup and a quote.',
-  // TODO(content): real links once CLS sends the Facebook page and mobile number.
+  // The links come from contactFacts (top of this file).
   contacts: [
-    { kind: 'messenger', label: 'Messenger', href: null },
-    { kind: 'call', label: 'Call', href: null },
-    { kind: 'sms', label: 'SMS', href: null },
+    { kind: 'messenger', label: 'Messenger' },
+    { kind: 'call', label: 'Call' },
+    { kind: 'sms', label: 'SMS' },
   ],
   consent: 'I agree that CLS may use my details to reply to this inquiry.',
   notConnected: 'Online booking opens soon. Your inquiry was not sent yet.',

@@ -30,3 +30,6 @@ dist-ssr
 
 # Mixamo source files: used to build the site, never shared as raw files (Adobe terms)
 brand/3d/mixamo/
+
+# Original CLS event photos (Facebook downloads): kept locally, only the cleaned WebP files in public/events are shared
+brand/photos/cls-events/

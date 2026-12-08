@@ -6,11 +6,12 @@ import type { Plugin } from 'vite'
 const TARGETS = [
   { path: '/__dev/save-person', folder: 'people', ext: 'glb' }, // /people-convert
   { path: '/__dev/save-still', folder: 'stills', ext: 'webp' }, // /hero-still
+  { path: '/__dev/save-photo', folder: 'events', ext: 'webp' }, // /photo-prep
 ] as const
 
 /**
  * Dev server only: lets the dev tool pages save what they make into public/
- * (converted people as GLB, hero still pictures as WebP).
+ * (converted people as GLB, hero still pictures and event photos as WebP).
  */
 export function savePeople(root: string): Plugin {
   return {

@@ -84,11 +84,12 @@ rendered as pictures inside the giant words; sound made in code with Web Audio (
 Plan (2026-12-08): batch A = booking form sends; batch B = gallery + contact buttons; batch C = local SEO + headers;
 batch D = Lighthouse, accessibility, real-phone tests (incl. the Android speed test from Phase 2).
 Decisions: Web3Forms for the form; hosting on Cloudflare Pages (Vercel's free plan is non-commercial only);
-cookieless analytics (Cloudflare Web Analytics) for visits and contact-button clicks; gallery keeps labelled
+cookieless analytics for visits and contact-button clicks (Cloudflare Web Analytics counts visits only, so the
+click tool is chosen at launch: Cloudflare Zaraz or Umami; `src/lib/track.ts` works with either); gallery keeps labelled
 placeholders until CLS sends real photos.
-- [ ] 06 Events gallery: pinned horizontal scroll, real photos, lazy-loaded, alt text
+- [x] 06 Events gallery: pinned sideways scroll on desktop, swipe on phones; photo setup (3 WebP sizes, lazy, alt text, made at /photo-prep, dev only); 12 real CLS photos as posters at their own shape, with title, counter and photo credit (batch B)
 - [x] 09 Booking form → Web3Forms, with checks, errors under each field, sending/sent/failed states, honeypot, 3 s minimum fill time and privacy notice (batch A; needs the access key in `.env`)
-- [ ] Messenger, call and SMS buttons, with click tracking
+- [x] Messenger, call and SMS buttons: real links from `contactFacts` in `site.ts`, off until CLS sends the facts; clicks counted by name only (batch B)
 - [ ] Local SEO: title and description, Open Graph image, LocalBusiness JSON-LD, sitemap, robots
 - [ ] Performance pass against the budget, accessibility pass, cross-browser check (Chrome Android, Safari iOS)
 

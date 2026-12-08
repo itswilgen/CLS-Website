@@ -27,7 +27,7 @@ The site is static (Vite build on Cloudflare Pages) with one form. It stays smal
   A form-service "access key" meant for public forms is fine. An email API key is **not**; it stays in a serverless function.
 
 ## Headers (Cloudflare Pages `public/_headers`)
-- `Content-Security-Policy`: self, plus only the form endpoint (api.web3forms.com) and Cloudflare Web Analytics
+- `Content-Security-Policy`: self, plus only the form endpoint (api.web3forms.com) and the cookieless analytics tool chosen at launch
   (cookieless, no personal data; Wilgen's choice 2026-12-08). No inline scripts beyond the JSON-LD.
 - `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`,
   `Permissions-Policy` (camera, microphone and geolocation off).
