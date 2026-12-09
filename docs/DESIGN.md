@@ -26,7 +26,8 @@ Status: **proposal, 2026-12-08.** Waiting for Wilgen's approval.
 ### Brand red (the only UI accent)
 | Token | Hex | Use |
 |---|---|---|
-| `signal` | `#E10600` | Primary buttons (bone text on it: 5.0:1), large display words, active states |
+| `signal` | `#E10600` | Primary buttons, selected chips and the red wash, always with `on-signal` text; large display words, active states |
+| `on-signal` | `#FFFFFF` | Text on `signal` (5.0:1). Bone on signal is only 4.4:1, under AA for small text (found in the batch D check, 2026-12-09; a test scans for it) |
 | `signal-bright` | `#FF3B30` | Small red text or icons on dark (5.6:1) |
 | `signal-deep` | `#9E0400` | Pressed state |
 
@@ -72,7 +73,7 @@ Two families only. No italics in display.
 
 ## Components (all states required)
 Every interactive element has: default, hover, focus-visible (2px `bone` ring with a 2px offset), pressed, disabled, loading.
-- **Primary button:** `signal` background, `bone` text, uppercase Manrope 700, 14px, tracking 0.08em. Hover: a thin light sweep passes once. The background stays `signal`, because a lighter red would drop the text contrast below 4.5:1.
+- **Primary button:** `signal` background, `on-signal` (white) text, uppercase Manrope 700, 14px, tracking 0.08em. Hover: a thin light sweep passes once. The background stays `signal`, because a lighter red would drop the text contrast below 4.5:1.
 - **Ghost button:** `line` border, `bone` text. Hover: the border turns `bone`.
 - **Chip** (event type picker): `line` border, `999px` radius. Selected: `signal` background.
 - **Inputs:** `ink-800` background, `line` border, 2px radius, label always visible above (no placeholder-only labels). Error text in `signal-bright` with an icon.
@@ -82,7 +83,7 @@ Every interactive element has: default, hover, focus-visible (2px `bone` ring wi
 ## Motion rules
 - **Engine:** GSAP + ScrollTrigger for everything (scroll scenes and micro-interactions). Register plugins once.
 - **Scroll:** native scroll. `scrub: 1` for story scenes. After fonts and images load, call `ScrollTrigger.refresh()`.
-- **Pins:** desktop pins the hero, the light show and the gallery. On mobile, only the hero (shorter) and the light show pin. The gallery becomes a native swipe.
+- **Pins:** the hero, the light show and the gallery pin on desktop and on phones. The gallery pins on phones too since 2026-12-09 (Wilgen's request: the swipe row left big gaps under the wide photos). Every gallery photo has the same height (50svh desktop, 44svh phones) and its own width, never cropped. With reduced motion the gallery is a native swipe row with the same equal heights and loose snapping.
 - **Entrances:** 8–24px up + fade, 350–450ms, `power3.out`, stagger 50–70ms, once only.
 - **Micro-interactions:** 150–200ms. Buttons press to scale 0.98.
 - **Lighting cue (signature):** blackout 200ms, then a circular spotlight mask opens over 450ms (`power2.inOut`). Used about 4 times, not on every section.
@@ -107,9 +108,10 @@ Every interactive element has: default, hover, focus-visible (2px `bone` ring wi
 |---|---|
 | First JS (without the 3D chunk) | ≤ 180 KB gzip |
 | 3D chunk (lazy-loaded) | ≤ 350 KB gzip |
-| LCP on 4G mobile | ≤ 2.5 s (the hero shows a still poster until the 3D is ready) |
+| LCP on 4G mobile | ≤ 2.5 s (the hero shows a still poster until the 3D is ready). 1.8 s on 2026-12-09: the logo is preloaded |
 | Layout shift (CLS score) | ≤ 0.1 |
-| Frame rate | 60fps desktop, 45fps+ on a mid-range Android |
+| Frame rate | 60fps desktop, 45fps+ on a mid-range Android (measure with `?fps`, see `docs/PHONE_TEST.md`) |
+| Start-up work | Text effects split their text only when a screen away; the glow drift starts when the browser is idle |
 | Images | AVIF/WebP, responsive `srcset`, lazy below the fold |
 | Renderer | DPR cap 1.5 desktop / 1 mobile, rendering paused when the hero is off-screen |
 
@@ -118,7 +120,11 @@ Every interactive element has: default, hover, focus-visible (2px `bone` ring wi
 - Every photo has real alt text (what event, where). Decorative canvases are `aria-hidden`.
 - The 3D scene carries no information that is not also in text.
 - Audio is never automatic. The sound button has `aria-pressed`.
-- AA contrast everywhere (numbers above).
+- AA contrast everywhere (numbers above), including every step of an effect: the "words light up" effect goes from
+  `ash` (7.5:1) to `bone`, never dimmer (Wilgen's choice 2026-12-09; it used to start at 30% opacity, 1.6:1).
+- Form fields show the focus ring with `:focus-within`, so the date field's own calendar button gets it too.
+- `npm run check:a11y` (with the preview running) checks WCAG 2.1 AA with axe, sideways scrolling at 320 px, and a
+  keyboard walk (every stop named, visible, with a ring) at 1440 and 375 px, with and without reduced motion.
 
 ## Not allowed here (anti-slop)
 Purple-to-blue gradients, gradient-text headlines, glass cards over blurred blobs, a centred SaaS hero,

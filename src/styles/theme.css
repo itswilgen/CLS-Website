@@ -30,6 +30,7 @@
   --color-signal: #e10600;
   --color-signal-bright: #ff3b30;
   --color-signal-deep: #9e0400;
+  --color-on-signal: #ffffff; /* text on red: 5.0:1 (bone would be 4.4:1, under AA) */
 
   /* Light colours: stage light only (beams, washes). Never buttons, borders or body text. */
   --color-light-sky: #4cffff; /* logo dot: cyan */
@@ -125,7 +126,7 @@
 
   ::selection {
     background-color: var(--color-signal);
-    color: var(--color-bone);
+    color: var(--color-on-signal);
   }
 
   :focus-visible {

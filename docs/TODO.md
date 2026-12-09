@@ -34,12 +34,13 @@
 - [ ] CLS confirms the privacy notice: how long inquiries are kept, and the contact for requests to see or delete details
 - [x] Phase 4 batch B approved and committed (2026-12-08): pinned gallery on desktop, photo setup + /photo-prep (dev only, strips GPS), contact buttons from `contactFacts`, `track()` for clicks and sent inquiries; 12 real CLS photos as posters (title, 01 / 12, photo credit), each at its own shape
 - [x] Extras approved and committed (2026-12-09): text effects (flicker, LED labels, lines, words, poster titles), cursor spotlight, magnetic buttons, background glow, sound rings and wave lines, sliding red nav underline (click, scroll and hover). Then Phase 4 batch C (SEO, share picture, headers): its 3 questions (web address, share photo, Google Business Profile) are still open
-- [ ] Phase 4 batch C built (2026-12-09), waiting for Wilgen's review: share picture (/share-image, dev only), share tags, LocalBusiness JSON-LD, robots.txt, sitemap.xml (with SITE_URL), security headers, home-screen icon
+- [x] Phase 4 batch C approved and committed (2026-12-09, abb082e): share picture, share tags, LocalBusiness JSON-LD, robots.txt, sitemap.xml (with SITE_URL), security headers, home-screen icon
+- [x] Phase 4 batch D approved and committed (2026-12-09): Lighthouse mobile 95 / 100 / 100 / 100, accessibility and release checks pass, the ?fps meter, `docs/PHONE_TEST.md`, and the gallery pinned on phones too
 - [ ] At launch: set `SITE_URL` in Cloudflare Pages (build settings), then check the share preview with Facebook's Sharing Debugger and the headers with securityheaders.com
 - [ ] Phase 5: choose the click-counting tool (Cloudflare Web Analytics counts visits only): Cloudflare Zaraz (needs the domain on Cloudflare) or Umami
-- [ ] `npm audit` (the audit server was down on 2026-12-08; run it again in batch D)
+- [x] `npm audit`: 0 vulnerabilities (2026-12-09). npm here uses a mirror (registry.npmmirror.com) that has no audit service, which is why it failed on 2026-12-08. Run it with `npm audit --registry=https://registry.npmjs.org/`
 - [ ] Wilgen creates a free Web3Forms account and puts the access key in `.env` (never in git)
-- [ ] Speed test on a mid-range Android (45 fps or more) — after the whole site is built
+- [x] Wilgen ran the phone test (2026-12-09). Still to record: the phone model and the `?fps` numbers (avg and low)
 
 ## Waiting on Wilgen / CLS
 - [x] Official CLS logo received (480px JPG), redrawn as SVG

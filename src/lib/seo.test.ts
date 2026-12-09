@@ -114,3 +114,9 @@ describe('robots.txt and sitemap.xml', () => {
     expect(xml).toContain('<lastmod>2026-12-09</lastmod>')
   })
 })
+
+describe('first paint on phones (Phase 4 batch D)', () => {
+  it('index.html preloads the CLS logo, the largest thing on a phone screen at load', () => {
+    expect(indexHtml).toMatch(/<link rel="preload" as="image" href="\/brand\/cls-logo.svg" type="image\/svg\+xml" fetchpriority="high" \/>/)
+  })
+})

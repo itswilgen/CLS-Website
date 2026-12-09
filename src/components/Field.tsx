@@ -56,7 +56,9 @@ const control = (error?: string) =>
   cx(
     'w-full rounded-sharp border bg-ink-800 text-base text-bone placeholder:text-ash',
     'transition-colors duration-150 ease-out hover:border-bone/40',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bone',
+    // :focus-within, not :focus-visible: typing fields show focus on click anyway, and when you tab to a date
+    // field's own calendar button only :focus-within matches (no ring at all before; found in the batch D check)
+    'focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-bone',
     'data-[force=focus]:outline-2 data-[force=focus]:outline-offset-2 data-[force=focus]:outline-bone',
     'disabled:cursor-not-allowed disabled:opacity-40',
     error ? 'border-signal-bright' : 'border-line',

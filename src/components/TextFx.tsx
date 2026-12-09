@@ -9,7 +9,7 @@ import { cx } from '../lib/cx'
  * Text effects (Phase 4 extras). Quieter than the 3D hero, each plays once:
  * - flicker: a headline flickers on letter by letter, like a stage light warming up
  * - lines:   lines rise into place from behind a mask
- * - words:   words start dim and light up as you scroll past (follows the scroll)
+ * - words:   words go from gray to white as you scroll past (follows the scroll); always readable (AA)
  * - led:     a small label flicks through LED glyphs and settles, left to right
  * - rise:    a poster title rises letter by letter when its poster reaches the middle of the screen
  */
@@ -35,6 +35,9 @@ function onceInView(el: Element, play: () => void, rootMargin = '0px 0px -12% 0p
   io.observe(el)
   return () => io.disconnect()
 }
+
+/** How far ahead of the screen an effect gets ready: one screen height above and below. */
+const NEAR = '100% 0px 100% 0px'
 
 /** Wait for the web fonts, so lines break where they will really break. */
 const fontsReady = () => (document.fonts?.ready ?? Promise.resolve()).then(() => undefined)
@@ -87,11 +90,13 @@ function run(effect: TextEffect, el: HTMLElement): () => void {
     }
     case 'words': {
       const split = SplitText.create(el, { type: 'words', aria: 'none' })
+      const theme = getComputedStyle(document.documentElement)
+      const color = (name: string) => theme.getPropertyValue(`--color-${name}`).trim()
       const tween = gsap.fromTo(
         split.words,
-        { opacity: FX.wordDim },
+        { color: color(FX.wordFrom) },
         {
-          opacity: 1,
+          color: color(FX.wordTo),
           stagger: 0.1,
           ease: 'none',
           scrollTrigger: { trigger: el, start: 'top 85%', end: 'top 45%', scrub: true },
@@ -165,7 +170,14 @@ export function FxText({ as: Tag = 'p', effect, children, className, id }: Props
     () => {
       const el = visual.current
       if (!motionOk || !el) return
-      return run(effect, el)
+      // Splitting text is the costly part, so it waits until the text is a screen away (a phone does not
+      // split every headline on the page at load). Until then it is the plain text, so nothing can look broken.
+      let undo: (() => void) | undefined
+      const stop = onceInView(el.parentElement ?? el, () => (undo = run(effect, el)), NEAR)
+      return () => {
+        stop()
+        undo?.()
+      }
     },
     { dependencies: [motionOk, effect, children], revertOnUpdate: true },
   )

@@ -31,10 +31,10 @@ export function ChoiceGroup({ legend, name, options, value, onChange }: ChoiceGr
               />
               <span
                 className={[
-                  'inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium text-bone',
+                  'inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium',
                   'transition-[background-color,border-color] duration-150 ease-out',
                   'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-bone',
-                  checked ? 'border-signal bg-signal' : 'border-line hover:border-bone',
+                  checked ? 'border-signal bg-signal text-on-signal' : 'border-line text-bone hover:border-bone',
                 ].join(' ')}
               >
                 {checked && <Check aria-hidden="true" className="size-4" strokeWidth={1.5} />}

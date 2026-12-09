@@ -17,7 +17,7 @@ const base = cx(
 
 const variants: Record<Variant, string> = {
   // Hover keeps the red background (contrast) and sends one light sweep across.
-  primary: 'bg-signal text-bone active:bg-signal-deep data-[force=active]:bg-signal-deep',
+  primary: 'bg-signal text-on-signal active:bg-signal-deep data-[force=active]:bg-signal-deep',
   ghost: cx(
     'border border-line text-bone',
     'hover:border-bone data-[force=hover]:border-bone',

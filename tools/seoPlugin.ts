@@ -40,6 +40,14 @@ export function previewHeaders(root: string): Plugin {
     name: 'cls-preview-headers',
     configurePreviewServer(server) {
       const rules = parseHeadersFile(readFileSync(join(root, 'public', '_headers'), 'utf8'))
+      // PREVIEW_LAN=1: the phone test over Wi-Fi (http://<Mac's address>:5191). That address has no https,
+      // so the two https-only rules are dropped there (the https upgrade, and COOP, which browsers ignore on http
+      // and complain about in the console); every other header stays the same.
+      const all = rules['/*']
+      if (process.env.PREVIEW_LAN && all) {
+        all['Content-Security-Policy'] = all['Content-Security-Policy']?.replace(/;\s*upgrade-insecure-requests/, '')
+        delete all['Cross-Origin-Opener-Policy']
+      }
       server.middlewares.use((req, res, next) => {
         const path = (req.url ?? '/').split('?')[0]
         for (const [pattern, headers] of Object.entries(rules)) {

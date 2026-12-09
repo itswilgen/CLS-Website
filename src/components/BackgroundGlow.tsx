@@ -15,17 +15,26 @@ export function BackgroundGlow() {
     () => {
       const blobs = gsap.utils.toArray<HTMLElement>('[data-blob]', layer.current)
       const mm = gsap.matchMedia()
-      mm.add(media.motionOk, () => {
-        const state = { p: 0 }
-        const paint = () => blobs.forEach((el, i) => gsap.set(el, blobDrift(i, state.p)))
-        gsap.to(state, {
-          p: 1,
-          ease: 'none',
-          onUpdate: paint,
-          scrollTrigger: { start: 0, end: 'max', scrub: 1.2 },
+      // The drift measures the whole page, so it starts when the browser is idle, not during page load
+      // (the blobs already sit in their start place, so nothing jumps).
+      const start = () =>
+        mm.add(media.motionOk, () => {
+          const state = { p: 0 }
+          const paint = () => blobs.forEach((el, i) => gsap.set(el, blobDrift(i, state.p)))
+          gsap.to(state, {
+            p: 1,
+            ease: 'none',
+            onUpdate: paint,
+            scrollTrigger: { start: 0, end: 'max', scrub: 1.2 },
+          })
         })
-      })
-      return () => mm.revert()
+      const idle = typeof requestIdleCallback === 'function'
+      const id = idle ? requestIdleCallback(start, { timeout: 2500 }) : window.setTimeout(start, 1500)
+      return () => {
+        if (idle) cancelIdleCallback(id)
+        else window.clearTimeout(id)
+        mm.revert()
+      }
     },
     { scope: layer },
   )

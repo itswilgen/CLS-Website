@@ -94,7 +94,11 @@ placeholders until CLS sends real photos.
 - [x] Extras before batch C (Wilgen's request 2026-12-09): text effects (headlines flicker on, LED-style labels, lines rise, words light up on scroll, poster titles rise), cursor spotlight and magnetic buttons (desktop with a mouse only), soft logo-colour background glow that drifts with the scroll, sound rings and 2 more wave lines at the speaker (drawn edge to edge), a sliding red underline in the header nav, speaker caption removed; all quieter than the hero, once, off with reduced motion (`src/components/TextFx.tsx`, `src/lib/textFx.ts`)
 - [x] Local SEO (batch C, 2026-12-09): share tags and a 1200×630 share picture from CLS's own "Stage in blue" photo, LocalBusiness JSON-LD (town, towns served, phone, email, Facebook), robots.txt, sitemap.xml, home-screen icon; written into the HTML at build time (`tools/seoPlugin.ts`). The links that need the full address turn on when `SITE_URL` is set at launch
 - [x] Security headers in `public/_headers` (batch C), checked in a local production preview with the same headers
-- [ ] Performance pass against the budget, accessibility pass, cross-browser check (Chrome Android, Safari iOS)
+- [x] Lighthouse and performance pass (batch D, 2026-12-09): mobile 95 / 100 / 100 / 100, desktop 98 / 100 / 100 / 100 (Performance, Accessibility, Best Practices, SEO), steady over repeated runs. Mobile was 48: text effects now set up a screen ahead instead of all at load, the glow waits for idle time, and the logo is preloaded (LCP 2.8 → 1.8 s). `npm run lighthouse` and `npm run lighthouse:desktop` (preview running)
+- [x] Accessibility pass (batch D): axe WCAG 2.1 AA clean, keyboard walk, 320 px reflow, reduced motion (`npm run check:a11y`). Fixed: white text on red (bone was 4.4:1), the gear list structure, the date field's focus ring, and the words effect (gray to white, Wilgen's choice)
+- [x] Release checks (batch D): `npm audit` 0 vulnerabilities (official registry), no secrets or dev pages in the build, form guards tested, headers checked again
+- [x] Gallery on phones works like desktop (2026-12-09, Wilgen's request): pinned, slides sideways as you scroll, every photo the same height; no more gaps under wide photos
+- [ ] Real phones: Chrome on Android (speed test, `?fps`) and Safari on iPhone if possible — Wilgen, with `docs/PHONE_TEST.md`
 
 **Gate:** mobile Lighthouse Performance 85+, Accessibility 95+, SEO 95+. Full ship check passes.
 

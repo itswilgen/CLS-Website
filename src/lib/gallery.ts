@@ -30,3 +30,11 @@ export function photoMeta(item: GalleryItem) {
 export function galleryDistance(rowWidth: number, viewportWidth: number) {
   return Math.max(0, Math.round(rowWidth - viewportWidth))
 }
+
+/** Photo height in the gallery strip (svh): every poster the same height, its width from the photo's own shape. */
+export const GALLERY_STRIP = { wide: 50, phone: 44 } as const
+
+/** A poster's width: the strip height times the photo's own shape. Never cropped, so a credit on the photo stays in. */
+export function posterWidth(aspect: number, stripSvh: number) {
+  return `calc(${stripSvh}svh * ${aspect.toFixed(4)})`
+}

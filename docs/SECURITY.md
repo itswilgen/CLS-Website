@@ -39,15 +39,18 @@ The site is static (Vite build on Cloudflare Pages) with one form. It stays smal
 - Cache: `/assets/*` 1 year immutable (hashed names); photos, stills and 3D people 30 days.
 - Tested in `src/lib/headers.test.ts`. `npm run preview` sends the same headers (`tools/seoPlugin.ts`), so the policy is checked
   on this computer before launch: on 2026-12-09 the full page at 1440 and 375 px had no blocked items.
+- Phone test over Wi-Fi (`PREVIEW_LAN=1`): the same headers minus the two that only work on https (the https upgrade and COOP).
+  Only for the test on your own Wi-Fi; the live site always sends all of them.
 
 ## Dependencies
-- Install only well-known packages. Run `npm audit` before each release. Pin versions with the lockfile.
+- Install only well-known packages. Run `npm audit --registry=https://registry.npmjs.org/` before each release (the npm mirror set on this Mac has no audit service). Pin versions with the lockfile.
+- Lighthouse is a dev dependency only (it brings puppeteer-core and axe-core, used by `tools/a11yCheck.mjs`); none of it ships to visitors.
 - No scripts from random CDNs. Fonts are self-hosted.
 
 ## Release check
-- [ ] `npm audit` has no high or critical issues
-- [ ] No secrets in the bundle (search `dist/` for key names)
-- [ ] The form rejects bad input and spam (tested)
+- [x] `npm audit` has no high or critical issues (0 of any kind, 2026-12-09)
+- [x] No secrets in the bundle (searched `dist/` 2026-12-09: no keys, no source maps, no dev pages)
+- [x] The form rejects bad input and spam (tested: field rules, honeypot, 3 s minimum)
 - [ ] The privacy notice and consent box are live
 - [x] Security headers written and checked locally with `npm run preview` (2026-12-09)
 - [ ] Security headers are present on the live site (check with securityheaders.com after deploy)

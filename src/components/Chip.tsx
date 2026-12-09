@@ -15,7 +15,7 @@ export function Chip({ selected, className, children, type = 'button', ...rest }
         'inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-medium',
         'transition-[background-color,border-color,scale] duration-150 ease-out active:scale-98',
         'disabled:cursor-not-allowed disabled:opacity-40',
-        selected ? 'border-signal bg-signal text-bone' : 'border-line text-bone hover:border-bone',
+        selected ? 'border-signal bg-signal text-on-signal' : 'border-line text-bone hover:border-bone',
         className,
       )}
     >

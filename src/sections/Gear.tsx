@@ -90,12 +90,13 @@ export function Gear() {
           />
           <dl className="border-t border-line lg:col-span-7">
             {category.items.map((item) => (
-              <div key={item.name} className="grid gap-1 border-b border-line py-5 md:grid-cols-[1fr_auto] md:gap-6">
-                <div>
-                  <dt className="type-label text-sm">{item.name}</dt>
-                  <dd className="mt-1 text-base text-ash">{item.use}</dd>
-                </div>
-                <dd className="text-xs text-ash md:text-right">Model: {item.model ?? 'from CLS'}</dd>
+              // dt and dd sit right inside the item's div (a valid list for screen readers); the grid places them
+              <div key={item.name} className="grid gap-1 border-b border-line py-5 md:grid-cols-[1fr_auto] md:gap-x-6">
+                <dt className="type-label text-sm md:col-start-1">{item.name}</dt>
+                <dd className="text-base text-ash md:col-start-1">{item.use}</dd>
+                <dd className="text-xs text-ash md:col-start-2 md:row-span-2 md:row-start-1 md:text-right">
+                  Model: {item.model ?? 'from CLS'}
+                </dd>
               </div>
             ))}
           </dl>

@@ -16,8 +16,9 @@ export const FX = {
   /** Poster titles rising letter by letter. */
   charDuration: 0.5,
   charStagger: 0.018,
-  /** Words lighting up start this bright (0..1). */
-  wordDim: 0.3,
+  /** Words light up from this theme colour to that one. Both readable (AA): never dimmed below 4.5:1. */
+  wordFrom: 'ash',
+  wordTo: 'bone',
   /** Magnetic buttons: share of the mouse distance followed, and the most they move (px). */
   magnetPull: 0.2,
   magnetMax: 6,

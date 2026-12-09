@@ -41,6 +41,46 @@ describe('FxText', () => {
   )
 })
 
+describe('FxText start-up cost (Phase 4 batch D)', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
+  })
+
+  it('splits the text only when it comes near the screen, not at page load', () => {
+    motionOn()
+    const observers: { cb: IntersectionObserverCallback; margin?: string }[] = []
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        cb: IntersectionObserverCallback
+        constructor(cb: IntersectionObserverCallback, opts?: IntersectionObserverInit) {
+          this.cb = cb
+          observers.push({ cb, margin: opts?.rootMargin })
+        }
+        observe() {}
+        disconnect() {}
+        unobserve() {}
+        takeRecords() {
+          return []
+        }
+      },
+    )
+    render(
+      <FxText as="h2" effect="flicker">
+        Nights we lit up.
+      </FxText>,
+    )
+    const visual = screen.getByRole('heading').querySelector('[aria-hidden="true"]')!
+    // nothing split yet: the plain text is all there is
+    expect(visual.children).toHaveLength(0)
+    // the first watcher looks a screen ahead
+    expect(observers[0].margin).toBe('100% 0px 100% 0px')
+    observers[0].cb([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver)
+    expect(visual.children.length).toBeGreaterThan(0)
+  })
+})
+
 describe('CursorSpotlight', () => {
   afterEach(() => vi.restoreAllMocks())
 

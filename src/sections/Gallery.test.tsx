@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { Gallery, GalleryCard } from './Gallery'
 import { gallery, type GalleryItem } from '../content/site'
-import { galleryDistance, photoMeta, photoSources, photoSrc, photoWidths } from '../lib/gallery'
+import { GALLERY_STRIP, galleryDistance, photoMeta, photoSources, photoSrc, photoWidths, posterWidth } from '../lib/gallery'
 
 const photo = {
   name: 'pageant-night-pink',
@@ -51,11 +51,36 @@ describe('06 Events gallery', () => {
     expect(screen.getByRole('img', { name: 'Photo coming soon: Debut' })).toBeInTheDocument()
   })
 
+  it('on a phone with motion on: pins and slides sideways like desktop (no swipe row with gaps)', () => {
+    const real = window.matchMedia
+    // a phone: not desktop width, motion allowed
+    vi.spyOn(window, 'matchMedia').mockImplementation((q: string) => ({ ...real(q), matches: q.includes('no-preference') }))
+    render(<Gallery />)
+    const row = screen.getByRole('region', { name: /Event photos/ })
+    expect(row).not.toHaveClass('overflow-x-auto')
+    expect(row).toHaveClass('w-max')
+    expect(screen.getByText('Scroll')).toBeInTheDocument()
+    // every poster gets the phone strip height (same height, width from the photo's shape)
+    // (jsdom simplifies calc(), so compare with the same value run through the same style parser)
+    const normal = (w: string) => Object.assign(document.createElement('div').style, { width: w }).width
+    screen.getAllByRole('figure').forEach((fig, i) => {
+      const p = gallery.items[i].photo
+      const aspect = p ? p.width / p.height : 4 / 5
+      expect(fig.style.width).toBe(normal(posterWidth(aspect, GALLERY_STRIP.phone)))
+    })
+  })
+
   it('keeps the native swipe row with reduced motion (nothing pinned)', () => {
     const real = window.matchMedia
     vi.spyOn(window, 'matchMedia').mockImplementation((q: string) => ({ ...real(q), matches: q.includes('reduce') }))
     render(<Gallery />)
-    expect(screen.getByRole('region', { name: /Event photos/ })).toHaveClass('overflow-x-auto')
+    const row = screen.getByRole('region', { name: /Event photos/ })
+    expect(row).toHaveClass('overflow-x-auto')
+    // same height posters here too (no gaps under wide photos); a wide one can be swiped through, so snapping is loose
+    expect(row).toHaveClass('snap-proximity')
+    const normal = (w: string) => Object.assign(document.createElement('div').style, { width: w }).width
+    const p = gallery.items[0].photo
+    expect(screen.getAllByRole('figure')[0].style.width).toBe(normal(posterWidth(p ? p.width / p.height : 0.8, GALLERY_STRIP.phone)))
   })
 })
 
@@ -94,6 +119,11 @@ describe('gallery helpers', () => {
     expect(photoWidths(1500)).toEqual([640, 1024, 1500])
     expect(photoWidths(960)).toEqual([640, 960])
     expect(photoWidths(600)).toEqual([600])
+  })
+
+  it('sizes a poster by the strip height and its own shape (never cropped)', () => {
+    expect(posterWidth(2, 50)).toBe('calc(50svh * 2.0000)')
+    expect(posterWidth(0.8, 44)).toBe('calc(44svh * 0.8000)')
   })
 
   it('moves the row sideways just far enough to show the last photo', () => {

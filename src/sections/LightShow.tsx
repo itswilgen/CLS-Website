@@ -9,7 +9,7 @@ import { FxText } from '../components/TextFx'
 
 // Full class names, so Tailwind finds them. Text colours follow the contrast rules in docs/DESIGN.md.
 const WASH: Record<LightPanel['wash'], string> = {
-  red: 'bg-signal text-bone',
+  red: 'bg-signal text-on-signal',
   sky: 'bg-light-sky text-ink-950',
   pink: 'bg-light-pink text-ink-950',
   amber: 'bg-light-amber text-ink-950',
