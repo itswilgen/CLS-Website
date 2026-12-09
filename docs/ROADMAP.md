@@ -92,7 +92,8 @@ placeholders until CLS sends real photos.
 - [x] Messenger, call and SMS buttons: real links from `contactFacts` in `site.ts`, off until CLS sends the facts; clicks counted by name only (batch B)
 - [x] Real contact facts in (2026-12-09): Messenger m.me/clspro30, Call and SMS 0961 468 4737, and a new Email button (mailto with a subject line)
 - [x] Extras before batch C (Wilgen's request 2026-12-09): text effects (headlines flicker on, LED-style labels, lines rise, words light up on scroll, poster titles rise), cursor spotlight and magnetic buttons (desktop with a mouse only), soft logo-colour background glow that drifts with the scroll, sound rings and 2 more wave lines at the speaker (drawn edge to edge), a sliding red underline in the header nav, speaker caption removed; all quieter than the hero, once, off with reduced motion (`src/components/TextFx.tsx`, `src/lib/textFx.ts`)
-- [ ] Local SEO: title and description, Open Graph image, LocalBusiness JSON-LD, sitemap, robots
+- [x] Local SEO (batch C, 2026-12-09): share tags and a 1200×630 share picture from CLS's own "Stage in blue" photo, LocalBusiness JSON-LD (town, towns served, phone, email, Facebook), robots.txt, sitemap.xml, home-screen icon; written into the HTML at build time (`tools/seoPlugin.ts`). The links that need the full address turn on when `SITE_URL` is set at launch
+- [x] Security headers in `public/_headers` (batch C), checked in a local production preview with the same headers
 - [ ] Performance pass against the budget, accessibility pass, cross-browser check (Chrome Android, Safari iOS)
 
 **Gate:** mobile Lighthouse Performance 85+, Accessibility 95+, SEO 95+. Full ship check passes.

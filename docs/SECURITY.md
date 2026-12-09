@@ -26,11 +26,19 @@ The site is static (Vite build on Cloudflare Pages) with one form. It stays smal
 - Only values that are safe to be public may use the `VITE_` prefix (they end up in the browser bundle).
   A form-service "access key" meant for public forms is fine. An email API key is **not**; it stays in a serverless function.
 
-## Headers (Cloudflare Pages `public/_headers`)
-- `Content-Security-Policy`: self, plus only the form endpoint (api.web3forms.com) and the cookieless analytics tool chosen at launch
-  (cookieless, no personal data; Wilgen's choice 2026-12-08). No inline scripts beyond the JSON-LD.
-- `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`,
-  `Permissions-Policy` (camera, microphone and geolocation off).
+## Headers (Cloudflare Pages `public/_headers`, built 2026-12-09)
+- `Content-Security-Policy`: everything from this site only (`'self'`). No inline scripts and no eval (the JSON-LD block is data, not a script).
+  Exceptions, each for a reason: `connect-src` adds `https://api.web3forms.com` (the booking form) and `blob:`;
+  `img-src` adds `data:` and `blob:`. The 3D loader unpacks the textures inside our own GLB files as `blob:` links.
+  `object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, `upgrade-insecure-requests`.
+  Phase 5: add the cookieless analytics tool chosen at launch to `script-src` and `connect-src`.
+- Fonts are never inlined as `data:` links (`build.assetsInlineLimit`), so `font-src` stays `'self'`.
+- `Strict-Transport-Security` (1 year), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
+  `Referrer-Policy: strict-origin-when-cross-origin`, `Cross-Origin-Opener-Policy: same-origin`,
+  `Permissions-Policy` (camera, microphone, geolocation, payment and USB off).
+- Cache: `/assets/*` 1 year immutable (hashed names); photos, stills and 3D people 30 days.
+- Tested in `src/lib/headers.test.ts`. `npm run preview` sends the same headers (`tools/seoPlugin.ts`), so the policy is checked
+  on this computer before launch: on 2026-12-09 the full page at 1440 and 375 px had no blocked items.
 
 ## Dependencies
 - Install only well-known packages. Run `npm audit` before each release. Pin versions with the lockfile.
@@ -41,4 +49,5 @@ The site is static (Vite build on Cloudflare Pages) with one form. It stays smal
 - [ ] No secrets in the bundle (search `dist/` for key names)
 - [ ] The form rejects bad input and spam (tested)
 - [ ] The privacy notice and consent box are live
-- [ ] Security headers are present (check with securityheaders.com after deploy)
+- [x] Security headers written and checked locally with `npm run preview` (2026-12-09)
+- [ ] Security headers are present on the live site (check with securityheaders.com after deploy)

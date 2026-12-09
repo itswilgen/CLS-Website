@@ -7,6 +7,9 @@ const TARGETS = [
   { path: '/__dev/save-person', folder: 'people', ext: 'glb' }, // /people-convert
   { path: '/__dev/save-still', folder: 'stills', ext: 'webp' }, // /hero-still
   { path: '/__dev/save-photo', folder: 'events', ext: 'webp' }, // /photo-prep
+  { path: '/__dev/save-root-jpg', folder: '.', ext: 'jpg' }, // /share-image: share.jpg
+  { path: '/__dev/save-root-png', folder: '.', ext: 'png' }, // /share-image: apple-touch-icon.png
+  { path: '/__dev/save-brand-png', folder: 'brand', ext: 'png' }, // /share-image: cls-logo-512.png
 ] as const
 
 /**

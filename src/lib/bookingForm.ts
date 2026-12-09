@@ -1,4 +1,4 @@
-import { booking, picker } from '../content/site'
+import { booking, picker } from '../content/site.ts'
 
 /**
  * The booking form's rules (docs/SECURITY.md): checked in the browser here, and again by

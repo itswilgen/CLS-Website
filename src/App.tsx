@@ -15,6 +15,7 @@ const FixtureShots = import.meta.env.DEV
   : null
 const HeroStill = import.meta.env.DEV ? lazy(() => import('./dev/HeroStill').then((m) => ({ default: m.HeroStill }))) : null
 const PhotoPrep = import.meta.env.DEV ? lazy(() => import('./dev/PhotoPrep').then((m) => ({ default: m.PhotoPrep }))) : null
+const ShareImage = import.meta.env.DEV ? lazy(() => import('./dev/ShareImage').then((m) => ({ default: m.ShareImage }))) : null
 
 export default function App() {
   if (PeopleConvert && window.location.pathname.startsWith('/people-convert')) {
@@ -42,6 +43,13 @@ export default function App() {
     return (
       <Suspense fallback={null}>
         <PhotoPrep />
+      </Suspense>
+    )
+  }
+  if (ShareImage && window.location.pathname.startsWith('/share-image')) {
+    return (
+      <Suspense fallback={null}>
+        <ShareImage />
       </Suspense>
     )
   }

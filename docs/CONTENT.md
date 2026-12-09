@@ -17,6 +17,11 @@ Defaults chosen by Wilgen on 2026-12-08 are marked **[default]**.
 | Years in business | TODO(content) |
 | Domain | TODO(content). Hosting is Cloudflare Pages (Wilgen's choice 2026-12-08; Vercel's free plan is non-commercial only). |
 
+## Page title and description (search and share previews, 2026-12-09)
+- Title: Cotijar Lights and Sounds · Lights and Sound Rental in Bindoy, Negros Oriental
+- Description (shortened to 133 characters so Google shows all of it): Lights and sound rental in Bindoy, Negros Oriental: sound systems, stage lights and setup for weddings, fiestas, concerts and events.
+- Kept in `src/lib/seo.ts` and `index.html` (a test keeps them the same).
+
 ## Service area **[default]**
 Bindoy and nearby towns in Negros Oriental, plus "ask us for events further away".
 Towns to confirm with CLS: Bindoy, Ayungon, Manjuyod, Tayasan, Jimalalud, Bais City, Guihulngan City.
