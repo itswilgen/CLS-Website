@@ -12,7 +12,7 @@ The real-phone check before launch. It runs on your Wi-Fi only; nothing goes onl
 ## 2. Speed test (Android, Chrome) — goal: lowest second 45 fps or more
 1. The phone and the Mac must be on the same Wi-Fi. Turn off battery saver: it can slow the screen down.
 2. Open `http://10.0.5.71:5191/?fps` in Chrome. A small box shows `now · avg · low · seconds`.
-3. Wait for the sound check to finish, then tap **Reset**.
+3. Wait for the sound check to finish, then tap **Reset** right before you start scrolling. Time with the screen locked or another app open is not counted (fixed 2026-12-09, after the first run showed "low 0").
 4. Scroll slowly from the top to the bottom of the page (about 1 minute). Stop in the light show and the gallery for a few seconds.
 5. Take a screenshot of the box at the bottom. **low** is the slowest second; it should be 45 or more.
 6. Write down where it felt choppy, if anywhere (for example "the blue wash in the light show").

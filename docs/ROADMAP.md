@@ -98,7 +98,8 @@ placeholders until CLS sends real photos.
 - [x] Accessibility pass (batch D): axe WCAG 2.1 AA clean, keyboard walk, 320 px reflow, reduced motion (`npm run check:a11y`). Fixed: white text on red (bone was 4.4:1), the gear list structure, the date field's focus ring, and the words effect (gray to white, Wilgen's choice)
 - [x] Release checks (batch D): `npm audit` 0 vulnerabilities (official registry), no secrets or dev pages in the build, form guards tested, headers checked again
 - [x] Gallery on phones works like desktop (2026-12-09, Wilgen's request): pinned, slides sideways as you scroll, every photo the same height; no more gaps under wide photos
-- [ ] Real phones: Chrome on Android (speed test, `?fps`) and Safari on iPhone if possible — Wilgen, with `docs/PHONE_TEST.md`
+- [x] Android speed test (2026-12-09, `?fps`): avg 60, low 45 fps, gate met (right at the line)
+- [ ] Real phones: the rest of the `docs/PHONE_TEST.md` checklist on Android (menu, form, contact buttons, landscape, Remove animations), and Safari on iPhone if possible — Wilgen
 
 **Gate:** mobile Lighthouse Performance 85+, Accessibility 95+, SEO 95+. Full ship check passes.
 

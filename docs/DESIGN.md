@@ -110,7 +110,7 @@ Every interactive element has: default, hover, focus-visible (2px `bone` ring wi
 | 3D chunk (lazy-loaded) | ≤ 350 KB gzip |
 | LCP on 4G mobile | ≤ 2.5 s (the hero shows a still poster until the 3D is ready). 1.8 s on 2026-12-09: the logo is preloaded |
 | Layout shift (CLS score) | ≤ 0.1 |
-| Frame rate | 60fps desktop, 45fps+ on a mid-range Android (measure with `?fps`, see `docs/PHONE_TEST.md`) |
+| Frame rate | 60fps desktop, 45fps+ on a mid-range Android (measure with `?fps`, see `docs/PHONE_TEST.md`). 2026-12-09: avg 60, low 45 on Wilgen's Android |
 | Start-up work | Text effects split their text only when a screen away; the glow drift starts when the browser is idle |
 | Images | AVIF/WebP, responsive `srcset`, lazy below the fold |
 | Renderer | DPR cap 1.5 desktop / 1 mobile, rendering paused when the hero is off-screen |
