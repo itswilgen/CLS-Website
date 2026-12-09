@@ -43,7 +43,7 @@ The site is static (Vite build on Cloudflare Pages) with one form. It stays smal
   Only for the test on your own Wi-Fi; the live site always sends all of them.
 
 ## Dependencies
-- Install only well-known packages. Run `npm audit --registry=https://registry.npmjs.org/` before each release (the npm mirror set on this Mac has no audit service). Pin versions with the lockfile.
+- Install only well-known packages. Run `npm audit` before each release. The project's `.npmrc` sets the official npm registry (this Mac's default is a mirror with no audit service), so the lockfile links work on Cloudflare too. Pin versions with the lockfile.
 - Lighthouse is a dev dependency only (it brings puppeteer-core and axe-core, used by `tools/a11yCheck.mjs`); none of it ships to visitors.
 - No scripts from random CDNs. Fonts are self-hosted.
 

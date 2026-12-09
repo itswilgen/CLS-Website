@@ -104,7 +104,8 @@ placeholders until CLS sends real photos.
 **Gate:** mobile Lighthouse Performance 85+, Accessibility 95+, SEO 95+. Full ship check passes.
 
 ## Phase 5: Launch
-- [ ] Deploy to Cloudflare Pages, add a domain (if CLS has one), HTTPS
+- [x] First deploy to Cloudflare Pages (2026-12-09): https://cls-website-4nt.pages.dev (HTTPS), every push to `main` redeploys
+- [ ] Add a domain (if CLS has one)
 - [ ] Submit to Google Search Console. Ask CLS to add the link to the Facebook page.
 - [ ] Handover notes for CLS: how to change photos, prices and contacts
 

@@ -36,9 +36,11 @@
 - [x] Extras approved and committed (2026-12-09): text effects (flicker, LED labels, lines, words, poster titles), cursor spotlight, magnetic buttons, background glow, sound rings and wave lines, sliding red nav underline (click, scroll and hover). Then Phase 4 batch C (SEO, share picture, headers): its 3 questions (web address, share photo, Google Business Profile) are still open
 - [x] Phase 4 batch C approved and committed (2026-12-09, abb082e): share picture, share tags, LocalBusiness JSON-LD, robots.txt, sitemap.xml (with SITE_URL), security headers, home-screen icon
 - [x] Phase 4 batch D approved and committed (2026-12-09): Lighthouse mobile 95 / 100 / 100 / 100, accessibility and release checks pass, the ?fps meter, `docs/PHONE_TEST.md`, and the gallery pinned on phones too
+- [x] First deploy on Cloudflare Pages (2026-12-09): https://cls-website-4nt.pages.dev, built from GitHub `main` (itswilgen/CLS-Website, private). Checked live: all security headers, caching, title and JSON-LD, the full page at 1440 and 375 px with nothing blocked and no console errors
+- [ ] Unknown addresses (like /no-such-page or /sitemap.xml) answer "200" with the home page, because Pages serves index.html when there is no 404.html. Search engines may count these as duplicate pages; a real 404 page would fix it
 - [ ] At launch: set `SITE_URL` in Cloudflare Pages (build settings), then check the share preview with Facebook's Sharing Debugger and the headers with securityheaders.com
 - [ ] Phase 5: choose the click-counting tool (Cloudflare Web Analytics counts visits only): Cloudflare Zaraz (needs the domain on Cloudflare) or Umami
-- [x] `npm audit`: 0 vulnerabilities (2026-12-09). npm here uses a mirror (registry.npmmirror.com) that has no audit service, which is why it failed on 2026-12-08. Run it with `npm audit --registry=https://registry.npmjs.org/`
+- [x] `npm audit`: 0 vulnerabilities (2026-12-09). npm here uses a mirror (registry.npmmirror.com) that has no audit service, which is why it failed on 2026-12-08. Fixed 2026-12-09: the project's `.npmrc` now uses the official registry, so plain `npm audit` works
 - [ ] Wilgen creates a free Web3Forms account and puts the access key in `.env` (never in git)
 - [x] Android speed test passed (2026-12-09, Wilgen's phone, Chrome): avg 60, low 45 fps (goal: low 45+). Right at the line, so re-test after any heavy change. The first run showed "low 0" because the meter counted locked-screen time; fixed
 - [ ] Note which phone model the speed test ran on (for the record)
