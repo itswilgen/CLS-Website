@@ -2,6 +2,7 @@ import { useRef, useState, type KeyboardEvent } from 'react'
 import { gear, type GearCategory } from '../content/site'
 import { cx } from '../lib/cx'
 import { Placeholder } from '../components/Placeholder'
+import { FxText } from '../components/TextFx'
 
 // Widen from the `as const` data so optional fields (like model) are readable.
 const categories: readonly GearCategory[] = gear.categories
@@ -36,10 +37,10 @@ export function Gear() {
   return (
     <section id="gear" aria-labelledby="gear-title" className="border-t border-line">
       <div className="mx-auto max-w-360 px-4 py-24 md:px-6 md:py-32 lg:px-10">
-        <p className="type-label mb-4 text-xs text-ash">{gear.eyebrow}</p>
-        <h2 id="gear-title" className="type-display text-4xl md:text-5xl">
-          {gear.title}
-        </h2>
+        <FxText effect="led" className="type-label mb-4 text-xs text-ash">{gear.eyebrow}</FxText>
+        <FxText as="h2" effect="flicker" id="gear-title" className="type-display text-4xl md:text-5xl">
+            {gear.title}
+          </FxText>
 
         <div
           role="tablist"

@@ -33,6 +33,7 @@
 - [x] Phase 4 batch A approved and committed (2026-12-08): checks in `src/lib/bookingForm.ts`, errors under each field (focus goes to the first), Sending / Thank you / not sent states, hidden `company` honeypot, 3 s minimum fill time, privacy notice, `.env.example`
 - [ ] CLS confirms the privacy notice: how long inquiries are kept, and the contact for requests to see or delete details
 - [x] Phase 4 batch B approved and committed (2026-12-08): pinned gallery on desktop, photo setup + /photo-prep (dev only, strips GPS), contact buttons from `contactFacts`, `track()` for clicks and sent inquiries; 12 real CLS photos as posters (title, 01 / 12, photo credit), each at its own shape
+- [ ] Extras built (2026-12-09), waiting for Wilgen's review: text effects (flicker, LED labels, lines, words, poster titles), cursor spotlight, magnetic buttons, background glow, sound rings and wave lines, sliding red nav underline (click, scroll and hover). Then Phase 4 batch C (SEO, share picture, headers): its 3 questions (web address, share photo, Google Business Profile) are still open
 - [ ] Phase 5: choose the click-counting tool (Cloudflare Web Analytics counts visits only): Cloudflare Zaraz (needs the domain on Cloudflare) or Umami
 - [ ] `npm audit` (the audit server was down on 2026-12-08; run it again in batch D)
 - [ ] Wilgen creates a free Web3Forms account and puts the access key in `.env` (never in git)
@@ -41,7 +42,8 @@
 ## Waiting on Wilgen / CLS
 - [x] Official CLS logo received (480px JPG), redrawn as SVG
 - [ ] Ask CLS for the original logo file (AI, SVG or PDF)
-- [ ] Contact facts: address in Bindoy, phone, Facebook page link, email, years in business
+- [x] Phone, Facebook page and email received (2026-12-09); Messenger, Call, SMS and Email buttons are live
+- [ ] Contact facts still missing: address in Bindoy, years in business
 - [ ] Confirm the services list and the towns served (see `CONTENT.md`)
 - [ ] CLS confirms the 6 FAQ draft answers (see `CONTENT.md` → FAQ drafts)
 - [ ] Gear brands and models (speakers, mixer, moving heads, LED wall)

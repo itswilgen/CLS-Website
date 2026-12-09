@@ -1,5 +1,5 @@
 /** The only things the site ever counts. Names only: never names, numbers or messages. */
-export type TrackEvent = 'contact-messenger' | 'contact-call' | 'contact-sms' | 'inquiry-sent'
+export type TrackEvent = 'contact-messenger' | 'contact-call' | 'contact-sms' | 'contact-email' | 'inquiry-sent'
 
 type Tracker = { track: (event: string) => void }
 

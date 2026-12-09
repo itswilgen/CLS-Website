@@ -11,9 +11,9 @@ Defaults chosen by Wilgen on 2026-12-08 are marked **[default]**.
 | Spelling | "Cotijar" on the site (Wilgen confirmed 2026-12-08). Some gear cases say "COTEJAR"; ask CLS which is official. |
 | Base | Bindoy, Negros Oriental, Philippines |
 | Address | TODO(content) |
-| Mobile / SMS | TODO(content) |
-| Facebook page | TODO(content), also used for the Messenger link `m.me/<page>` |
-| Email | TODO(content), where the booking form is sent |
+| Mobile / SMS | 0961 468 4737 (sent by Wilgen 2026-12-09) |
+| Facebook page | facebook.com/clspro30, also the Messenger link `m.me/clspro30` (2026-12-09) |
+| Email | mvrkcotejar0417@gmail.com (2026-12-09): the Email button. The booking form sends to the email set in the Web3Forms account. |
 | Years in business | TODO(content) |
 | Domain | TODO(content). Hosting is Cloudflare Pages (Wilgen's choice 2026-12-08; Vercel's free plan is non-commercial only). |
 

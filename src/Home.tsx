@@ -3,6 +3,8 @@ import { startSmoothScroll } from './lib/smoothScroll'
 import { SkipLink } from './components/SkipLink'
 import { SiteHeader } from './components/SiteHeader'
 import { LightingCues } from './components/LightingCues'
+import { CursorSpotlight } from './components/CursorSpotlight'
+import { BackgroundGlow } from './components/BackgroundGlow'
 import { Hero } from './sections/Hero'
 import { heroAssets } from './sections/heroAssets'
 import { SoundCheck } from './sections/SoundCheck'
@@ -23,9 +25,11 @@ export function Home() {
   return (
     <>
       <SoundCheck load={heroAssets} />
+      <BackgroundGlow />
       <SkipLink />
       <SiteHeader />
       <LightingCues />
+      <CursorSpotlight />
       <main id="main">
         <Hero />
         <Bass />

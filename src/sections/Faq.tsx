@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import { MapPin, Plus } from 'lucide-react'
 import { faq } from '../content/site'
 import { cx } from '../lib/cx'
+import { FxText } from '../components/TextFx'
 
 /** Accordion: each question is a button; its answer is a labelled region shown only when open. */
 export function Faq() {
@@ -20,10 +21,10 @@ export function Faq() {
     <section id="faq" aria-labelledby="faq-title" className="border-t border-line">
       <div className="mx-auto grid max-w-360 gap-16 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-8">
-          <p className="type-label mb-4 text-xs text-ash">{faq.eyebrow}</p>
-          <h2 id="faq-title" className="type-display text-4xl md:text-5xl">
+          <FxText effect="led" className="type-label mb-4 text-xs text-ash">{faq.eyebrow}</FxText>
+          <FxText as="h2" effect="flicker" id="faq-title" className="type-display text-4xl md:text-5xl">
             {faq.title}
-          </h2>
+          </FxText>
 
           <div className="mt-12 border-t border-line">
             {faq.items.map((item, i) => {

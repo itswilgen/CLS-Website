@@ -114,6 +114,8 @@
 
   body {
     background-color: var(--color-ink-950);
+    /* its own layer, so the background glow (z-index -10) paints above this colour and below the page */
+    isolation: isolate;
     color: var(--color-bone);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;

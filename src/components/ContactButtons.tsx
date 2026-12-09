@@ -1,14 +1,20 @@
-import { MessageCircle, Phone, Smartphone } from 'lucide-react'
+import { Mail, MessageCircle, Phone, Smartphone } from 'lucide-react'
 import { booking, contactFacts } from '../content/site'
 import { contactHref, type ContactFacts } from '../lib/contact'
 import { track } from '../lib/track'
 import { Button, ButtonLink } from './Button'
 
-const icons = { messenger: MessageCircle, call: Phone, sms: Smartphone } as const
+const icons = { messenger: MessageCircle, call: Phone, sms: Smartphone, email: Mail } as const
 
 /**
- * Messenger, Call and SMS. Real links once CLS sends its page name and mobile number;
- * until then honest "coming soon" buttons that are switched off.
+ * Contact buttons only: red outline and fully round ends (pill), Wilgen's request 2026-12-09.
+ * `!` wins over the ghost button's grey border and sharp corners.
+ */
+const pill = 'rounded-full! border-signal! hover:border-signal-bright! hover:bg-signal/10'
+
+/**
+ * Messenger, Call, SMS and Email, built from CLS's contact facts (src/content/site.ts).
+ * A missing or broken fact gives an honest "coming soon" button that is switched off.
  */
 export function ContactButtons({ facts = contactFacts }: { facts?: ContactFacts }) {
   return (
@@ -27,6 +33,7 @@ export function ContactButtons({ facts = contactFacts }: { facts?: ContactFacts 
             {href ? (
               <ButtonLink
                 variant="ghost"
+                className={pill}
                 href={href}
                 onClick={() => track(`contact-${c.kind}`)}
                 {...(c.kind === 'messenger' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
@@ -34,7 +41,7 @@ export function ContactButtons({ facts = contactFacts }: { facts?: ContactFacts 
                 {content}
               </ButtonLink>
             ) : (
-              <Button variant="ghost" disabled>
+              <Button variant="ghost" className={pill} disabled>
                 {content}
               </Button>
             )}

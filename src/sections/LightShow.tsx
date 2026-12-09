@@ -5,6 +5,7 @@ import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap'
 import { media } from '../lib/motion'
 import { lightShowAt } from '../lib/sectionMotion'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+import { FxText } from '../components/TextFx'
 
 // Full class names, so Tailwind finds them. Text colours follow the contrast rules in docs/DESIGN.md.
 const WASH: Record<LightPanel['wash'], string> = {
@@ -117,10 +118,10 @@ export function LightShow() {
   return (
     <section id="lights" aria-labelledby="lights-title">
       <div className="mx-auto max-w-360 border-t border-line px-4 py-24 md:px-6 md:py-32 lg:px-10">
-        <p className="type-label mb-4 text-xs text-ash">{lights.eyebrow}</p>
-        <h2 id="lights-title" className="type-display max-w-[14ch] text-4xl md:text-5xl">
-          {lights.title}
-        </h2>
+        <FxText effect="led" className="type-label mb-4 text-xs text-ash">{lights.eyebrow}</FxText>
+        <FxText as="h2" effect="flicker" id="lights-title" className="type-display max-w-[14ch] text-4xl md:text-5xl">
+            {lights.title}
+          </FxText>
       </div>
 
       {reduced ? (

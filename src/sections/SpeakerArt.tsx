@@ -8,9 +8,22 @@ const CONE_ORIGIN: CSSProperties = { transformBox: 'view-box', transformOrigin: 
  * (docs/VIDEO_PROMPTS.md #1) arrives. Colours come from the theme tokens.
  * `coneRef`: the surround, cone and dust cap, for the scroll kick (the basket stays still).
  */
-export function SpeakerArt({ className, coneRef }: { className?: string; coneRef?: Ref<SVGGElement> }) {
+/** Sound rings: red, sky, red. They start at the cone edge (r 170) and travel out past the basket. */
+const RING_COLOURS = ['stroke-signal', 'stroke-light-sky', 'stroke-signal'] as const
+
+export function SpeakerArt({
+  className,
+  coneRef,
+  ringsRef,
+}: {
+  className?: string
+  coneRef?: Ref<SVGGElement>
+  /** The ring circles, for the scroll (scale and opacity per kick). */
+  ringsRef?: Ref<SVGGElement>
+}) {
   return (
-    <svg viewBox="0 0 400 400" aria-hidden="true" className={className}>
+    // overflow visible: the rings travel past the speaker; the section clips them at its sides
+    <svg viewBox="0 0 400 400" aria-hidden="true" overflow="visible" className={className}>
       <defs>
         <radialGradient id="cone" cx="50%" cy="50%" r="50%">
           <stop offset="0%" style={{ stopColor: 'var(--color-ink-800)' }} />
@@ -28,6 +41,22 @@ export function SpeakerArt({ className, coneRef }: { className?: string; coneRef
           <stop offset="100%" style={{ stopColor: 'var(--color-light-sky)', stopOpacity: 0.7 }} />
         </linearGradient>
       </defs>
+
+      {/* sound rings, behind the basket so they come out from the speaker's edge */}
+      <g ref={ringsRef}>
+        {RING_COLOURS.map((colour, i) => (
+          <circle
+            key={i}
+            cx="200"
+            cy="200"
+            r="170"
+            style={{ ...CONE_ORIGIN, opacity: 0 }}
+            className={`fill-none ${colour} will-change-transform`}
+            strokeWidth="1.5"
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
+      </g>
 
       {/* basket and mounting ring */}
       <circle cx="200" cy="200" r="196" className="fill-ink-950 stroke-line" strokeWidth="2" />
@@ -55,27 +84,41 @@ export function SpeakerArt({ className, coneRef }: { className?: string; coneRef
   )
 }
 
-/** The sound wave under the bass section. `lineRef`: drawn on scroll with stroke-dashoffset (path length 1). */
-export function Waveform({ className, lineRef }: { className?: string; lineRef?: Ref<SVGPolylineElement> }) {
+/**
+ * The sound waves under the bass section: the main red line plus two softer lines (sky, pink) with
+ * their own height and rhythm. Each is revealed left to right on scroll with a clip (see waveClip).
+ * `waveRef`: the svg; Bass finds the lines inside it in order (main line first).
+ */
+const WAVES = [
+  { amp: 30, freq: 0.55, mod: 0.13, phase: 0, className: 'stroke-signal', width: 2, opacity: 1 },
+  { amp: 20, freq: 0.36, mod: 0.09, phase: 1.3, className: 'stroke-light-sky', width: 1.5, opacity: 0.55 },
+  { amp: 24, freq: 0.78, mod: 0.17, phase: 2.6, className: 'stroke-light-pink', width: 1.5, opacity: 0.45 },
+] as const
+
+export function Waveform({ className, waveRef }: { className?: string; waveRef?: Ref<SVGSVGElement> }) {
   const width = 800
   const mid = 40
-  const points = Array.from({ length: 161 }, (_, i) => {
-    const x = (i / 160) * width
-    const envelope = Math.sin((i / 160) * Math.PI) ** 0.6
-    const y = mid + Math.sin(i * 0.55) * Math.cos(i * 0.13) * 30 * envelope
-    return `${x.toFixed(1)},${y.toFixed(1)}`
-  })
+  const line = (w: (typeof WAVES)[number]) =>
+    Array.from({ length: 161 }, (_, i) => {
+      const x = (i / 160) * width
+      const envelope = Math.sin((i / 160) * Math.PI) ** 0.6
+      const y = mid + Math.sin(i * w.freq + w.phase) * Math.cos(i * w.mod + w.phase) * w.amp * envelope
+      return `${x.toFixed(1)},${y.toFixed(1)}`
+    }).join(' ')
   return (
-    <svg viewBox={`0 0 ${width} 80`} preserveAspectRatio="none" aria-hidden="true" className={className}>
-      <polyline
-        ref={lineRef}
-        points={points.join(' ')}
-        pathLength={1}
-        strokeDasharray="1"
-        className="fill-none stroke-signal"
-        strokeWidth="2"
-        vectorEffect="non-scaling-stroke"
-      />
+    <svg ref={waveRef} viewBox={`0 0 ${width} 80`} preserveAspectRatio="none" aria-hidden="true" className={className}>
+      {/* softer lines first, so the main red line sits on top */}
+      {[...WAVES].reverse().map((w) => (
+        <polyline
+          key={w.className}
+          data-wave={WAVES.indexOf(w)}
+          points={line(w)}
+          className={`fill-none ${w.className}`}
+          strokeWidth={w.width}
+          strokeOpacity={w.opacity}
+          vectorEffect="non-scaling-stroke"
+        />
+      ))}
     </svg>
   )
 }

@@ -8,6 +8,7 @@ import { media, motion } from '../lib/motion'
 import { galleryDistance, photoMeta, photoSources } from '../lib/gallery'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+import { FxText } from '../components/TextFx'
 
 /** Photo height on the pinned desktop strip (svh). Each photo keeps its own shape, so widths vary. */
 const STRIP_HEIGHT = 50
@@ -47,13 +48,15 @@ export function GalleryCard({ item, index, total, pinned = false }: CardProps) {
       )}
       <figcaption className="mt-4 flex items-start justify-between gap-6 border-t border-line pt-4">
         <div className="min-w-0">
-          <p className="type-display text-2xl md:text-3xl">{item.title}</p>
+          <FxText effect="rise" className="type-display text-2xl md:text-3xl">
+            {item.title}
+          </FxText>
           {meta && <p className="type-label mt-2 text-xs text-ash">{meta}</p>}
         </div>
         <div className="shrink-0 text-right">
-          <p className="type-label text-xs text-ash tabular-nums">
-            {pad(index + 1)} / {pad(total)}
-          </p>
+          <FxText effect="led" className="type-label text-xs text-ash tabular-nums">
+            {`${pad(index + 1)} / ${pad(total)}`}
+          </FxText>
           {photo?.credit && <p className="mt-2 text-xs text-ash">Photo: {photo.credit}</p>}
         </div>
       </figcaption>
@@ -102,10 +105,10 @@ export function Gallery() {
       >
         <div className="mx-auto flex w-full max-w-360 items-end justify-between gap-6 px-4 md:px-6 lg:px-10">
           <div>
-            <p className="type-label mb-4 text-xs text-ash">{gallery.eyebrow}</p>
-            <h2 id="events-title" className="type-display text-4xl md:text-5xl">
-              {gallery.title}
-            </h2>
+            <FxText effect="led" className="type-label mb-4 text-xs text-ash">{gallery.eyebrow}</FxText>
+            <FxText as="h2" effect="flicker" id="events-title" className="type-display text-4xl md:text-5xl">
+            {gallery.title}
+          </FxText>
           </div>
           <p aria-hidden="true" className="type-label flex shrink-0 items-center gap-2 text-xs text-ash">
             {pinned ? 'Scroll' : 'Swipe'}

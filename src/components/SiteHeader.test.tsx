@@ -18,6 +18,53 @@ describe('SiteHeader', () => {
     expect(screen.getAllByRole('link', { name: 'Book now' })[0]).toHaveAttribute('href', '#book')
   })
 
+  it('slides a red underline to the menu link you click, and marks it for screen readers', () => {
+    render(<SiteHeader />)
+    const nav = screen.getByRole('navigation', { name: 'Main' })
+    const line = nav.querySelector('[data-nav-underline]')!
+    expect(line).toHaveAttribute('data-visible', 'false')
+    fireEvent.click(within(nav).getByRole('link', { name: 'Lights' }))
+    expect(within(nav).getByRole('link', { name: 'Lights' })).toHaveAttribute('aria-current', 'location')
+    expect(within(nav).getByRole('link', { name: 'Sound' })).not.toHaveAttribute('aria-current')
+    expect(line).toHaveAttribute('data-visible', 'true')
+    expect(line).toHaveAttribute('aria-hidden', 'true')
+    expect(line).toHaveClass('bg-signal')
+    fireEvent.click(within(nav).getByRole('link', { name: 'FAQ' }))
+    expect(within(nav).getByRole('link', { name: 'FAQ' })).toHaveAttribute('aria-current', 'location')
+    expect(within(nav).getByRole('link', { name: 'Lights' })).not.toHaveAttribute('aria-current')
+  })
+
+  it('slides the red underline to the link under the mouse, and back to the current one when the mouse leaves', () => {
+    render(<SiteHeader />)
+    const nav = screen.getByRole('navigation', { name: 'Main' })
+    const line = nav.querySelector('[data-nav-underline]')!
+    const link = (name: string) => within(nav).getByRole('link', { name })
+
+    fireEvent.mouseEnter(link('Lights'))
+    expect(line).toHaveAttribute('data-visible', 'true')
+    expect(line).toHaveAttribute('data-for', 'Lights')
+    // hovering is not choosing: no link becomes the current one
+    expect(link('Lights')).not.toHaveAttribute('aria-current')
+    fireEvent.mouseLeave(nav.querySelector('ul')!)
+    expect(line).toHaveAttribute('data-visible', 'false')
+
+    fireEvent.click(link('Sound'))
+    fireEvent.mouseEnter(link('FAQ'))
+    expect(line).toHaveAttribute('data-for', 'FAQ')
+    fireEvent.mouseLeave(nav.querySelector('ul')!)
+    expect(line).toHaveAttribute('data-for', 'Sound')
+  })
+
+  it('does the same for keyboard users when a menu link gets focus', () => {
+    render(<SiteHeader />)
+    const nav = screen.getByRole('navigation', { name: 'Main' })
+    const line = nav.querySelector('[data-nav-underline]')!
+    fireEvent.focus(within(nav).getByRole('link', { name: 'Events' }))
+    expect(line).toHaveAttribute('data-for', 'Events')
+    fireEvent.blur(within(nav).getByRole('link', { name: 'Events' }))
+    expect(line).toHaveAttribute('data-visible', 'false')
+  })
+
   it('shows the official logo as the home link', () => {
     render(<SiteHeader />)
     const home = screen.getByRole('link', { name: /back to top/ })

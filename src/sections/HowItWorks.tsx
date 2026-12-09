@@ -1,4 +1,5 @@
 import { howItWorks } from '../content/site'
+import { FxText } from '../components/TextFx'
 
 /**
  * A lighting-desk cue sheet: four numbered cues in order.
@@ -8,10 +9,10 @@ export function HowItWorks() {
   return (
     <section id="how" aria-labelledby="how-title" className="border-t border-line">
       <div className="mx-auto max-w-360 px-4 py-24 md:px-6 md:py-32 lg:px-10">
-        <p className="type-label mb-4 text-xs text-ash">{howItWorks.eyebrow}</p>
-        <h2 id="how-title" className="type-display text-4xl md:text-5xl">
-          {howItWorks.title}
-        </h2>
+        <FxText effect="led" className="type-label mb-4 text-xs text-ash">{howItWorks.eyebrow}</FxText>
+        <FxText as="h2" effect="flicker" id="how-title" className="type-display text-4xl md:text-5xl">
+            {howItWorks.title}
+          </FxText>
 
         <ol className="mt-14 grid border-t border-line md:grid-cols-2 lg:grid-cols-4">
           {howItWorks.cues.map((cue, i) => (
@@ -31,7 +32,9 @@ export function HowItWorks() {
               </p>
               <div>
                 <h3 className="type-display text-2xl md:text-3xl">{cue.title}</h3>
-                <p className="mt-3 max-w-[32ch] text-base text-ash">{cue.text}</p>
+                <FxText effect="lines" className="mt-3 max-w-[32ch] text-base text-ash">
+                  {cue.text}
+                </FxText>
               </div>
             </li>
           ))}

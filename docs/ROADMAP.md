@@ -90,6 +90,8 @@ placeholders until CLS sends real photos.
 - [x] 06 Events gallery: pinned sideways scroll on desktop, swipe on phones; photo setup (3 WebP sizes, lazy, alt text, made at /photo-prep, dev only); 12 real CLS photos as posters at their own shape, with title, counter and photo credit (batch B)
 - [x] 09 Booking form → Web3Forms, with checks, errors under each field, sending/sent/failed states, honeypot, 3 s minimum fill time and privacy notice (batch A; needs the access key in `.env`)
 - [x] Messenger, call and SMS buttons: real links from `contactFacts` in `site.ts`, off until CLS sends the facts; clicks counted by name only (batch B)
+- [x] Real contact facts in (2026-12-09): Messenger m.me/clspro30, Call and SMS 0961 468 4737, and a new Email button (mailto with a subject line)
+- [x] Extras before batch C (Wilgen's request 2026-12-09): text effects (headlines flicker on, LED-style labels, lines rise, words light up on scroll, poster titles rise), cursor spotlight and magnetic buttons (desktop with a mouse only), soft logo-colour background glow that drifts with the scroll, sound rings and 2 more wave lines at the speaker (drawn edge to edge), a sliding red underline in the header nav, speaker caption removed; all quieter than the hero, once, off with reduced motion (`src/components/TextFx.tsx`, `src/lib/textFx.ts`)
 - [ ] Local SEO: title and description, Open Graph image, LocalBusiness JSON-LD, sitemap, robots
 - [ ] Performance pass against the budget, accessibility pass, cross-browser check (Chrome Android, Safari iOS)
 

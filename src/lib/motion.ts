@@ -26,4 +26,6 @@ export const media = {
   reduced: '(prefers-reduced-motion: reduce)',
   mobile: '(max-width: 767px)',
   desktop: '(min-width: 768px)',
+  /** A real mouse or trackpad (not touch): for the cursor spotlight and magnetic buttons. */
+  finePointer: '(hover: hover) and (pointer: fine)',
 } as const

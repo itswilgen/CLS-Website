@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react'
 import { LoaderCircle } from 'lucide-react'
 import { cx } from '../lib/cx'
+import { useMagnet } from '../hooks/useMagnet'
 
 type Variant = 'primary' | 'ghost'
 type ForceState = 'hover' | 'focus' | 'active'
@@ -63,9 +64,11 @@ export function Button({
   type = 'button',
   ...rest
 }: ButtonProps) {
+  const magnet = useMagnet<HTMLButtonElement>(variant === 'primary' && !disabled && !loading && !forceState)
   return (
     <button
       {...rest}
+      ref={magnet}
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
@@ -81,10 +84,11 @@ export function Button({
 
 type ButtonLinkProps = ComponentProps<'a'> & { variant?: Variant }
 
-/** A link that looks like a button (for in-page anchors and contact links). */
+/** A link that looks like a button (for in-page anchors and contact links). Primary ones are magnetic with a mouse. */
 export function ButtonLink({ variant = 'primary', className, children, ...rest }: ButtonLinkProps) {
+  const magnet = useMagnet<HTMLAnchorElement>(variant === 'primary')
   return (
-    <a {...rest} className={buttonClasses(variant, className)}>
+    <a {...rest} ref={magnet} className={buttonClasses(variant, className)}>
       {variant === 'primary' && <Sweep />}
       <span className="relative">{children}</span>
     </a>

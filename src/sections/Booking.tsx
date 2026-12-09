@@ -6,6 +6,7 @@ import { Checkbox, Field, SelectField, TextareaField } from '../components/Field
 import { ContactButtons } from '../components/ContactButtons'
 import { track } from '../lib/track'
 import { bookingDraft, type BookingDraft } from '../lib/bookingDraft'
+import { FxText } from '../components/TextFx'
 import {
   FIELDS,
   localToday,
@@ -111,11 +112,13 @@ export function Booking() {
     <section id="book" aria-labelledby="book-title" className="border-t border-line bg-ink-900">
       <div className="mx-auto grid max-w-360 gap-14 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-5">
-          <p className="type-label mb-4 text-xs text-ash">{booking.eyebrow}</p>
-          <h2 id="book-title" className="type-display text-5xl md:text-6xl">
+          <FxText effect="led" className="type-label mb-4 text-xs text-ash">{booking.eyebrow}</FxText>
+          <FxText as="h2" effect="flicker" id="book-title" className="type-display text-5xl md:text-6xl">
             {booking.title}
-          </h2>
-          <p className="mt-6 max-w-[40ch] text-lg text-ash">{booking.body}</p>
+          </FxText>
+          <FxText effect="words" className="mt-6 max-w-[40ch] text-lg text-ash">
+            {booking.body}
+          </FxText>
 
           <div className="mt-10">
             <p className="type-label text-xs text-ash">Or reach CLS directly</p>

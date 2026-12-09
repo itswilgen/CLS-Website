@@ -10,13 +10,13 @@ export const business = {
 } as const
 
 /**
- * CLS's contact facts for the Messenger, Call and SMS buttons.
- * TODO(content): the Facebook page user name (the part after facebook.com/) and the mobile number.
- * While a value is null its button stays off and says "coming soon".
+ * CLS's contact facts, used by the Messenger, Call, SMS and Email buttons. Public on the site.
+ * The Facebook value is the page user name (the part after facebook.com/). A null value keeps its button off.
  */
-export const contactFacts: { messengerPage: string | null; mobile: string | null } = {
-  messengerPage: null,
-  mobile: null,
+export const contactFacts: { messengerPage: string | null; mobile: string | null; email: string | null } = {
+  messengerPage: 'clspro30', // facebook.com/clspro30 (sent by Wilgen 2026-12-09)
+  mobile: '0961 468 4737',
+  email: 'mvrkcotejar0417@gmail.com',
 }
 
 export const nav = [
@@ -393,6 +393,7 @@ export const booking = {
     { kind: 'messenger', label: 'Messenger' },
     { kind: 'call', label: 'Call' },
     { kind: 'sms', label: 'SMS' },
+    { kind: 'email', label: 'Email' },
   ],
   consent: 'I agree that CLS may use my details to reply to this inquiry.',
   notConnected: 'Online booking opens soon. Your inquiry was not sent yet.',

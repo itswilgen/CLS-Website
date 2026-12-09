@@ -5,6 +5,7 @@ import { ButtonLink } from '../components/Button'
 import { recommendPackage } from '../lib/recommendPackage'
 import { bookingDraft, draftMessage } from '../lib/bookingDraft'
 import { cx } from '../lib/cx'
+import { FxText } from '../components/TextFx'
 
 /** Eight fixture spots on the truss. Each package lights more of them, from the centre out. */
 const FIXTURES = Array.from({ length: 8 }, (_, i) => 60 + (i * 200) / 7)
@@ -109,11 +110,13 @@ export function BuildYourShow() {
     <section id="packages" aria-labelledby="packages-title" className="border-t border-line">
       <div className="mx-auto grid max-w-360 gap-16 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-12 lg:gap-10 lg:px-10">
         <div className="lg:col-span-7">
-          <p className="type-label mb-4 text-xs text-ash">{picker.eyebrow}</p>
-          <h2 id="packages-title" className="type-display max-w-[16ch] text-4xl md:text-5xl">
+          <FxText effect="led" className="type-label mb-4 text-xs text-ash">{picker.eyebrow}</FxText>
+          <FxText as="h2" effect="flicker" id="packages-title" className="type-display max-w-[16ch] text-4xl md:text-5xl">
             {picker.title}
-          </h2>
-          <p className="mt-8 max-w-[52ch] text-lg text-ash">{picker.body}</p>
+          </FxText>
+          <FxText effect="words" className="mt-8 max-w-[52ch] text-lg text-ash">
+            {picker.body}
+          </FxText>
 
           <form className="mt-12 flex flex-col gap-10" onSubmit={(e) => e.preventDefault()}>
             <ChoiceGroup legend="Event type" name="event-type" options={picker.eventTypes} value={eventType} onChange={setEventType} />

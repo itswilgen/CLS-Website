@@ -48,11 +48,12 @@ describe('Book CLS', () => {
     expect(within(notice as HTMLElement).getByText(/Only CLS/)).toBeInTheDocument()
   })
 
-  it('shows the contact buttons as coming soon until CLS sends the numbers', () => {
+  it("shows CLS's real Messenger, Call, SMS and Email links next to the form", () => {
     render(<Booking />)
-    for (const name of [/Messenger/, /Call/, /SMS/]) {
-      expect(screen.getByRole('button', { name })).toBeDisabled()
+    for (const name of [/Messenger/, /Call/, /SMS/, /Email/]) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href')
     }
+    expect(screen.queryByText(/coming soon/)).not.toBeInTheDocument()
   })
 
   it('shows what to fix under each field, moves focus to the first one, and sends nothing', () => {

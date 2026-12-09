@@ -86,9 +86,15 @@ Every interactive element has: default, hover, focus-visible (2px `bone` ring wi
 - **Entrances:** 8–24px up + fade, 350–450ms, `power3.out`, stagger 50–70ms, once only.
 - **Micro-interactions:** 150–200ms. Buttons press to scale 0.98.
 - **Lighting cue (signature):** blackout 200ms, then a circular spotlight mask opens over 450ms (`power2.inOut`). Used about 4 times, not on every section.
+- **Text effects (2026-12-09):** section titles flicker on letter by letter (under 1 s); eyebrow labels and gallery counters settle like an LED display (0.6 s); short texts rise line by line; one key sentence per section lights up word by word with the scroll; gallery poster titles rise letter by letter. Screen readers always get the plain text once (`FxText`).
+- **Pointer (desktop with a mouse only):** a soft follow spot (bone at 7%) trails the mouse; primary buttons lean up to 6px toward it.
 - **Only `transform`, `opacity`** (and sometimes `filter`/`clip-path` for the cue) are animated.
 - **Reduced motion:** `gsap.matchMedia()` with `(prefers-reduced-motion: reduce)`. Show the final states, no pins, a still hero image, and no audio.
-- **No** infinite floating blobs, no constant pulsing UI, no parallax on body text.
+- **Background glow (2026-12-09, Wilgen's request):** 4 soft radial gradients behind the dark parts, one per logo colour (red 10%, sky 7%, pink 9%, yellow 6%). Plain gradients, no blur filter. They drift with the scroll and rest when you stop; still with reduced motion. Grey text keeps AA even where all 4 overlap (tested).
+- **Sound section:** each kick sends a ring out from the speaker edge (3 in the air, red/sky/red, faint); 3 wave lines (red, sky, pink) are revealed left to right with a clip (not a dash trick, which breaks when the wave is stretched) while they come up the screen, the soft ones a little later; fully drawn they reach both edges.
+- **Contact buttons (Messenger, Call, SMS, Email):** red outline (signal, 3.7:1 on the booking panel) and pill shape (rounded-full), Wilgen's request 2026-12-09. The only pill buttons; other buttons keep the sharp 2px corners.
+- **Header nav:** a red underline (signal, 2px) slides to the link you click and then follows the section you are in (40% reading line). With a mouse it also slides to the hovered link (or the keyboard-focused one) and back on leave; hovering never changes the current link. The active link gets `aria-current="location"`. Transform only; no slide with reduced motion.
+- **No** infinite floating blobs (blobs only move with the scroll), no constant pulsing UI, no parallax on body text.
 
 ## 3D stage look (Three.js / React Three Fiber)
 - Matte black stage floor with a soft reflection. Truss in brushed silver. Speakers matte black with grilles.

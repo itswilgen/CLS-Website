@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { Menu, Volume2, VolumeX, X } from 'lucide-react'
 import { bookHref, business, nav } from '../content/site'
 import { cx } from '../lib/cx'
-import { nextHeaderHidden } from '../lib/headerScroll'
+import { activeNavIndex, nextHeaderHidden } from '../lib/headerScroll'
 import { sound } from '../lib/sound'
 import { ButtonLink } from './Button'
 import { Logo } from './Logo'
@@ -59,20 +59,7 @@ export function SiteHeader() {
           <Logo decorative className="size-11 md:size-14" />
         </a>
 
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-8">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="type-label text-xs text-bone/75 transition-colors duration-150 ease-out hover:text-bone"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <MainNav />
 
         <div className="flex items-center gap-2">
           <button
@@ -109,6 +96,105 @@ export function SiteHeader() {
       {/* Portal: the header's backdrop-blur would otherwise trap the fixed menu inside the header bar */}
       {menuOpen && createPortal(<MobileMenu onClose={closeMenu} />, document.body)}
     </header>
+  )
+}
+
+/** How long (ms) a clicked link keeps the underline while the page scrolls to it. */
+const CLICK_HOLD = 1400
+
+/**
+ * Desktop menu with a red underline that slides to the link you click and then follows
+ * the section you are in. With a mouse it also slides to the link you hover (or focus with the keyboard)
+ * and back when you leave. The underline moves with transform only (no motion with reduced motion).
+ */
+function MainNav() {
+  const [active, setActive] = useState(-1)
+  // the link under the mouse or keyboard focus; the underline shows it first, without changing the current link
+  const [pointed, setPointed] = useState<number | null>(null)
+  const shown = pointed ?? active
+  const [line, setLine] = useState({ x: 0, w: 0 })
+  const list = useRef<HTMLUListElement>(null)
+  const links = useRef<(HTMLAnchorElement | null)[]>([])
+  const holdUntil = useRef(0)
+
+  // follow the section you are in (not while the page is still scrolling to a clicked link)
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      if (performance.now() < holdUntil.current) return
+      const rects = nav.map((item) => {
+        const r = document.querySelector(item.href)?.getBoundingClientRect()
+        return r ? { top: r.top, bottom: r.bottom } : { top: Infinity, bottom: Infinity }
+      })
+      setActive(activeNavIndex(rects, window.innerHeight))
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  // put the underline under the active link (and again when the window or the fonts change size)
+  const measure = useCallback(() => {
+    const link = links.current[shown]
+    if (link) setLine({ x: link.offsetLeft, w: link.offsetWidth })
+  }, [shown])
+  useLayoutEffect(measure, [measure])
+  useEffect(() => {
+    window.addEventListener('resize', measure)
+    document.fonts?.ready.then(measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [measure])
+
+  const choose = (i: number) => {
+    holdUntil.current = performance.now() + CLICK_HOLD
+    setActive(i)
+  }
+
+  return (
+    <nav aria-label="Main" className="hidden lg:block">
+      <ul ref={list} onMouseLeave={() => setPointed(null)} className="relative flex items-center gap-8">
+        {nav.map((item, i) => (
+          <li key={item.href}>
+            <a
+              ref={(el) => {
+                links.current[i] = el
+              }}
+              href={item.href}
+              aria-current={i === active ? 'location' : undefined}
+              onClick={() => choose(i)}
+              onMouseEnter={() => setPointed(i)}
+              onFocus={() => setPointed(i)}
+              onBlur={() => setPointed(null)}
+              className={cx(
+                'type-label inline-block py-2 text-xs transition-colors duration-150 ease-out hover:text-bone',
+                i === active ? 'text-bone' : 'text-bone/75',
+              )}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <span
+          data-nav-underline
+          data-visible={shown >= 0}
+          data-for={shown >= 0 ? nav[shown].label : undefined}
+          aria-hidden="true"
+          style={{ transform: `translateX(${line.x}px) scaleX(${line.w})` }}
+          className={cx(
+            'pointer-events-none absolute bottom-0 left-0 h-0.5 w-px origin-left bg-signal',
+            'transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none',
+            'opacity-0 data-[visible=true]:opacity-100',
+          )}
+        />
+      </ul>
+    </nav>
   )
 }
 
