@@ -77,100 +77,32 @@ export const lights = {
 export const picker = {
   eyebrow: '04 · Build your show',
   title: 'Tell us the night. We plan the show.',
-  body: 'Pick your event, the crowd and the venue. CLS sizes the sound and lights to fit, and sends you a quote.',
+  body: 'Pick your event and the venue. We suggest a package from the CLS price list, and CLS sends you a quote.',
   eventTypes: ['Wedding', 'Fiesta', 'Concert', 'Debut', 'Corporate', 'School / Church'],
-  crowdSizes: ['Up to 100', 'Up to 300', 'Up to 500', 'Up to 1,000', '1,000+'],
   venues: ['Indoor', 'Outdoor'],
-  defaults: { eventType: 'Wedding', crowd: 'Up to 300', venue: 'Indoor' },
+  defaults: { eventType: 'Wedding', venue: 'Indoor' },
   // Why the picker chose its package (src/lib/recommendPackage.ts, a draft rule CLS still confirms).
   reasons: {
-    crowd: 'Sound and lights sized for {crowd} guests',
-    outdoor: 'One step up, so the sound carries in the open air',
-    concert: 'One step up for a full stage show',
+    fits: 'Lights and sound that fit {event}',
+    outdoor: 'An outdoor stage on truss, so the sound carries in the open air',
+    fiesta: 'A bigger stage for a fiesta crowd',
+    concert: 'The biggest stage of its kind, for a full concert show',
     always: 'Setup and sound check before guests arrive',
   },
   draftNote: 'Draft guide. CLS confirms the right package with your quote.',
   sketchNote: 'Illustration. More lights and speakers as the package grows.',
   ask: 'Ask about this package',
-  filledNote: 'Filled in from Build your show: {package} package. Check the details, then add your name and number.',
+  filledNote: 'Filled in from {source}: {package} package. Check the details, then add your name and number.',
 } as const
 
-/* ---------- 05 · Gear and rentals ---------- */
-
-export type GearItem = { name: string; use: string; model?: string }
-export type GearCategory = { id: string; label: string; items: GearItem[] }
+/* ---------- 05 · Packages ---------- */
+// The gear list (Sound, Lights, Stage & Truss…) was removed on 2026-12-09 at Wilgen's request; the packages
+// table now says what each setup includes. The packages and prices live in src/content/packages.ts.
 
 export const gear = {
-  eyebrow: '05 · Gear and rentals',
-  title: 'The kit behind the show.',
-  // TODO(content): confirm every category, item and model with CLS (docs/CONTENT.md).
-  categories: [
-    {
-      id: 'sound',
-      label: 'Sound',
-      items: [
-        { name: 'Line-array speakers', use: 'Even sound across open-air plazas and big halls' },
-        { name: 'Subwoofers', use: 'The bass you feel on the dance floor' },
-        { name: 'Stage monitors', use: 'So performers and bands hear themselves' },
-        { name: 'Digital mixer', use: 'Every mic and instrument, balanced live' },
-        { name: 'Wireless microphones', use: 'Hosts, speeches, vows and church services' },
-      ],
-    },
-    {
-      id: 'lights',
-      label: 'Lights',
-      items: [
-        { name: 'Moving heads', use: 'Beams and spots that move with the music' },
-        { name: 'LED PAR and wash lights', use: 'Colour for the whole stage or room' },
-        { name: 'Uplights', use: 'Walls, pillars and trees in your colours' },
-        { name: 'Follow spot', use: 'For the entrance, the first dance, the speech' },
-        { name: 'Strobes', use: 'Peaks in the music' },
-      ],
-    },
-    {
-      id: 'stage',
-      label: 'Stage & Truss',
-      items: [
-        { name: 'Truss towers and spans', use: 'Holds lights and speakers safely over the stage' },
-        { name: 'Stage platforms', use: 'For bands, programs and presentations' },
-        { name: 'Backdrop frame', use: 'For tarpaulins and event backdrops' },
-      ],
-    },
-    {
-      id: 'led',
-      label: 'LED Wall',
-      items: [
-        { name: 'LED screen panels', use: 'Videos, live camera and slides, bright even outdoors' },
-        { name: 'Video playback', use: 'Same-day edits, photo slideshows, sponsor loops' },
-      ],
-    },
-    {
-      id: 'power',
-      label: 'Power',
-      items: [
-        { name: 'Generator', use: 'The show goes on during a brownout' },
-        { name: 'Power distribution', use: 'Safe cabling for every light and speaker' },
-      ],
-    },
-    {
-      id: 'effects',
-      label: 'Effects',
-      items: [
-        { name: 'Haze and smoke', use: 'Makes every beam visible' },
-        { name: 'Low fog', use: 'The "dancing on clouds" first dance' },
-        { name: 'Confetti and CO2', use: 'For the big moment' },
-        { name: 'Lasers', use: 'Sharp beams for concerts and parties' },
-      ],
-    },
-  ] satisfies GearCategory[],
-  packagesTitle: 'Packages',
-  // TODO(content): package contents and "starts at" prices from CLS.
-  packages: [
-    { name: 'Basic', for: 'Small indoor events, up to 100 guests' },
-    { name: 'Standard', for: 'Weddings and debuts, up to 300 guests' },
-    { name: 'Pro', for: 'Fiestas and big programs, up to 1,000 guests' },
-    { name: 'Concert', for: 'Open-air concerts, 1,000+ guests' },
-  ],
+  eyebrow: '05 · Packages',
+  title: 'Packages and prices.',
+  packagesIntro: 'Every package from the CLS price list. Pick a group, then swipe or use the arrows to flip through its packages.',
 } as const
 
 /* ---------- 06 · Events gallery ---------- */
@@ -337,7 +269,7 @@ export const howItWorks = {
   eyebrow: '07 · How it works',
   title: 'Four cues to showtime.',
   cues: [
-    { title: 'Inquire', text: 'Send the date, the venue and the crowd size.' },
+    { title: 'Inquire', text: 'Send the date, the venue and the package you like.' },
     { title: 'Plan', text: 'CLS suggests the right sound and lights, and sends a quote.' },
     { title: 'Set up and sound check', text: 'The team arrives early, builds and tests everything.' },
     { title: 'Showtime', text: 'An operator runs the sound and lights for your whole event.' },
@@ -349,8 +281,13 @@ export const howItWorks = {
 export const faq = {
   eyebrow: '08 · Questions',
   title: 'Good to know.',
-  // TODO(content): drafts with no numbers or promises. CLS confirms every answer (docs/CONTENT.md).
+  // TODO(content): drafts with no promises. CLS confirms every answer (docs/CONTENT.md).
+  // The prices come from the CLS price list (src/content/packages.ts).
   items: [
+    {
+      q: 'How much does it cost?',
+      a: 'Sound and lights packages start at ₱10,000, band gear at ₱6,000 and an LED wall alone at ₱10,000. See every package and price under Packages. Prices may vary due to discounts, and your quote from CLS has the final price.',
+    },
     {
       q: 'How early should I book?',
       a: 'As early as you can, especially for weekends, December and fiesta season. Send us your date and we will tell you right away if it is free.',
@@ -407,7 +344,7 @@ export const booking = {
     eventType: 'Please choose an event type.',
     date: 'Please choose the event date.',
     datePast: 'Please choose a date from today or later.',
-    crowd: 'Please choose a crowd size.',
+    package: 'Please choose a package, or "Not sure yet".',
     venue: 'Please write the venue and town.',
     message: 'Please keep the message under 1,000 characters.',
     consent: 'Please agree, so CLS can reply to you.',

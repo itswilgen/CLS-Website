@@ -7,6 +7,13 @@ import { ContactButtons } from '../components/ContactButtons'
 import { track } from '../lib/track'
 import { bookingDraft, type BookingDraft } from '../lib/bookingDraft'
 import { FxText } from '../components/TextFx'
+import { NOT_SURE, packageGroups, peso } from '../content/packages'
+
+/** Every package from the CLS price list, grouped like the packages table: "Gold · ₱49,500". */
+const PACKAGE_GROUPS = packageGroups.map((g) => ({
+  label: g.label,
+  options: g.packages.map((p) => ({ value: p.id, label: `${p.name} · ${peso(p.price)}` })),
+}))
 import {
   FIELDS,
   localToday,
@@ -27,7 +34,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'failed' | 'not-connected'
 export function Booking() {
   const [status, setStatus] = useState<Status>('idle')
   const [errors, setErrors] = useState<Errors>({})
-  const [filled, setFilled] = useState<string | null>(null)
+  const [filled, setFilled] = useState<BookingDraft | null>(null)
   const form = useRef<HTMLFormElement>(null)
   /** When the visitor started on the form, for the "too fast to be a person" spam check. */
   const startedAt = useRef(0)
@@ -35,7 +42,7 @@ export function Booking() {
   /** The last message the picker wrote, so a newer pick may replace it (but never the visitor's own words). */
   const lastDraft = useRef('')
 
-  // "Ask about this package" (04) fills in event type, crowd size and a ready message.
+  // "Ask about this package" (04) fills in event type, the package and a ready message.
   useEffect(() => {
     const fill = (draft: BookingDraft) => {
       const el = form.current?.elements
@@ -44,15 +51,15 @@ export function Booking() {
         const field = el.namedItem(name)
         if (field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement) field.value = value
       }
-      set('eventType', draft.eventType)
-      set('crowd', draft.crowd)
+      if (draft.eventType) set('eventType', draft.eventType) // from 05 · Packages it is empty: keep the visitor's choice
+      set('package', draft.packageId)
       const message = el.namedItem('message')
       if (message instanceof HTMLTextAreaElement && (message.value.trim() === '' || message.value === lastDraft.current)) {
         message.value = draft.message
         lastDraft.current = draft.message
       }
-      setErrors((e) => ({ ...e, eventType: undefined, crowd: undefined }))
-      setFilled(draft.packageName)
+      setErrors((e) => ({ ...e, ...(draft.eventType && { eventType: undefined }), package: undefined }))
+      setFilled(draft)
     }
     startedAt.current = Date.now()
     const waiting = bookingDraft.get()
@@ -137,7 +144,7 @@ export function Booking() {
           {filled && (
             <p role="status" className="flex items-start gap-2 border-l-2 border-signal pl-3 text-sm text-bone sm:col-span-2">
               <ListChecks aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-ash" strokeWidth={1.5} />
-              {picker.filledNote.replace('{package}', filled)}
+              {picker.filledNote.replace('{source}', filled.source).replace('{package}', filled.packageName)}
             </p>
           )}
           <Field label="Your name" name="name" autoComplete="name" required error={errors.name} className="sm:col-span-2" />
@@ -161,12 +168,13 @@ export function Booking() {
           />
           <Field label="Event date" name="date" type="date" min={today} required error={errors.date} />
           <SelectField
-            label="Crowd size"
-            name="crowd"
-            options={picker.crowdSizes}
+            label="Package"
+            name="package"
+            options={[{ value: NOT_SURE.id, label: NOT_SURE.label }]}
+            groups={PACKAGE_GROUPS}
             placeholder="Choose one"
             required
-            error={errors.crowd}
+            error={errors.package}
           />
           <Field label="Venue and town" name="venue" required error={errors.venue} className="sm:col-span-2" />
           <TextareaField

@@ -1,7 +1,15 @@
 import type { ShowChoice } from './recommendPackage'
 
 /** What the package picker hands to the booking form. */
-export type BookingDraft = { eventType: string; crowd: string; packageName: string; message: string }
+export type BookingDraft = {
+  /** Empty when the visitor asked from 05 · Packages: the form keeps their own choice. */
+  eventType: string
+  packageId: string
+  packageName: string
+  message: string
+  /** Where the visitor asked, for the form's "Filled in from …" note. */
+  source: 'Build your show' | 'Packages'
+}
 
 type Listener = (draft: BookingDraft) => void
 
@@ -36,7 +44,11 @@ const EVENT_PHRASE: Record<string, string> = {
   'School / Church': 'a school or church event',
 }
 
-export function draftMessage(packageName: string, { eventType, crowd, venue }: ShowChoice) {
-  const event = EVENT_PHRASE[eventType] ?? `a ${eventType.toLowerCase()}`
-  return `Hi CLS, I'm interested in the ${packageName} package for ${event}, ${crowd.toLowerCase()} guests, ${venue.toLowerCase()}. Please send me a quote.`
+export const eventPhrase = (eventType: string) => EVENT_PHRASE[eventType] ?? `a ${eventType.toLowerCase()}`
+
+/** The ready message when the visitor asks from 05 · Packages (no event yet). */
+export const packageMessage = (packageName: string) => `Hi CLS, I'm interested in the ${packageName} package. Please send me a quote.`
+
+export function draftMessage(packageName: string, { eventType, venue }: ShowChoice) {
+  return `Hi CLS, I'm interested in the ${packageName} package for ${eventPhrase(eventType)}, ${venue.toLowerCase()}. Please send me a quote.`
 }

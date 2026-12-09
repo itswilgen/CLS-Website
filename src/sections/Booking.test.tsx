@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { Booking } from './Booking'
+import { allPackages, packageGroups, peso } from '../content/packages'
 
 const form = () => screen.getByRole('form', { name: 'Booking inquiry' })
 
@@ -11,7 +12,7 @@ function fillIn() {
   change('Mobile number', '0917 123 4567')
   change('Event type', 'Wedding')
   change('Event date', '2030-01-15')
-  change('Crowd size', 'Up to 300')
+  change('Package', 'standard-1')
   change('Venue and town', 'Bindoy plaza')
   fireEvent.click(screen.getByRole('checkbox', { name: /CLS may use my details/ }))
   const now = Date.now()
@@ -29,8 +30,21 @@ describe('Book CLS', () => {
 
   it('has every field with a visible label', () => {
     render(<Booking />)
-    for (const label of ['Your name', 'Mobile number', 'Event type', 'Event date', 'Venue and town', 'Crowd size', 'Message']) {
+    for (const label of ['Your name', 'Mobile number', 'Event type', 'Event date', 'Package', 'Venue and town', 'Message']) {
       expect(screen.getByLabelText(label)).toBeInTheDocument()
+    }
+  })
+
+  it('asks which package, from the CLS price list, instead of the crowd size', () => {
+    render(<Booking />)
+    expect(screen.queryByLabelText('Crowd size')).not.toBeInTheDocument()
+    const select = screen.getByLabelText('Package')
+    expect(select).toBeRequired()
+    expect(within(select).getByRole('option', { name: 'Not sure yet, help me choose' })).toHaveValue('not-sure')
+    const groups = within(select).getAllByRole('group')
+    expect(groups.map((g) => g.getAttribute('label'))).toEqual(packageGroups.map((g) => g.label))
+    for (const p of allPackages) {
+      expect(within(select).getByRole('option', { name: `${p.name} · ${peso(p.price)}` })).toHaveValue(p.id)
     }
   })
 

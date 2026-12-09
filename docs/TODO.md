@@ -53,8 +53,10 @@
 - [ ] Confirm the services list and the towns served (see `CONTENT.md`)
 - [ ] CLS confirms the 6 FAQ draft answers (see `CONTENT.md` → FAQ drafts)
 - [ ] Gear brands and models (speakers, mixer, moving heads, LED wall)
-- [ ] Package names and "starts at" prices
-- [ ] CLS confirms the draft package rule: which crowd size fits each package, and the "one step up" for outdoor events and concerts (`src/lib/recommendPackage.ts`)
+- [x] Package names and prices from the CLS price list (2026-12-09): `src/content/packages.ts`, shown in 05 Packages (group tabs, each a coverflow of its packages with stage drawings; earlier one table; the gear list was removed 2026-12-09), in Build your show and in the FAQ
+- [ ] CLS confirms: the missing Package 2, the LED wall sizes that differ between posters, "Cotejar's" vs "Cotejar", the mixer models (`docs/CONTENT.md`)
+- [ ] CLS confirms the draft package rule (event type + venue; crowd size removed 2026-12-09): indoor → Standard 3, fiesta → Package 1, concert → Package 3; outdoor → Outdoor 1, fiesta → Outdoor 2, concert → Outdoor 3 (`src/lib/recommendPackage.ts`)
+- [x] Booking form: "Package" (every package and price, grouped, or "Not sure yet") replaced "Crowd size" (2026-12-09); the email says e.g. "Gold (₱49,500)"
 - [ ] AI videos from `docs/VIDEO_PROMPTS.md` (#1 speaker cone, #2 four fixture clips), into `brand/video/`
 - [x] 13 real event photos received (2026-12-08); 12 used in the gallery
 - [ ] Town and month for each gallery photo (`src/content/site.ts` → gallery)

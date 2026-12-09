@@ -64,15 +64,20 @@ const control = (error?: string) =>
     error ? 'border-signal-bright' : 'border-line',
   )
 
+type SelectOption = { value: string; label: string }
 type SelectFieldProps = ComponentProps<'select'> & {
   label: string
-  options: readonly string[]
+  options: readonly (string | SelectOption)[]
+  /** Extra options in labelled groups, after `options` (for example the packages by venue type). */
+  groups?: readonly { label: string; options: readonly SelectOption[] }[]
   placeholder?: string
   error?: string
 }
 
+const asOption = (o: string | SelectOption): SelectOption => (typeof o === 'string' ? { value: o, label: o } : o)
+
 /** A labelled native select, so phones show their own picker. */
-export function SelectField({ label, options, placeholder, error, id, className, defaultValue, ...rest }: SelectFieldProps) {
+export function SelectField({ label, options, groups, placeholder, error, id, className, defaultValue, ...rest }: SelectFieldProps) {
   const autoId = useId()
   const selectId = id ?? autoId
   const errorId = `${selectId}-error`
@@ -95,10 +100,19 @@ export function SelectField({ label, options, placeholder, error, id, className,
               {placeholder}
             </option>
           )}
-          {options.map((o) => (
-            <option key={o} value={o}>
-              {o}
+          {options.map(asOption).map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
             </option>
+          ))}
+          {groups?.map((g) => (
+            <optgroup key={g.label} label={g.label}>
+              {g.options.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </optgroup>
           ))}
         </select>
         <ChevronDown

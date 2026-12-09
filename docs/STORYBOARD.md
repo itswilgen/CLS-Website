@@ -55,17 +55,21 @@ A giant word bleeds off the screen edge, and the real fixture sits inside the le
 
 ## 04 · Build your show (package picker)
 Like the "Try it on before we build it" picker in the house reference.
-- **Inputs:** event type chips (Wedding, Fiesta, Concert, Debut, Corporate, School / Church) · crowd size steps
-  (up to 100 · 300 · 500 · 1,000 · 1,000+) · indoor / outdoor.
+- **Inputs:** event type chips (Wedding, Fiesta, Concert, Debut, Corporate, School / Church) · indoor / outdoor.
+  (Crowd size was removed on 2026-12-09, Wilgen's request.)
 - **Output:** a small stage preview that adds speakers and lights as the choice grows, and a **suggested package** card:
   name, what is included, `starts at ₱___`, and an [Ask about this package] button that fills in the booking form.
 - **Logic:** a pure function `recommendPackage(input)`, written test-first.
 - **Note:** the prices and package contents come from CLS. Until then the card says "Ask for a quote".
 
-## 05 · Gear and rentals
-- **Layout:** category tabs (Sound · Lights · Stage & Truss · LED Wall · Power · Effects). Each tab shows a clean
-  spec list with real model names and one strong photo. Then the package list (Basic · Standard · Pro · Concert).
-- **Motion:** quiet. Rows fade up. The tab underline slides.
+## 05 · Packages
+- **Layout:** the CLS price list by group: centered pill tabs (Small venue · Big venue · Indoor stage · Outdoor stage ·
+  Band gear · LED wall only) over a coverflow of that group's packages only (Wilgen's request 2026-12-09, replaced the
+  table). Each group opens with its middle card in front. Each cover shows the package's stage drawing and what it
+  includes (a red "No" where it is not included).
+  The gear list was removed on 2026-12-09 at Wilgen's request: the covers already say what each setup includes.
+- **Motion:** the center cover faces forward; side covers turn about 58° toward it and glide as you move (swipe,
+  arrows, keys). None with reduced motion.
 - **Not:** three identical icon cards.
 
 > Lighting cue →
@@ -78,10 +82,13 @@ Like the "Try it on before we build it" picker in the house reference.
 
 ## 07 · How it works (a "cue sheet")
 Written like a stage manager's cue list:
-- **CUE 01: INQUIRE.** Send the date, the venue and the crowd size.
+- **CUE 01: INQUIRE.** Send the date, the venue and the package you like.
 - **CUE 02: PLAN.** CLS suggests the right sound and lights, and gives a quote.
 - **CUE 03: SET UP AND SOUND CHECK.** The team arrives early, builds and tests everything.
 - **CUE 04: SHOWTIME.** An operator runs the sound and lights for your whole event.
+- **Layout (Wilgen's request 2026-12-09):** one row of four narrow boxes on every screen. The hovered, focused or
+  tapped box widens to 5× the others on a spring and shows its title and text; narrow boxes show the cue number and
+  the title turned sideways. Cue 01 starts open; the last one opened stays open.
 
 ## 08 · FAQ and service area
 - **FAQ (draft questions):** How early should I book? · Do you travel outside Bindoy? · Is an operator included? ·
@@ -90,7 +97,8 @@ Written like a stage manager's cue list:
 
 ## 09 · Book CLS and footer
 - **Headline:** **LET'S LIGHT UP YOUR EVENT.**
-- **Form:** name · mobile number · event type · date · venue and town · crowd size · message · privacy consent.
+- **Form:** name · mobile number · event type · date · package (every package and price from the CLS price list, or
+  "Not sure yet"; replaced crowd size on 2026-12-09) · venue and town · message · privacy consent.
 - **Quick buttons:** Messenger · Call · SMS.
 - **Footer:** logo, contacts, Facebook link, *"Serving Negros Oriental from Bindoy."*, © year.
 

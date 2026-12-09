@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { gear, picker } from '../content/site'
+import { picker } from '../content/site'
+import { PRICE_NOTE, packageGroups, peso } from '../content/packages'
 import { ChoiceGroup } from '../components/ChoiceGroup'
 import { ButtonLink } from '../components/Button'
 import { recommendPackage } from '../lib/recommendPackage'
-import { bookingDraft, draftMessage } from '../lib/bookingDraft'
+import { bookingDraft, draftMessage, eventPhrase } from '../lib/bookingDraft'
 import { cx } from '../lib/cx'
 import { FxText } from '../components/TextFx'
 
@@ -90,21 +91,20 @@ function StageSketch({ level }: { level: number }) {
 
 export function BuildYourShow() {
   const [eventType, setEventType] = useState<string>(picker.defaults.eventType)
-  const [crowd, setCrowd] = useState<string>(picker.defaults.crowd)
   const [venue, setVenue] = useState<string>(picker.defaults.venue)
 
-  const choice = { eventType, crowd, venue }
+  const choice = { eventType, venue }
   const pick = recommendPackage(choice)
-  const pkg = gear.packages.find((p) => p.name === pick.name)
+  const group = packageGroups.find((g) => g.packages.some((p) => p.id === pick.id))
   const reasons = [
-    picker.reasons.crowd.replace('{crowd}', crowd.toLowerCase()),
+    picker.reasons.fits.replace('{event}', eventPhrase(eventType)),
     pick.steps.outdoor && picker.reasons.outdoor,
-    pick.steps.concert && picker.reasons.concert,
+    pick.steps.event && picker.reasons[pick.steps.event],
     picker.reasons.always,
   ].filter((r): r is string => Boolean(r))
 
   const ask = () =>
-    bookingDraft.set({ eventType, crowd, packageName: pick.name, message: draftMessage(pick.name, choice) })
+    bookingDraft.set({ eventType, packageId: pick.id, packageName: pick.name, message: draftMessage(pick.name, choice), source: 'Build your show' })
 
   return (
     <section id="packages" aria-labelledby="packages-title" className="border-t border-line">
@@ -120,7 +120,6 @@ export function BuildYourShow() {
 
           <form className="mt-12 flex flex-col gap-10" onSubmit={(e) => e.preventDefault()}>
             <ChoiceGroup legend="Event type" name="event-type" options={picker.eventTypes} value={eventType} onChange={setEventType} />
-            <ChoiceGroup legend="Crowd size" name="crowd" options={picker.crowdSizes} value={crowd} onChange={setCrowd} />
             <ChoiceGroup legend="Venue" name="venue" options={picker.venues} value={venue} onChange={setVenue} />
           </form>
         </div>
@@ -129,11 +128,11 @@ export function BuildYourShow() {
           <div className="border border-line bg-ink-900 p-6 md:p-8 lg:sticky lg:top-28">
             <p className="type-label text-xs text-ash">Your show</p>
             <p data-testid="show-summary" aria-live="polite" className="type-display mt-3 text-3xl">
-              {eventType} · {crowd} guests · {venue}
+              {eventType} · {venue}
             </p>
 
             <figure className="mt-8 border-y border-line py-6">
-              <StageSketch level={pick.level} />
+              <StageSketch level={pick.size} />
               <figcaption className="mt-3 text-xs text-ash">{picker.sketchNote}</figcaption>
             </figure>
 
@@ -143,7 +142,7 @@ export function BuildYourShow() {
                 <span className="sr-only">Suggested package: </span>
                 <span data-testid="package-name">{pick.name}</span>
               </p>
-              {pkg && <p className="mt-2 text-base text-ash">{pkg.for}</p>}
+              {group && <p className="mt-2 text-base text-ash">{group.label}: {group.blurb.toLowerCase()}</p>}
             </div>
 
             <ul className="mt-6 flex flex-col gap-3">
@@ -157,8 +156,11 @@ export function BuildYourShow() {
 
             <div className="mt-8 border-t border-line pt-6">
               <p className="type-label text-xs text-ash">Price</p>
-              <p className="mt-1 text-xl font-medium">Ask for a quote</p>
-              <p className="mt-3 text-sm text-ash">{picker.draftNote}</p>
+              <p aria-live="polite" className="type-display mt-1 text-3xl tabular-nums" data-testid="package-price">
+                {peso(pick.price)}
+              </p>
+              <p className="mt-2 text-sm text-ash">{PRICE_NOTE}</p>
+              <p className="mt-1 text-sm text-ash">{picker.draftNote}</p>
             </div>
             <ButtonLink href="#book" onClick={ask} className="mt-6 w-full">
               {picker.ask}

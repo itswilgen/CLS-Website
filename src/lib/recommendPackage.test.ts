@@ -1,48 +1,51 @@
 import { describe, expect, it } from 'vitest'
 import { picker } from '../content/site'
-import { PACKAGES, recommendPackage } from './recommendPackage'
+import { findPackage } from '../content/packages'
+import { recommendPackage } from './recommendPackage'
 
-const pick = (eventType: string, crowd: string, venue: string) => recommendPackage({ eventType, crowd, venue })
+const pick = (eventType: string, venue: string) => recommendPackage({ eventType, venue })
 
-describe('recommendPackage (draft rule, CLS to confirm)', () => {
-  it('sizes an indoor wedding by its crowd', () => {
-    expect(pick('Wedding', 'Up to 100', 'Indoor').name).toBe('Basic')
-    expect(pick('Wedding', 'Up to 300', 'Indoor').name).toBe('Standard')
-    expect(pick('Wedding', 'Up to 500', 'Indoor').name).toBe('Pro')
-    expect(pick('Wedding', 'Up to 1,000', 'Indoor').name).toBe('Pro')
-    expect(pick('Wedding', '1,000+', 'Indoor').name).toBe('Concert')
+describe('recommendPackage (draft rule by event type and venue, CLS to confirm)', () => {
+  it('suggests Standard 3 indoors and Outdoor 1 outdoors for most events', () => {
+    for (const eventType of ['Wedding', 'Debut', 'Corporate', 'School / Church']) {
+      expect(pick(eventType, 'Indoor').name).toBe('Standard 3')
+      expect(pick(eventType, 'Outdoor').name).toBe('Outdoor 1')
+    }
   })
 
-  it('moves an outdoor event up one step, so the sound carries in the open air', () => {
-    const r = pick('Debut', 'Up to 100', 'Outdoor')
-    expect(r.name).toBe('Standard')
-    expect(r.steps).toEqual({ outdoor: true, concert: false })
+  it('gives a fiesta a truss stage', () => {
+    const indoor = pick('Fiesta', 'Indoor')
+    expect(indoor.name).toBe('Package 1')
+    expect(indoor.steps).toEqual({ outdoor: false, event: 'fiesta' })
+    expect(pick('Fiesta', 'Outdoor').name).toBe('Outdoor 2')
   })
 
-  it('moves a concert up one step for a full stage show', () => {
-    const r = pick('Concert', 'Up to 300', 'Indoor')
-    expect(r.name).toBe('Pro')
-    expect(r.steps).toEqual({ outdoor: false, concert: true })
+  it('gives a concert the biggest stage of its kind', () => {
+    expect(pick('Concert', 'Indoor').name).toBe('Package 3')
+    const outdoor = pick('Concert', 'Outdoor')
+    expect(outdoor.name).toBe('Outdoor 3')
+    expect(outdoor.price).toBe(60_000)
+    expect(outdoor.steps).toEqual({ outdoor: true, event: 'concert' })
   })
 
-  it('never goes past the biggest package', () => {
-    expect(pick('Concert', '1,000+', 'Outdoor').name).toBe('Concert')
-    expect(pick('Concert', 'Up to 1,000', 'Outdoor').name).toBe('Concert')
-  })
-
-  it('gives a package for every choice the picker offers', () => {
+  it('gives a real package with its price for every choice the picker offers', () => {
     for (const eventType of picker.eventTypes)
-      for (const crowd of picker.crowdSizes)
-        for (const venue of picker.venues) {
-          const r = pick(eventType, crowd, venue)
-          expect(PACKAGES).toContain(r.name)
-          expect(r.level).toBe(PACKAGES.indexOf(r.name))
-        }
+      for (const venue of picker.venues) {
+        const r = pick(eventType, venue)
+        expect(findPackage(r.id)?.name).toBe(r.name)
+        expect(r.price).toBe(findPackage(r.id)?.price)
+        expect([0, 1, 2, 3]).toContain(r.size)
+      }
   })
 
-  it('falls back to Standard for a choice it does not know, and says no step applied', () => {
-    const r = pick('Birthday', 'Lots', 'Beach')
-    expect(r.name).toBe('Standard')
-    expect(r.steps).toEqual({ outdoor: false, concert: false })
+  it('grows the stage sketch with the package', () => {
+    expect(pick('Wedding', 'Indoor').size).toBeLessThan(pick('Concert', 'Indoor').size)
+    expect(pick('Concert', 'Outdoor').size).toBe(3)
+  })
+
+  it('falls back to Standard 3 for a choice it does not know', () => {
+    const r = pick('Birthday', 'Beach')
+    expect(r.name).toBe('Standard 3')
+    expect(r.steps).toEqual({ outdoor: false, event: null })
   })
 })

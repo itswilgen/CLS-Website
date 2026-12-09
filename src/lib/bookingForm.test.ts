@@ -7,7 +7,7 @@ const good = {
   mobile: '0917 123 4567',
   eventType: 'Wedding',
   date: '2027-01-15',
-  crowd: 'Up to 300',
+  package: 'standard-1',
   venue: 'Bindoy plaza',
   message: 'Starts at 6 pm.',
   consent: 'on',
@@ -23,7 +23,7 @@ describe('validateInquiry (checks in the browser, docs/SECURITY.md)', () => {
       mobile: '+639171234567',
       eventType: 'Wedding',
       date: '2027-01-15',
-      crowd: 'Up to 300',
+      package: 'standard-1',
       venue: 'Bindoy plaza',
       message: 'Starts at 6 pm.',
     })
@@ -41,7 +41,8 @@ describe('validateInquiry (checks in the browser, docs/SECURITY.md)', () => {
     ['eventType', { eventType: 'Birthday hack' }, /event type/],
     ['date', { date: '' }, /date/],
     ['date', { date: '2026-12-07' }, /today or later/],
-    ['crowd', { crowd: '' }, /crowd size/],
+    ['package', { package: '' }, /package/],
+    ['package', { package: 'gold-plated' }, /package/],
     ['venue', { venue: ' ' }, /venue/],
     ['message', { message: 'x'.repeat(1001) }, /1,000/],
     ['consent', { consent: '' }, /agree/],
@@ -50,6 +51,10 @@ describe('validateInquiry (checks in the browser, docs/SECURITY.md)', () => {
     expect(r.ok).toBe(false)
     if (r.ok) return
     expect(r.errors[field as keyof typeof r.errors]).toMatch(text)
+  })
+
+  it('accepts "Not sure yet" as the package', () => {
+    expect(validateInquiry({ ...good, package: 'not-sure' }, TODAY).ok).toBe(true)
   })
 
   it('lets the message be empty (it is optional)', () => {
@@ -94,7 +99,7 @@ describe('sendInquiry (Web3Forms)', () => {
     mobile: '+639171234567',
     eventType: 'Wedding',
     date: '2027-01-15',
-    crowd: 'Up to 300',
+    package: 'gold',
     venue: 'Bindoy plaza',
     message: '',
   }
@@ -118,9 +123,18 @@ describe('sendInquiry (Web3Forms)', () => {
       subject: 'New inquiry: Wedding on 2027-01-15',
       name: 'Maria Santos',
       mobile: '+639171234567',
+      package: 'Gold (₱49,500)',
       venue: 'Bindoy plaza',
       consent: 'Yes',
     })
+    expect(body).not.toHaveProperty('crowd_size')
+  })
+
+  it('sends "Not sure yet" when the visitor has not picked a package', async () => {
+    const fetcher = reply({ success: true })
+    await sendInquiry({ ...data, package: 'not-sure' }, { accessKey: 'k', fetcher })
+    const [, init] = fetcher.mock.calls[0] as unknown as [string, RequestInit]
+    expect(JSON.parse(String(init.body)).package).toBe('Not sure yet')
   })
 
   it('reports a failure when Web3Forms says no, or the network is down', async () => {

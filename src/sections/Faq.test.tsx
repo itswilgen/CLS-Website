@@ -3,10 +3,10 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { Faq } from './Faq'
 
 describe('FAQ accordion', () => {
-  it('lists six questions, all closed at first', () => {
+  it('lists seven questions, all closed at first', () => {
     render(<Faq />)
     const questions = screen.getAllByRole('button', { expanded: false })
-    expect(questions).toHaveLength(6)
+    expect(questions).toHaveLength(7)
     // The section itself is a landmark region; no answer region is open yet.
     for (const q of questions) {
       expect(screen.queryByRole('region', { name: q.textContent ?? '' })).not.toBeInTheDocument()
@@ -23,6 +23,15 @@ describe('FAQ accordion', () => {
     fireEvent.click(question)
     expect(question).toHaveAttribute('aria-expanded', 'false')
     expect(screen.queryByRole('region', { name: 'Do you travel outside Bindoy?' })).not.toBeInTheDocument()
+  })
+
+  it('answers how much it costs with the starting prices', () => {
+    render(<Faq />)
+    fireEvent.click(screen.getByRole('button', { name: 'How much does it cost?' }))
+    const answer = screen.getByRole('region', { name: 'How much does it cost?' })
+    expect(answer).toHaveTextContent('₱10,000')
+    expect(answer).toHaveTextContent('₱6,000')
+    expect(answer).toHaveTextContent(/discounts/)
   })
 
   it('shows the towns CLS serves', () => {

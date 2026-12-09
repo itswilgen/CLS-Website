@@ -17,7 +17,7 @@ Setup       Still       3D stage    Section     Gallery,    Launch
 | 02 Feel the bass | Motion built (Phase 3 batch A); speaker video and facts still to confirm |
 | 03 Light show (colour shifts) | Motion built (Phase 3 batch A); gear to confirm with CLS |
 | 04 Build your show (package picker) | Built (Phase 3 batch B); package rule and package contents to confirm with CLS |
-| 05 Gear and rentals | Partial (still layout done) |
+| 05 Packages | Done: group tabs, each a coverflow of its packages with stage drawings (replaced the table 2026-12-09; gear list removed 2026-12-09) |
 | 06 Events gallery | Partial (still layout done) |
 | 07 How it works | Partial (still layout done) |
 | 08 FAQ + service area | Partial (still layout done, answers are drafts) |
@@ -31,7 +31,7 @@ Setup       Still       3D stage    Section     Gallery,    Launch
 - [x] Reference video studied, frames saved in `docs/reference/`
 - [x] Wilgen approves `STORYBOARD.md` and `DESIGN.md` (2026-12-08)
 - [ ] Get the official logo (SVG or high-res PNG) into `brand/logo/`
-- [ ] Fill the business facts in `CONTENT.md` (contacts, services, gear)
+- [ ] Fill the business facts in `CONTENT.md` (contacts, services, gear). Packages and prices done 2026-12-09 from the CLS price list
 - [x] Scaffold: Vite 8 + React 19 + TS 7 + Tailwind v4 + GSAP + R3F + Lucide, oxlint, Vitest, `git init` (2026-12-08)
 - [x] Design tokens in `src/styles/theme.css` and the fonts loaded (Saira Extra Condensed stand-in until Overlord arrives)
 - [x] A token preview page: colours, type scale, buttons in all states, the lighting cue, a 3D beam check

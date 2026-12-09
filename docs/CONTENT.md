@@ -39,20 +39,35 @@ Travel fee outside Bindoy: TODO(content).
 - [ ] Band equipment (backline: amps, drums)
 
 ## Gear (real brands and models)
-TODO(content). For example: speaker brand and model, mixer, moving heads, LED wall size.
+The gear list section was removed on 2026-12-09 (Wilgen's request); the package covers list what each setup
+includes. Brands and models are still useful later (for example on the package covers). TODO(content).
 
 ## Events served **[default list]**
 Weddings · Fiestas · Concerts · Debuts · Corporate events · School events · Church events
 
-## Packages and prices **[default: names + "starts at ₱___" + quote]**
-| Package | For | Includes | Starts at |
-|---|---|---|---|
-| Basic | Small indoor events, up to 100 guests | TODO(content) | ₱ TODO |
-| Standard | Weddings and debuts, up to 300 | TODO(content) | ₱ TODO |
-| Pro | Fiestas and big programs, up to 1,000 | TODO(content) | ₱ TODO |
-| Concert | Open-air concerts, 1,000+ | TODO(content) | ₱ TODO |
+## Packages and prices **[from the CLS price list, 2026-12-09]**
+Source: 17 price-list posters from CLS. The originals stay local in `brand/price-list/` (gitignored: they show
+the owner's TIN, which never goes on the site). The site text lives in `src/content/packages.ts`.
 
-Until the prices are known, the site says "Ask for a quote".
+| Group | Packages |
+|---|---|
+| Small venue (speakers on stands) | Standard 1 ₱10,000 · Standard 2 ₱12,000 · Plus LED 1 ₱21,000 |
+| Big venue (line array) | Standard 3 ₱16,000 · Plus LED 2 ₱25,000 · Plus LED 3 ₱30,000 · Premium ₱39,500 · Gold ₱49,500 |
+| Indoor stage (truss, covered court) | Package 1 ₱20,000 · Package 3 ₱30,000 · Package 4 ₱40,000 |
+| Outdoor stage (truss) | Outdoor 1 ₱40,000 · Outdoor 2 ₱50,000 · Outdoor 3 ₱60,000 |
+| Band gear | Band Gears 1 ₱6,000 · Band Gears 2 ₱10,000 · mixer add-ons +₱1,000 / +₱3,000 / +₱7,000 |
+| LED wall only (P3) | 24 panels ₱10,000 · 35 ₱14,000 · 40 ₱16,000 · 50 ₱20,000 · 72 ₱30,000 |
+
+Every poster says "Prices may vary due to discounts!", so the site shows that note with the prices.
+
+Still to confirm with CLS (TODO(content)):
+- **Package 2** (indoor stage): no poster, so it is not on the site.
+- **LED wall sizes** differ between posters for the same panel count (72 panels: 26.24 × 8.2 ft on "LED wall
+  only", 20 × 10 ft on Gold; 35 panels: 12 × 8.2 vs 12 × 9; 50 panels: 17 × 8.2 vs 17 × 9; 24 panels:
+  10 × 7 vs 7 × 10). The site uses the "LED wall only" sizes.
+- **Business name**: the posters say "Cotejar's Lights and Sounds"; the site says "Cotejar Lights and Sounds".
+- **Mixer models** for the three band-gear mixer add-ons.
+- Moving-head and speaker counts are not written on the posters, so the site lists them without numbers.
 
 ## Booking **[default]**
 - The form is sent to the CLS email through a form service (see `SECURITY.md`).
@@ -60,7 +75,7 @@ Until the prices are known, the site says "Ask for a quote".
 - No booking calendar in v1.
 
 ## FAQ drafts (TODO(content): CLS confirms each one)
-Written with no numbers, prices or promises. Source: `src/content/site.ts` → `faq`.
+Written with no promises; the only numbers are the price-list prices. Source: `src/content/site.ts` → `faq`.
 
 | Question | Draft answer |
 |---|---|

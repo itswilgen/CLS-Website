@@ -1,4 +1,5 @@
 import { booking, picker } from '../content/site.ts'
+import { packageChoiceText } from '../content/packages.ts'
 
 /**
  * The booking form's rules (docs/SECURITY.md): checked in the browser here, and again by
@@ -10,7 +11,7 @@ export const FORM_ENDPOINT = 'https://api.web3forms.com/submit'
 export const MIN_FILL_MS = 3000
 
 /** Fields in the order they appear, so focus can go to the first problem. */
-export const FIELDS = ['name', 'mobile', 'eventType', 'date', 'crowd', 'venue', 'message', 'consent'] as const
+export const FIELDS = ['name', 'mobile', 'eventType', 'date', 'package', 'venue', 'message', 'consent'] as const
 export type FieldName = (typeof FIELDS)[number]
 export type FormValues = Record<FieldName, string>
 export type Inquiry = Omit<FormValues, 'consent'>
@@ -60,7 +61,8 @@ export function validateInquiry(values: FormValues, today: string): { ok: true; 
   if (!isDate(values.date)) found.date = errors.date
   else if (values.date < today) found.date = errors.datePast
 
-  if (!(picker.crowdSizes as readonly string[]).includes(values.crowd)) found.crowd = errors.crowd
+  // A package from the CLS price list, or "Not sure yet" (the crowd size question was removed 2026-12-09)
+  if (!packageChoiceText(values.package)) found.package = errors.package
 
   const venue = oneLine(values.venue)
   if (venue.length < 2 || venue.length > 120) found.venue = errors.venue
@@ -73,7 +75,7 @@ export function validateInquiry(values: FormValues, today: string): { ok: true; 
   if (Object.keys(found).length > 0 || !mobile) return { ok: false, errors: found }
   return {
     ok: true,
-    data: { name, mobile, eventType: values.eventType, date: values.date, crowd: values.crowd, venue, message },
+    data: { name, mobile, eventType: values.eventType, date: values.date, package: values.package, venue, message },
   }
 }
 
@@ -105,7 +107,7 @@ export async function sendInquiry(
         mobile: data.mobile,
         event_type: data.eventType,
         event_date: data.date,
-        crowd_size: data.crowd,
+        package: packageChoiceText(data.package) ?? data.package,
         venue: data.venue,
         message: data.message || '(none)',
         consent: 'Yes',

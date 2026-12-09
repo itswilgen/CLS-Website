@@ -34,5 +34,8 @@ brand/3d/mixamo/
 # Original CLS event photos (Facebook downloads): kept locally, only the cleaned WebP files in public/events are shared
 brand/photos/cls-events/
 
+# CLS price-list posters (Facebook): they show the owner's TIN, so they stay local; the site uses the text in src/content/packages.ts
+brand/price-list/
+
 # Lighthouse reports (npm run lighthouse): made on demand, not shared
 reports/

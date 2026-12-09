@@ -1,5 +1,6 @@
 import { business, contactFacts, faq } from '../content/site.ts'
 import { normalizeMobile } from './bookingForm.ts'
+import { peso, priceRange } from '../content/packages.ts'
 
 /**
  * Local SEO and share previews (Phase 4 batch C). Plain functions: the build (tools/seoPlugin.ts)
@@ -72,6 +73,7 @@ export function localBusiness(siteUrl: string | null) {
     alternateName: business.short,
     description: SITE_META.description,
     address: { '@type': 'PostalAddress', addressLocality: locality, addressRegion: region, addressCountry: 'PH' },
+    priceRange: `${peso(priceRange.min)}–${peso(priceRange.max)}`,
     areaServed: faq.towns.map((town) => ({ '@type': 'City', name: `${town}, ${region}` })),
     ...(phone ? { telephone: phone } : {}),
     ...(contactFacts.email ? { email: contactFacts.email } : {}),

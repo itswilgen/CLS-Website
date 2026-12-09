@@ -90,8 +90,12 @@ describe('business info for Google (LocalBusiness JSON-LD)', () => {
     expect(before.logo).toBeUndefined()
   })
 
-  it('never invents facts that CLS has not sent (street address, hours, prices)', () => {
-    expect(JSON.stringify(data)).not.toMatch(/streetAddress|openingHours|priceRange/)
+  it('gives the price range from the CLS price list', () => {
+    expect(data.priceRange).toBe('₱6,000–₱60,000')
+  })
+
+  it('never invents facts that CLS has not sent (street address, hours)', () => {
+    expect(JSON.stringify(data)).not.toMatch(/streetAddress|openingHours/)
   })
 
   it('writes a script tag that text inside can never close early', () => {
