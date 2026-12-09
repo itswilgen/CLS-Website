@@ -22,7 +22,7 @@ Length: 400vh [250vh]. One fixed camera that slowly moves forward. The headline 
 | 15–35% | Speaker stacks rise from the floor. Line arrays drop down and lock onto the truss. A low hum. | **THEN WE BRING THE SOUND.** |
 | 35–60% | The moving heads switch on one by one in **red**. Beams cut through the haze. | **THEN THE LIGHTS.** |
 | 60–85% | Full show. Beams sweep and cycle **sky → pink → amber**. The camera pulls back over crowd silhouettes. | **THEN IT'S SHOWTIME.** |
-| 85–100% | The lights settle into red. The CLS logo lock-up appears. | **COTIJAR LIGHTS AND SOUNDS** · *Professional lights and sound rental from Bindoy, Negros Oriental.* · [Book CLS] [See packages] |
+| 85–100% | The lights settle into red. The CLS logo lock-up appears. | **COTEJAR LIGHTS AND SOUNDS** · *Professional lights and sound rental from Bindoy, Negros Oriental.* · [Book CLS] [See packages] |
 
 - **Mobile:** fewer lights (4 instead of 8), no bloom, shorter scroll.
 - **Reduced motion / no WebGL:** one still render of the full show, with the final headline and buttons.

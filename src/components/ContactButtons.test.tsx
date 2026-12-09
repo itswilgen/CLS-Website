@@ -15,9 +15,9 @@ describe('ContactButtons', () => {
   })
 
   it('turns into real links once the facts are in', () => {
-    render(<ContactButtons facts={{ messengerPage: 'cotijarlightsandsounds', mobile: '0917 123 4567', email: 'hello@example.com' }} />)
+    render(<ContactButtons facts={{ messengerPage: 'cotejarlightsandsounds', mobile: '0917 123 4567', email: 'hello@example.com' }} />)
     const messenger = screen.getByRole('link', { name: /Messenger/ })
-    expect(messenger).toHaveAttribute('href', 'https://m.me/cotijarlightsandsounds')
+    expect(messenger).toHaveAttribute('href', 'https://m.me/cotejarlightsandsounds')
     expect(messenger).toHaveAttribute('target', '_blank')
     expect(messenger).toHaveAttribute('rel', expect.stringContaining('noopener'))
     expect(screen.getByRole('link', { name: /Call/ })).toHaveAttribute('href', 'tel:+639171234567')
@@ -37,7 +37,7 @@ describe('ContactButtons', () => {
   it('counts a click by its button name only', () => {
     const umami = { track: vi.fn() }
     vi.stubGlobal('umami', umami)
-    render(<ContactButtons facts={{ messengerPage: 'cotijarlightsandsounds', mobile: '0917 123 4567', email: 'hello@example.com' }} />)
+    render(<ContactButtons facts={{ messengerPage: 'cotejarlightsandsounds', mobile: '0917 123 4567', email: 'hello@example.com' }} />)
     fireEvent.click(screen.getByRole('link', { name: /Call/ }))
     expect(umami.track).toHaveBeenCalledWith('contact-call')
     fireEvent.click(screen.getByRole('link', { name: /Email/ }))

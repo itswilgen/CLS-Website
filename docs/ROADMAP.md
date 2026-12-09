@@ -128,6 +128,6 @@ placeholders until CLS sends real photos.
 - Customer reviews pulled from the Facebook page (only real ones, with permission)
 
 ## Open questions
-- Does CLS have a domain? If not, which name (for example `cotijarlightsandsounds.com`)?
+- Does CLS have a domain? If not, which name (for example `cotejarlightsandsounds.com`)?
 - Overlord font: are the files and the web license available?
 - Which towns does CLS really serve, and is there a travel fee?

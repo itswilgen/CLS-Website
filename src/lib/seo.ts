@@ -9,7 +9,7 @@ import { normalizeMobile } from './bookingForm.ts'
 
 /** The page title and description. index.html uses the same text (a test keeps them in step). */
 export const SITE_META = {
-  title: 'Cotijar Lights and Sounds · Lights and Sound Rental in Bindoy, Negros Oriental',
+  title: 'Cotejar Lights and Sounds · Lights and Sound Rental in Bindoy, Negros Oriental',
   description:
     'Lights and sound rental in Bindoy, Negros Oriental: sound systems, stage lights and setup for weddings, fiestas, concerts and events.',
 } as const
@@ -19,7 +19,7 @@ export const SHARE_IMAGE = {
   path: '/share.jpg',
   width: 1200,
   height: 630,
-  alt: 'Cotijar Lights and Sounds: a stage lit in blue at a CLS event, with the CLS logo',
+  alt: 'Cotejar Lights and Sounds: a stage lit in blue at a CLS event, with the CLS logo',
 } as const
 
 /** The site address from SITE_URL: https only, no path. Anything else gives null (set at launch). */

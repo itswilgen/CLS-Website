@@ -4,7 +4,7 @@
  */
 
 export const business = {
-  name: 'Cotijar Lights and Sounds',
+  name: 'Cotejar Lights and Sounds',
   short: 'CLS',
   base: 'Bindoy, Negros Oriental',
 } as const
@@ -31,7 +31,7 @@ export const bookHref = '#book'
 
 export const hero = {
   eyebrow: `Lights and sound rental · ${business.base}`,
-  titleTop: 'Cotijar',
+  titleTop: 'Cotejar',
   titleBottom: 'Lights and Sounds',
   lead: 'Professional lights and sound for weddings, fiestas, concerts and every night worth remembering. Based in Bindoy, serving Negros Oriental.',
   primary: 'Book CLS',

@@ -11,7 +11,7 @@ import { Hero } from './Hero'
 describe('Hero (scroll story)', () => {
   it('keeps the page title and the main actions reachable at every cue', () => {
     render(<Hero />)
-    expect(screen.getByRole('heading', { level: 1, name: /Cotijar/ })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /Cotejar/ })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Book CLS' })).toHaveAttribute('href', '#book')
     expect(screen.getByRole('link', { name: 'See packages' })).toHaveAttribute('href', '#packages')
   })
@@ -59,7 +59,7 @@ describe('Hero (scroll story)', () => {
 
     it('opens on the final cue: title and buttons, no pause button and no standby screen', () => {
       render(<Hero />)
-      expect(screen.getByRole('heading', { level: 1, name: /Cotijar/ })).toBeVisible()
+      expect(screen.getByRole('heading', { level: 1, name: /Cotejar/ })).toBeVisible()
       expect(screen.queryByRole('button', { name: 'Pause show' })).not.toBeInTheDocument()
       expect(screen.queryByText(/Scroll to start the show/)).not.toBeInTheDocument()
     })

@@ -34,7 +34,7 @@ describe('share preview tags (Facebook, Messenger)', () => {
   it('always tells Facebook the name, title, description and Philippine English', () => {
     const tags = headTags(null)
     expect(tags).toContain('<meta property="og:type" content="website">')
-    expect(tags).toContain('<meta property="og:site_name" content="Cotijar Lights and Sounds">')
+    expect(tags).toContain('<meta property="og:site_name" content="Cotejar Lights and Sounds">')
     expect(tags).toContain('<meta property="og:locale" content="en_PH">')
     expect(tags).toContain('<meta name="twitter:card" content="summary_large_image">')
   })
@@ -66,7 +66,7 @@ describe('business info for Google (LocalBusiness JSON-LD)', () => {
   it('says who and where CLS is, from the site facts only', () => {
     expect(data['@context']).toBe('https://schema.org')
     expect(data['@type']).toBe('LocalBusiness')
-    expect(data.name).toBe('Cotijar Lights and Sounds')
+    expect(data.name).toBe('Cotejar Lights and Sounds')
     expect(data.address).toEqual({
       '@type': 'PostalAddress',
       addressLocality: 'Bindoy',
@@ -118,5 +118,19 @@ describe('robots.txt and sitemap.xml', () => {
 describe('first paint on phones (Phase 4 batch D)', () => {
   it('index.html preloads the CLS logo, the largest thing on a phone screen at load', () => {
     expect(indexHtml).toMatch(/<link rel="preload" as="image" href="\/brand\/cls-logo.svg" type="image\/svg\+xml" fetchpriority="high" \/>/)
+  })
+})
+
+describe('business name spelling', () => {
+  it('is "Cotejar", the official spelling (Wilgen, 2026-12-09), everywhere visitors and search engines see it', async () => {
+    const { business } = await import('../content/site')
+    expect(business.name).toBe('Cotejar Lights and Sounds')
+    const shipped = [
+      indexHtml,
+      readFileSync(join(process.cwd(), 'public/brand/cls-logo.svg'), 'utf8'),
+      readFileSync(join(process.cwd(), 'src/content/site.ts'), 'utf8'),
+      readFileSync(join(process.cwd(), 'src/lib/seo.ts'), 'utf8'),
+    ]
+    for (const text of shipped) expect(text).not.toMatch(/cotijar/i)
   })
 })

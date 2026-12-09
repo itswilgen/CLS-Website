@@ -3,7 +3,7 @@
 This file is for every AI agent working here (Claude, Codex, Cursor, Copilot).
 
 ## What this project is
-A cinematic, scroll-driven marketing website for **Cotijar Lights and Sounds (CLS)**, a professional
+A cinematic, scroll-driven marketing website for **Cotejar Lights and Sounds (CLS)**, a professional
 lights and sound rental based in **Bindoy, Negros Oriental, Philippines**.
 The site tells one story as you scroll: **"From silence to showtime"**. A dark, empty stage comes
 alive (truss, speakers, lights, beams). Then the visitor sees the gear, real events, and books CLS.

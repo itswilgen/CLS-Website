@@ -6,9 +6,9 @@ Defaults chosen by Wilgen on 2026-12-08 are marked **[default]**.
 ## Business
 | Field | Value |
 |---|---|
-| Name | Cotijar Lights and Sounds |
+| Name | Cotejar Lights and Sounds |
 | Short name | CLS |
-| Spelling | "Cotijar" on the site (Wilgen confirmed 2026-12-08). Some gear cases say "COTEJAR"; ask CLS which is official. |
+| Spelling | "Cotejar" is official (Wilgen, 2026-12-09), the same as on CLS's gear cases and email. The site said "Cotejar" until then. |
 | Base | Bindoy, Negros Oriental, Philippines |
 | Address | TODO(content) |
 | Mobile / SMS | 0961 468 4737 (sent by Wilgen 2026-12-09) |
@@ -18,7 +18,7 @@ Defaults chosen by Wilgen on 2026-12-08 are marked **[default]**.
 | Domain | TODO(content). Hosting is Cloudflare Pages (Wilgen's choice 2026-12-08; Vercel's free plan is non-commercial only). |
 
 ## Page title and description (search and share previews, 2026-12-09)
-- Title: Cotijar Lights and Sounds · Lights and Sound Rental in Bindoy, Negros Oriental
+- Title: Cotejar Lights and Sounds · Lights and Sound Rental in Bindoy, Negros Oriental
 - Description (shortened to 133 characters so Google shows all of it): Lights and sound rental in Bindoy, Negros Oriental: sound systems, stage lights and setup for weddings, fiestas, concerts and events.
 - Kept in `src/lib/seo.ts` and `index.html` (a test keeps them the same).
 

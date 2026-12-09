@@ -5,7 +5,7 @@ import { Logo } from './Logo'
 describe('Logo', () => {
   it('shows the official CLS logo with a text alternative', () => {
     render(<Logo />)
-    const img = screen.getByRole('img', { name: 'Cotijar Lights and Sounds' })
+    const img = screen.getByRole('img', { name: 'Cotejar Lights and Sounds' })
     expect(img).toHaveAttribute('src', '/brand/cls-logo.svg')
   })
 

@@ -1,6 +1,6 @@
 # CLS Website
 
-Cinematic, scroll-driven website for **Cotijar Lights and Sounds (CLS)**, a lights and sound rental in Bindoy, Negros Oriental.
+Cinematic, scroll-driven website for **Cotejar Lights and Sounds (CLS)**, a lights and sound rental in Bindoy, Negros Oriental.
 
 Start with `CLAUDE.md` / `AGENTS.md`, then `docs/ROADMAP.md`.
 

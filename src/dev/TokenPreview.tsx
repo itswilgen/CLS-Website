@@ -188,7 +188,7 @@ export function TokenPreview() {
       <main id="main" className="mx-auto max-w-360 px-4 md:px-6 lg:px-10">
         {/* Specimen */}
         <section aria-labelledby="specimen" className="pt-16 pb-20 md:pt-24 md:pb-28">
-          <p className="type-label mb-6 text-xs text-ash">Cotijar Lights and Sounds · Bindoy, Negros Oriental</p>
+          <p className="type-label mb-6 text-xs text-ash">Cotejar Lights and Sounds · Bindoy, Negros Oriental</p>
           <h1 id="specimen" className="type-display text-hero">
             Then it&rsquo;s <span className="text-signal">showtime.</span>
           </h1>

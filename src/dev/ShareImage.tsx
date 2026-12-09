@@ -66,7 +66,7 @@ async function drawShare() {
   ctx.fillStyle = BONE
   ctx.textBaseline = 'alphabetic'
   ctx.font = `800 112px ${DISPLAY}`
-  ctx.fillText('COTIJAR', left - 4, 318)
+  ctx.fillText('COTEJAR', left - 4, 318)
   ctx.font = `800 64px ${DISPLAY}`
   ctx.fillText('LIGHTS AND SOUNDS', left - 2, 388)
 

@@ -58,7 +58,7 @@
 - [ ] Town and month for each gallery photo (`src/content/site.ts` → gallery)
 - [ ] FDS (photographer) says OK to use their 3 photos, with the credit
 - [ ] Original, bigger photo files from CLS and FDS (the Facebook copies are small)
-- [ ] Which spelling is official: "Cotijar" (site) or "COTEJAR" (on some gear)
+- [x] Official spelling: "Cotejar" (Wilgen, 2026-12-09); changed everywhere, share picture remade
 - [ ] Overlord font files (.otf/.woff2) and the web license, into `brand/fonts/`
 - [ ] Domain name (if any)
 - [ ] Ask CLS: do they have a Google Business Profile (Google Maps listing)? If not, CLS makes one with their own Google account:

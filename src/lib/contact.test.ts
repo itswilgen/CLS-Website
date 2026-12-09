@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { contactHref } from './contact'
 import { contactFacts } from '../content/site'
 
-const facts = { messengerPage: 'cotijarlightsandsounds', mobile: '0917 123 4567', email: 'hello@example.com' }
+const facts = { messengerPage: 'cotejarlightsandsounds', mobile: '0917 123 4567', email: 'hello@example.com' }
 
 describe('contactHref (Messenger, Call and SMS links)', () => {
   it('builds each link from the CLS facts', () => {
-    expect(contactHref('messenger', facts)).toBe('https://m.me/cotijarlightsandsounds')
+    expect(contactHref('messenger', facts)).toBe('https://m.me/cotejarlightsandsounds')
     expect(contactHref('call', facts)).toBe('tel:+639171234567')
     expect(contactHref('sms', facts)).toBe('sms:+639171234567')
     expect(contactHref('email', facts)).toBe('mailto:hello@example.com?subject=Event%20inquiry%20from%20the%20CLS%20website')
